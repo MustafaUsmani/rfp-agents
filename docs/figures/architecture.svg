@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2328"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2328"/></marker>
+<marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0392B"/></marker>
+</defs>
+<rect width="1600" height="800" fill="#FFFFFF"/>
+<text x="117" y="44" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="middle">Inputs</text>
+<path d="M 40 62 L 181 62 L 195 76 L 195 172 L 40 172 Z" fill="#EFEAF6" stroke="#7B5BA8" stroke-width="1.5"/>
+<path d="M 181 62 L 181 76 L 195 76" fill="none" stroke="#7B5BA8" stroke-width="1.2"/>
+<text x="117.5" y="93.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2328" text-anchor="middle">RFP (JSON)</text>
+<text x="117.5" y="107.5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5A6069" text-anchor="middle">KPIs: today → target</text>
+<text x="117.5" y="121.5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5A6069" text-anchor="middle">scope items</text>
+<text x="117.5" y="135.5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5A6069" text-anchor="middle">hard constraints</text>
+<text x="117.5" y="149.5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5A6069" text-anchor="middle">deliverable spec</text>
+<text x="117" y="205" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1F2328" text-anchor="middle">MCP servers (mock data)</text>
+<path d="M 40 225 A 77.5 9 0 0 1 195 225 L 195 285 A 77.5 9 0 0 1 40 285 Z" fill="#EFEAF6" stroke="#7B5BA8" stroke-width="1.5"/>
+<path d="M 40 225 A 77.5 9 0 0 0 195 225" fill="none" stroke="#7B5BA8" stroke-width="1.5"/>
+<text x="117.5" y="250.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1F2328" text-anchor="middle">benchmarks</text>
+<text x="117.5" y="263.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle">benchmarks, levers,</text>
+<text x="117.5" y="276.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle">costs, risks</text>
+<path d="M 40 313 A 77.5 9 0 0 1 195 313 L 195 373 A 77.5 9 0 0 1 40 373 Z" fill="#EFEAF6" stroke="#7B5BA8" stroke-width="1.5"/>
+<path d="M 40 313 A 77.5 9 0 0 0 195 313" fill="none" stroke="#7B5BA8" stroke-width="1.5"/>
+<text x="117.5" y="338.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1F2328" text-anchor="middle">engagement</text>
+<text x="117.5" y="351.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle">playbook, rubric, gate</text>
+<text x="117.5" y="364.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle">policy, delivery practices</text>
+<path d="M 40 401 A 77.5 9 0 0 1 195 401 L 195 461 A 77.5 9 0 0 1 40 461 Z" fill="#EFEAF6" stroke="#7B5BA8" stroke-width="1.5"/>
+<path d="M 40 401 A 77.5 9 0 0 0 195 401" fill="none" stroke="#7B5BA8" stroke-width="1.5"/>
+<text x="117.5" y="426.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1F2328" text-anchor="middle">lead</text>
+<text x="117.5" y="439.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle">CEO profile, partner,</text>
+<text x="117.5" y="452.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle">stakeholders</text>
+<rect x="32" y="500" width="172" height="100" rx="10" fill="#FDEBDC" stroke="#E07A2E" stroke-width="1.6"/>
+<text x="118.0" y="532.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">LLM providers</text>
+<text x="118.0" y="547.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">Ollama (local, default)</text>
+<text x="118.0" y="562.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">gemma4:12b · qwen3.5:9b</text>
+<text x="118.0" y="577.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">Gemini · Groq (API)</text>
+<text x="117" y="620" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle" font-style="italic">every orange step calls</text>
+<text x="117" y="633" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle" font-style="italic">this layer; JSON parsed and</text>
+<text x="117" y="646" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle" font-style="italic">checked by code</text>
+<rect x="240" y="55" width="280" height="400" rx="12" fill="#F6F7F9" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="254" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start">(a) Research agent</text>
+<rect x="258" y="92" width="244" height="62" rx="8" fill="#FDEBDC" stroke="#E07A2E" stroke-width="1.6"/>
+<text x="380.0" y="120.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Decompose RFP</text>
+<text x="380.0" y="135.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">requirements + issue tree</text>
+<rect x="465" y="98" width="31" height="15" rx="7.5" fill="#E07A2E"/>
+<text x="480.5" y="109" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">LLM</text>
+<rect x="258" y="177" width="244" height="62" rx="8" fill="#E3EEF9" stroke="#3B78B0" stroke-width="1.6"/>
+<text x="380.0" y="205.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Gather evidence via MCP</text>
+<text x="380.0" y="220.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">benchmark ledger, mock-flagged</text>
+<rect x="258" y="262" width="244" height="62" rx="8" fill="#FDEBDC" stroke="#E07A2E" stroke-width="1.6"/>
+<text x="380.0" y="290.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Root-cause hypotheses</text>
+<text x="380.0" y="305.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">ungrounded ones dropped; ids → names</text>
+<rect x="465" y="268" width="31" height="15" rx="7.5" fill="#E07A2E"/>
+<text x="480.5" y="279" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">LLM</text>
+<rect x="258" y="347" width="244" height="86" rx="8" fill="#E3EEF9" stroke="#3B78B0" stroke-width="1.6"/>
+<text x="380.0" y="372.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Value model</text>
+<text x="380.0" y="387.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">levers × baseline, haircut, overlap,</text>
+<text x="380.0" y="402.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">capped scope; reconciled figures</text>
+<text x="380.0" y="417.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">(parts sum to totals)</text>
+<path d="M 380,154 L 380,176" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 380,239 L 380,261" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 380,324 L 380,346" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="545" y="55" width="360" height="400" rx="12" fill="#F6F7F9" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="559" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start">(b) Strategy agent</text>
+<rect x="563" y="92" width="324" height="54" rx="8" fill="#FDEBDC" stroke="#E07A2E" stroke-width="1.6"/>
+<text x="725.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Storyline planner</text>
+<text x="725.0" y="131.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">slide count, order, message, fact ids, visual</text>
+<rect x="850" y="98" width="31" height="15" rx="7.5" fill="#E07A2E"/>
+<text x="865.5" y="109" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">LLM</text>
+<rect x="563" y="162" width="324" height="54" rx="8" fill="#E5F3E3" stroke="#4C9A4F" stroke-width="1.6"/>
+<text x="725.0" y="186.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Plan gate</text>
+<text x="725.0" y="201.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">coverage of every requirement and scope item</text>
+<rect x="563" y="232" width="324" height="54" rx="8" fill="#FDEBDC" stroke="#E07A2E" stroke-width="1.6"/>
+<text x="725.0" y="256.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Partner storyline review</text>
+<text x="725.0" y="271.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">re-plan before any slide is written</text>
+<rect x="850" y="238" width="31" height="15" rx="7.5" fill="#E07A2E"/>
+<text x="865.5" y="249" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">LLM</text>
+<rect x="563" y="302" width="196" height="62" rx="8" fill="#FDEBDC" stroke="#E07A2E" stroke-width="1.6"/>
+<text x="661.0" y="322.5" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Slide writer</text>
+<text x="661.0" y="337.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">action title + view,</text>
+<text x="661.0" y="352.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">retried with problems</text>
+<rect x="722" y="308" width="31" height="15" rx="7.5" fill="#E07A2E"/>
+<text x="737.5" y="319" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">LLM</text>
+<rect x="769" y="302" width="118" height="62" rx="8" fill="#E3EEF9" stroke="#3B78B0" stroke-width="1.6"/>
+<text x="828.0" y="330.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Rule writers</text>
+<text x="828.0" y="345.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">judgement slides</text>
+<rect x="563" y="380" width="324" height="56" rx="8" fill="#E5F3E3" stroke="#4C9A4F" stroke-width="1.6"/>
+<text x="725.0" y="397.5" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Wording checks + verifier</text>
+<text x="725.0" y="412.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">numbers grounded · hypotheses hedged ·</text>
+<text x="725.0" y="427.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">no ids · LLM-as-judge faithfulness</text>
+<path d="M 725,146 L 725,161" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 725,216 L 725,231" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 661,286 L 661,301" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 661,364 L 661,379" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 563,259 L 553,259 L 553,119 L 562,119" fill="none" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ahd)"/>
+<rect x="930" y="55" width="300" height="400" rx="12" fill="#F6F7F9" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="944" y="78" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start">(c) Engagement Lead (QA)</text>
+<rect x="948" y="92" width="250" height="78" rx="8" fill="#E5F3E3" stroke="#4C9A4F" stroke-width="1.6"/>
+<text x="1073.0" y="113.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Deterministic guardrails</text>
+<text x="1073.0" y="128.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">grounding · arithmetic identities ·</text>
+<text x="1073.0" y="143.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">scope creep · over-claims · wording ·</text>
+<text x="1073.0" y="158.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">traceability</text>
+<rect x="948" y="190" width="250" height="62" rx="8" fill="#FDEBDC" stroke="#E07A2E" stroke-width="1.6"/>
+<text x="1073.0" y="218.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Partner + CEO personas</text>
+<text x="1073.0" y="233.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">rubric scores, quoted issues</text>
+<rect x="1161" y="196" width="31" height="15" rx="7.5" fill="#E07A2E"/>
+<text x="1176.5" y="207" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">LLM</text>
+<path d="M 1073 282 L 1185 340 L 1073 398 L 961 340 Z" fill="#E5F3E3" stroke="#4C9A4F" stroke-width="1.6"/>
+<text x="1073" y="338" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Quality gate</text>
+<text x="1073" y="354" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle">0 blockers, 0 majors,</text>
+<text x="1073" y="367" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle">avg ≥ 3.8</text>
+<path d="M 1073,170 L 1073,189" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 1073,252 L 1073,281" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 1185,340 L 1215,340 L 1215,32 L 725,32 L 725,54" fill="none" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ahd)"/>
+<path d="M 725,32 L 380,32 L 380,54" fill="none" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ahd)"/>
+<text x="900" y="24" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#C0392B" text-anchor="middle" font-style="italic">fail: issues routed per slide to Strategy, evidence gaps to Research (≤ 3 rounds)</text>
+<path d="M 520,210 L 544,210" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="532" y="190" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle" font-style="italic">evidence</text>
+<path d="M 905,210 L 929,210" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="917" y="190" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="middle" font-style="italic">slides</text>
+<path d="M 195,120 L 257,120" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 195,255 L 228,255 L 228,208 L 257,208" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="240" y="478" width="990" height="58" rx="10" fill="#EFEAF6" stroke="#7B5BA8" stroke-width="1.6"/>
+<text x="256" y="501" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1F2328" text-anchor="start">Shared context</text>
+<text x="256" y="520" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="start" font-style="italic">one JSON object, saved for audit</text>
+<rect x="452" y="496" width="87.19999999999999" height="22" rx="11" fill="#FFFFFF" stroke="#7B5BA8" stroke-width="1"/>
+<text x="495.6" y="511" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1F2328" text-anchor="middle">requirements</text>
+<rect x="544.2" y="496" width="105.5" height="22" rx="11" fill="#FFFFFF" stroke="#7B5BA8" stroke-width="1"/>
+<text x="596.95" y="511" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1F2328" text-anchor="middle">evidence ledger</text>
+<rect x="654.7" y="496" width="81.1" height="22" rx="11" fill="#FFFFFF" stroke="#7B5BA8" stroke-width="1"/>
+<text x="695.25" y="511" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1F2328" text-anchor="middle">root causes</text>
+<rect x="740.8000000000001" y="496" width="81.1" height="22" rx="11" fill="#FFFFFF" stroke="#7B5BA8" stroke-width="1"/>
+<text x="781.35" y="511" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1F2328" text-anchor="middle">value model</text>
+<rect x="826.9000000000001" y="496" width="123.8" height="22" rx="11" fill="#FFFFFF" stroke="#7B5BA8" stroke-width="1"/>
+<text x="888.8000000000001" y="511" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1F2328" text-anchor="middle">gaps &amp; assumptions</text>
+<rect x="955.7" y="496" width="68.9" height="22" rx="11" fill="#FFFFFF" stroke="#7B5BA8" stroke-width="1"/>
+<text x="990.1500000000001" y="511" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1F2328" text-anchor="middle">storyline</text>
+<rect x="1029.6000000000001" y="496" width="50.599999999999994" height="22" rx="11" fill="#FFFFFF" stroke="#7B5BA8" stroke-width="1"/>
+<text x="1054.9" y="511" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1F2328" text-anchor="middle">slides</text>
+<rect x="1085.2" y="496" width="56.699999999999996" height="22" rx="11" fill="#FFFFFF" stroke="#7B5BA8" stroke-width="1"/>
+<text x="1113.55" y="511" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1F2328" text-anchor="middle">reviews</text>
+<rect x="1146.9" y="496" width="68.9" height="22" rx="11" fill="#FFFFFF" stroke="#7B5BA8" stroke-width="1"/>
+<text x="1181.3500000000001" y="511" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#1F2328" text-anchor="middle">hand-offs</text>
+<path d="M 380,456 L 380,477" fill="none" stroke="#1F2328" stroke-width="1.5" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<path d="M 725,456 L 725,477" fill="none" stroke="#1F2328" stroke-width="1.5" marker-start="url(#ahs)" marker-end="url(#ah)"/>
+<path d="M 1073,398 L 1073,477" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="1080" y="466" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="start" font-style="italic">verdict, issues</text>
+<path d="M 195 343 L 222 343" fill="none" stroke="#1F2328" stroke-width="1.5"/>
+<path d="M 195,431 L 222,431 L 222,507 L 239,507" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 222 343 L 222 431" fill="none" stroke="#1F2328" stroke-width="1.5"/>
+<rect x="240" y="560" width="990" height="222" rx="12" fill="#F6F7F9" stroke="#C9CED6" stroke-width="1.2"/>
+<text x="254" y="583" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="start">(d) Rendering</text>
+<text x="474" y="583" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="start" font-style="italic">generative UI through a checked DSL; nothing is laid out by hand</text>
+<rect x="258" y="596" width="230" height="58" rx="8" fill="#E3EEF9" stroke="#3B78B0" stroke-width="1.6"/>
+<text x="373.0" y="622.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Fact catalogue + visuals</text>
+<text x="373.0" y="637.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">code supplies every number</text>
+<rect x="512" y="596" width="190" height="58" rx="8" fill="#E3EEF9" stroke="#3B78B0" stroke-width="1.6"/>
+<text x="607.0" y="622.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">python-pptx</text>
+<text x="607.0" y="637.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">editable 16:9 deck</text>
+<rect x="258" y="696" width="230" height="66" rx="8" fill="#FDEBDC" stroke="#E07A2E" stroke-width="1.6"/>
+<text x="373.0" y="718.5" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">OpenUI composer</text>
+<text x="373.0" y="733.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">writes OpenUI Lang</text>
+<text x="373.0" y="748.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">per column</text>
+<rect x="451" y="702" width="31" height="15" rx="7.5" fill="#E07A2E"/>
+<text x="466.5" y="713" font-family="Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">LLM</text>
+<rect x="512" y="696" width="190" height="66" rx="8" fill="#E5F3E3" stroke="#4C9A4F" stroke-width="1.6"/>
+<text x="607.0" y="718.5" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Parse + type-check</text>
+<text x="607.0" y="733.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">content checks: numbers,</text>
+<text x="607.0" y="748.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">facts, charts, one point once</text>
+<rect x="726" y="696" width="170" height="66" rx="8" fill="#E3EEF9" stroke="#3B78B0" stroke-width="1.6"/>
+<text x="811.0" y="718.5" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">Repair · retry · fallback</text>
+<text x="811.0" y="733.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">≤ 3 tries, then</text>
+<text x="811.0" y="748.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">code layout</text>
+<rect x="920" y="696" width="292" height="66" rx="8" fill="#E3EEF9" stroke="#3B78B0" stroke-width="1.6"/>
+<text x="1066.0" y="718.5" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="middle">OpenUI renderer → headless browser</text>
+<text x="1066.0" y="733.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">fit-to-frame, print to fixed</text>
+<text x="1066.0" y="748.5" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="middle">1280×720 pages (nothing scrolls)</text>
+<path d="M 488,625 L 511,625" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 373,654 L 373,695" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 488,729 L 511,729" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 702,729 L 725,729" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 896,729 L 919,729" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 811,696 L 811,680 L 373,680 L 373,695" fill="none" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ahd)"/>
+<text x="600" y="675" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#C0392B" text-anchor="middle" font-style="italic">retry with the problems</text>
+<path d="M 452,537 L 452,595" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="460" y="553" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#5A6069" text-anchor="start" font-style="italic">final slides</text>
+<text x="1415" y="44" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1F2328" text-anchor="middle">Outputs</text>
+<path d="M 1290 62 L 1526 62 L 1540 76 L 1540 120 L 1290 120 Z" fill="#EFEAF6" stroke="#7B5BA8" stroke-width="1.5"/>
+<path d="M 1526 62 L 1526 76 L 1540 76" fill="none" stroke="#7B5BA8" stroke-width="1.2"/>
+<text x="1415.0" y="88.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2328" text-anchor="middle">traceability.json / .md</text>
+<text x="1415.0" y="102.5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5A6069" text-anchor="middle">requirement → slide → evidence</text>
+<path d="M 1290 132 L 1526 132 L 1540 146 L 1540 190 L 1290 190 Z" fill="#EFEAF6" stroke="#7B5BA8" stroke-width="1.5"/>
+<path d="M 1526 132 L 1526 146 L 1540 146" fill="none" stroke="#7B5BA8" stroke-width="1.2"/>
+<text x="1415.0" y="158.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2328" text-anchor="middle">run_summary.json</text>
+<text x="1415.0" y="172.5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5A6069" text-anchor="middle">gate, scores, figures, timings</text>
+<path d="M 1290 202 L 1526 202 L 1540 216 L 1540 260 L 1290 260 Z" fill="#EFEAF6" stroke="#7B5BA8" stroke-width="1.5"/>
+<path d="M 1526 202 L 1526 216 L 1540 216" fill="none" stroke="#7B5BA8" stroke-width="1.2"/>
+<text x="1415.0" y="228.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2328" text-anchor="middle">llm_trace.jsonl · handoffs.json</text>
+<text x="1415.0" y="242.5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5A6069" text-anchor="middle">every model call and message</text>
+<path d="M 1290 596 L 1526 596 L 1540 610 L 1540 654 L 1290 654 Z" fill="#E3EEF9" stroke="#3B78B0" stroke-width="1.5"/>
+<path d="M 1526 596 L 1526 610 L 1540 610" fill="none" stroke="#3B78B0" stroke-width="1.2"/>
+<text x="1415.0" y="622.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2328" text-anchor="middle">deck.pptx</text>
+<text x="1415.0" y="636.5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5A6069" text-anchor="middle">two-column 16:9 slides</text>
+<path d="M 1290 696 L 1526 696 L 1540 710 L 1540 762 L 1290 762 Z" fill="#E3EEF9" stroke="#3B78B0" stroke-width="1.5"/>
+<path d="M 1526 696 L 1526 710 L 1540 710" fill="none" stroke="#3B78B0" stroke-width="1.2"/>
+<text x="1415.0" y="719.5" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1F2328" text-anchor="middle">deck_openui.pdf</text>
+<text x="1415.0" y="733.5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5A6069" text-anchor="middle">fixed 16:9 pages,</text>
+<text x="1415.0" y="747.5" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5A6069" text-anchor="middle">ready to submit</text>
+<path d="M 1230,507 L 1262,507 L 1262,161 L 1289,161" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 1262 161 L 1262 91" fill="none" stroke="#1F2328" stroke-width="1.5"/>
+<path d="M 1262,91 L 1289,91" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 1262,231 L 1289,231" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<circle cx="1262" cy="507" r="0"/>
+<path d="M 702,625 L 1289,625" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<path d="M 1212,729 L 1289,729" fill="none" stroke="#1F2328" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1290" y="300" width="250" height="250" rx="10" fill="#FFFFFF" stroke="#C9CED6"/>
+<text x="1304" y="324" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1F2328" text-anchor="start">Legend</text>
+<rect x="1304" y="342" width="34" height="22" rx="5" fill="#FDEBDC" stroke="#E07A2E" stroke-width="1.5"/>
+<text x="1348" y="357" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1F2328" text-anchor="start">LLM step (model writes words)</text>
+<rect x="1304" y="376" width="34" height="22" rx="5" fill="#E3EEF9" stroke="#3B78B0" stroke-width="1.5"/>
+<text x="1348" y="391" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1F2328" text-anchor="start">deterministic code</text>
+<rect x="1304" y="410" width="34" height="22" rx="5" fill="#E5F3E3" stroke="#4C9A4F" stroke-width="1.5"/>
+<text x="1348" y="425" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1F2328" text-anchor="start">check / gate (code)</text>
+<rect x="1304" y="444" width="34" height="22" rx="5" fill="#EFEAF6" stroke="#7B5BA8" stroke-width="1.5"/>
+<text x="1348" y="459" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1F2328" text-anchor="start">data, store or file</text>
+<path d="M 1304 489 L 1336 489" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ahd)"/>
+<text x="1348" y="493" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1F2328" text-anchor="start">feedback / retry loop</text>
+<text x="1304" y="522" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="start" font-style="italic">Models choose and word;</text>
+<text x="1304" y="537" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#5A6069" text-anchor="start" font-style="italic">code computes and checks.</text>
+</svg>

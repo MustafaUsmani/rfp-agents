@@ -14,6 +14,11 @@ are the constraints met?), code writes it too.
 ## 1. Architecture
 
 ### 1.1 System view
+
+![Architecture](figures/architecture.png)
+
+**Figure 1. Architecture.** An RFP is answered by three agents that share one audited context. (a) Research decomposes the RFP, gathers mock benchmarks over MCP, proposes root-cause hypotheses and builds a deterministic value model whose shown figures reconcile. (b) Strategy plans the storyline, which a plan gate checks for coverage of every requirement and scope item before a partner review; slides are written by the model or, for judgement slides, by rules, and every sentence passes wording checks and an LLM-as-judge. (c) The Engagement Lead combines deterministic guardrails with partner and CEO personas; a failed gate routes issues back (at most three rounds). (d) Rendering: code supplies every number, the model only lays out the slide in OpenUI Lang, which is parsed, type-checked and content-checked before printing to fixed 16:9 pages. Orange: model calls; blue: code; green: checks; purple: data. Vector versions: [SVG](figures/architecture.svg), [PDF](figures/architecture.pdf); regenerate with `python docs/figures/make_architecture.py`.
+
 ```mermaid
 flowchart LR
     RFP[inputs/rfp.json<br/>or rfp_revised.json] --> ORCH

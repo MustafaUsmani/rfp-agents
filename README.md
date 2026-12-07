@@ -9,6 +9,9 @@ requirement -> evidence -> slide trace. This is a simple prototype, not producti
 | 02 Strategy & Storyboarding | Builds the storyline, writes slides from deterministic facts, renders the deck |
 | 03 Engagement Lead & QA | Critiques as Partner and client CEO, runs guardrails, gates, routes fixes, escalates |
 
+
+![Architecture](docs/figures/architecture.png)
+
 ## Generated decks (in the repo)
 One folder per model version, each with a `base` run (original RFP) and a `revised` run (cap $5M, benefit in 4 months, no hardware):
 
