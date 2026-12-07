@@ -5,11 +5,16 @@
 2. Writes action titles and the 'our view' column per slide from deterministic facts (LLM, checked)."""
 import json
 
-from .. import facts, guardrails, storyline
+from .. import facts, guardrails, storyline, wording
 
 SYSTEM = ("You are a strategy consultant writing for a CEO. Write crisp action titles and bullets. "
           "Use ONLY numbers that appear in the FACTS, with the same meaning. Do not invent sources, citations, competitors or claims. "
-          "Never promise outcomes; use words like 'can', 'targets', 'expected'. Reply with ONE JSON object.")
+          "Never promise outcomes; use words like 'can', 'targets', 'expected'. "
+          "A title is a so-what sentence (max 14 words), never an instruction such as 'Present...' or 'Define...'. "
+          "Bullets interpret the facts; never copy a fact. Use names, never internal ids (K3, I4, BM-1). "
+          "Root causes are hypotheses: word them as 'likely' or 'to be tested'. "
+          "Keep every timing exactly as the facts give it. Never state what is in or out of scope unless the facts say it. "
+          "Reply with ONE JSON object.")
 
 VERIFY = ("You are a strict fact-checker. Compare each statement with the FACTS only. A statement is unfaithful if it "
           "reverses a meaning (e.g. says a removed item is the focus, says Horizon leads when it lags, calls gross 'net', "
@@ -18,7 +23,9 @@ VERIFY = ("You are a strict fact-checker. Compare each statement with the FACTS 
 
 PLANNER = ("You are the engagement manager planning a CEO deck that answers an RFP. You decide how many slides, their order, "
            "the single message each slide must prove, and which facts and visual it shows. You never write numbers: "
-           "you reference fact ids, and code fills in the numbers. Reply with ONE JSON object.")
+           "you reference fact ids, and code fills in the numbers. Every element the RFP scope lists (e.g. roadmap, "
+           "risks, governance) must be shown by some slide's facts or visual. Purposes describe what a slide proves; "
+           "root causes are hypotheses to test, not findings. Reply with ONE JSON object.")
 
 FALLBACK_LEFT = {"exec": ["Horizon can capture a risk-adjusted share of the target inside the investment cap.", "Some RFP targets exceed benchmark ceilings and are flagged."]}
 
@@ -181,8 +188,9 @@ JSON: {{"slides":[{{"role":"summary","purpose":"...","req_ids":["S1"],"facts":["
             s["ev_ids"] = [e for e in dict.fromkeys(ev) if e in ctx.evidence]
             if s["key"] in ("exec", "next"): s["ev_ids"] = []      # legacy summary slides cite via other slides
             # keep LLM wording consistent with the fact labels (annual uplift vs cumulative gain)
-            s["title"] = guardrails.normalise_terms(s["title"], ctx.model)
-            s["left"] = [guardrails.normalise_terms(t, ctx.model) for t in s["left"]]
+            names = wording.id_names(ctx)
+            s["title"] = wording.humanize_ids(guardrails.normalise_terms(s["title"], ctx.model), names)
+            s["left"] = [wording.humanize_ids(guardrails.normalise_terms(t, ctx.model), names) for t in s["left"]]
 
     # LLM writing -------------------------------------------------------------------------------
     def write_slide(self, ctx, s, feedback=None):
@@ -219,8 +227,19 @@ JSON: {{"title":"...","left":[{{"text":"...","facts":[1]}},{{"text":"...","facts
             cited = [s["right"][i - 1] for i in b["facts"] if 1 <= i <= len(s["right"])]
             return [n for f in cited for n in guardrails.numbers(f["text"])] + table_nums
 
-        def problems_of(text, p):
+        names = wording.id_names(ctx)
+        facts_list = [f["text"] for f in s["right"]]
+
+        def problems_of(text, p, title=False):
             out = []
+            if title:
+                out += wording.title_problems(text, s.get("purpose", ""))
+            elif wording.restates(text, facts_list):
+                out.append(f"'{text[:40]}...' restates a fact; give the so-what instead")
+            out += wording.hypothesis_problems([text], s) + wording.scope_claim_problems([text], ctx, s)
+            out += wording.duration_problems([text], facts_list)
+            if wording.id_leaks(text, names):
+                out.append(f"'{text[:40]}...' uses internal ids {wording.id_leaks(text, names)}; use names")
             bad = guardrails.ungrounded(text, p)
             if bad: out.append(f"'{text[:40]}...' uses numbers {bad} not in the facts it cites")
             bp = guardrails.banned_phrases(text) + guardrails.overclaims(ctx, text)
@@ -234,14 +253,14 @@ JSON: {{"title":"...","left":[{{"text":"...","facts":[1]}},{{"text":"...","facts
             except Exception as e:                    # LLM unavailable or malformed: fall back
                 problems = [str(e)]
                 break
-            title = str(out.get("title", "")).strip()
+            title = wording.humanize_ids(str(out.get("title", "")).strip(), names)
             left = []
             for b in out.get("left", [])[:4]:
                 if isinstance(b, str):                 # tolerate plain strings: they may then use no numbers
                     b = {"text": b, "facts": []}
                 if isinstance(b, dict) and str(b.get("text", "")).strip():
-                    left.append({"text": str(b["text"]).strip(), "facts": _fact_ids(b.get("facts", []))})
-            problems = problems_of(title, pool) if title else ["missing title"]
+                    left.append({"text": wording.humanize_ids(str(b["text"]).strip(), names), "facts": _fact_ids(b.get("facts", []))})
+            problems = problems_of(title, pool, title=True) if title else ["missing title"]
             good = []
             for b in left:
                 pb = problems_of(b["text"], bullet_pool(b))
@@ -254,7 +273,7 @@ JSON: {{"title":"...","left":[{{"text":"...","facts":[1]}},{{"text":"...","facts
                 s["title"], s["left"], s["left_facts"], s["generated_by"] = title, [b["text"] for b in left], [b["facts"] for b in left], "llm"
                 return
             # keep only clean bullets so the final attempt still degrades gracefully
-            title_ok = title and not problems_of(title, pool) and not any(p.startswith(f"'{title[:40]}") for p in problems)
+            title_ok = title and not problems_of(title, pool, title=True) and not any(p.startswith(f"'{title[:40]}") for p in problems)
             if title_ok and good:
                 s["title"], s["left"], s["left_facts"], s["generated_by"] = title, [b["text"] for b in good], [b["facts"] for b in good], "llm-filtered"
         if not s["left"]:                              # deterministic fallback

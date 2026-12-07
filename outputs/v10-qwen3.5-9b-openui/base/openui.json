@@ -1,33 +1,27 @@
 {
   "model": "qwen3.5:9b",
   "bundle": "https://cdn.jsdelivr.net/npm/@openuidev/browser-bundle@0.2.4/dist",
-  "seconds": 54,
+  "seconds": 99,
   "slides": [
     {
       "id": "s1",
       "left": "root = Card([view])\nview = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Request approval for $7.9M over three years within the $8.0M cap.\")\nb2 = ListItem(\"First measurable benefit expected in month 4, well within six months.\")\nb3 = ListItem(\"Cumulative gain targets $12.8M with payback about month 17.\")",
-      "right": "root = Card([tiles, table])\ntiles = OverviewCardBlock([t1, t2], \"grid\")\nt1 = OverviewCardItem(\"ask\", Text(\"text\", \"Ask\", null), MetricIndicatorInline(\"Approve $7.9M over 3 years (cap $8.0M), incl. 10% contingency\"))\nt2 = OverviewCardItem(\"gain\", Text(\"text\", \"Gain\", null), MetricIndicatorInline(\"Over 3 years (ramping up): benefits $20.8M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17\"))\ntable = Table([c1, c2])\nc1 = Col(\"Compliance\", [\"Met: $7.9M vs cap $8.0M\", \"Met: first measurable benefit month 4 (limit 6)\"])\nc2 = Col(\"Status\", [\"Met\", \"Met\"])",
-      "source": "llm-retry2",
+      "right": "root = Card([tiles, table, keptFacts])\ntiles = OverviewCardBlock([t1, t2], \"grid\")\nt1 = OverviewCardItem(\"inv\", Text(\"text\", \"Investment Ask\"), MetricIndicatorInline(\"$7.9M\"))\nt2 = OverviewCardItem(\"gain\", Text(\"text\", \"Cumulative Gain\"), MetricIndicatorInline(\"$12.8M\"))\ntable = Table([c1, c2])\nc1 = Col(\"Metric\", [\"Ask\", \"Cap\", \"First Benefit\", \"Payback\"], \"string\")\nc2 = Col(\"Value\", [\"$7.9M (3 yrs)\", \"$8.0M\", \"Month 4\", \"Month 17\"], \"string\")\nkeptFacts = MarkDownRenderer(\"- Ask: approve $7.9M over 3 years (cap $8.0M), incl. 10% contingency\\n- Over 3 years (ramping up): benefits $20.7M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17\", \"clear\")",
+      "source": "llm-retry1+facts",
       "attempts": [
         {
           "try": 1,
-          "seconds": 14,
+          "seconds": 22,
           "problems": [
-            "LineChart: this slide has no chart data; do not draw a chart, use tiles, a table or text"
+            "RIGHT: numbers not in the slide's facts: [6.7]",
+            "BarChart: this slide has no chart data; do not draw a chart, use tiles, a table or text"
           ]
         },
         {
           "try": 2,
-          "seconds": 9,
-          "problems": [
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Ask: approve $7.9M over 3 years (cap $8.0M), incl. 10% contingency'",
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Over 3 years (ramping up): benefits $20.8M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17'"
-          ]
-        },
-        {
-          "try": 3,
-          "seconds": 12,
-          "problems": []
+          "seconds": 10,
+          "problems": [],
+          "repaired": "appended dropped facts"
         }
       ]
     },
@@ -103,25 +97,32 @@
     },
     {
       "id": "s5",
-      "left": "root = Card([view, risk])\nview = ListBlock([p1, p2, p3, p4, p5], \"number\")\np1 = ListItem(\"Fresh waste reduction (ML forecast + dynamic markdown): $4.0M a year gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4\")\np2 = ListItem(\"Lost-sales recovery (availability): $2.7M a year gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6\")\np3 = ListItem(\"Pricing and promo effectiveness: $2.2M a year gross profit by Year 3 (range $1.4M-$3.1M), first signal month 9\")\np4 = ListItem(\"ML fresh forecasting plus dynamic markdown cuts food waste by 20-40% (illustrative)\")\np5 = ListItem(\"Availability programmes recover 30-50% of stockout lost sales (illustrative)\")\nrisk = TextCallout(\"warning\", \"Caveat\", \"All figures are illustrative or forecasts.\")",
-      "right": "root = Card([chart, notes])\nchart = BarChart([\"Fresh waste reduction\", \"Lost-sales recovery\", \"Pricing and promo effectiveness\", \"Assortment optimisation\", \"Supplier terms and funding\", \"Shrink reduction\"], [s1], \"grouped\", null, \"$M\")\ns1 = Series(\"Year-3 gross profit ($M a year)\", [4.05, 2.7, 2.25, 1.69, 1.52, 0.68])\nnotes = MarkDownRenderer(\"- Fresh waste reduction (ML forecast + dynamic markdown): $4.0M a year gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4\\n- Lost-sales recovery (availability): $2.7M a year gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6\\n- Pricing and promo effectiveness: $2.2M a year gross profit by Year 3 (range $1.4M-$3.1M), first signal month 9\\n- ML fresh forecasting plus dynamic markdown cuts food waste by 20-40% (illustrative)\\n- Availability programmes recover 30-50% of stockout lost sales (illustrative)\", \"clear\")",
-      "source": "llm-retry1",
+      "left": "root = Card([view, notes])\nview = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Fresh waste reduction (ML forecast + dynamic markdown): $4.1M a year gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4\")\nb2 = ListItem(\"Lost-sales recovery (availability): $2.7M a year gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6\")\nb3 = ListItem(\"Pricing and promo effectiveness: $2.2M a year gross profit by Year 3 (range $1.4M-$3.2M), first signal month 9\")\nnotes = MarkDownRenderer(\"- ML fresh forecasting plus dynamic markdown cuts food waste by 20-40% (illustrative)\\n- Availability programmes recover 30-50% of stockout lost sales (illustrative)\", \"clear\")",
+      "right": "root = Card([chart, text, keptFacts])\nchart = BarChart([\"Fresh waste reduction\", \"Lost-sales recovery\", \"Pricing and promo effectiveness\", \"Assortment optimisation\", \"Supplier terms and funding\", \"Shrink reduction\"], [s1], \"grouped\", null, \"$M a year\")\ns1 = Series(\"Year-3 gross profit ($M a year)\", [4.1, 2.7, 2.2, 1.7, 1.5, 0.7])\ntext = MarkDownRenderer(\"- Fresh waste reduction (ML forecast + dynamic markdown): $4.1M a year gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4\\n- Lost-sales recovery (availability): $2.7M a year gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6\\n- Pricing and promo effectiveness: $2.2M a year gross profit by Year 3 (range $1.4M-$3.2M), first signal month 9\", \"clear\")\nkeptFacts = MarkDownRenderer(\"- ML fresh forecasting plus dynamic markdown cuts food waste by 20-40% (illustrative)\\n- Availability programmes recover 30-50% of stockout lost sales (illustrative)\", \"clear\")",
+      "source": "llm-retry2+facts",
       "attempts": [
         {
           "try": 1,
-          "seconds": 9,
+          "seconds": 17,
           "problems": [
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Fresh waste reduction (ML forecast + dynamic markdown): $4.0M a year gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4'",
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Lost-sales recovery (availability): $2.7M a year gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6'",
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Pricing and promo effectiveness: $2.2M a year gross profit by Year 3 (range $1.4M-$3.1M), first signal month 9'",
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'ML fresh forecasting plus dynamic markdown cuts food waste by 20-40% (illustrative)'",
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Availability programmes recover 30-50% of stockout lost sales (illustrative)'"
+            "LEFT: numbers not in the slide's facts: [6.7]"
           ]
         },
         {
           "try": 2,
-          "seconds": 20,
-          "problems": []
+          "seconds": 16,
+          "problems": [
+            "RIGHT: the same text appears twice; show each point once: 'pricing and promo effectiveness'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Fresh waste reduction (ML forecast + dynamic markdown): $4.1M a year gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Lost-sales recovery (availability): $2.7M a year gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Pricing and promo effectiveness: $2.2M a year gross profit by Year 3 (range $1.4M-$3.2M), first signal month 9'"
+          ]
+        },
+        {
+          "try": 3,
+          "seconds": 18,
+          "problems": [],
+          "repaired": "appended dropped facts"
         }
       ]
     },
@@ -140,40 +141,15 @@
     },
     {
       "id": "s7",
-      "left": "root = Card([view])\nview = MarkDownRenderer(\"- Cumulative gain reaches $12.8M by Year 3, targeting payback around month 17 with 1.6x ROI.\\n- Allocate $0.9M for change management and training, plus $1.4M for forecasting models to support ramp-up.\\n- Benefits ramp 15% in Year 1, 55% in Year 2, then full run-rate by Year 3.\", \"clear\")",
-      "right": "root = Card([chart, facts])\nchart = LineChart([\"Year 1\", \"Year 2\", \"Year 3\"], [s0], null, null, null, 220)\ns0 = Series(\"Cumulative benefit minus investment ($M)\", [-1.73, 2.21, 12.83])\nfacts = MarkDownRenderer(\"- Over 3 years (ramping up): benefits $20.8M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17\\n- Change management, training and PMO: $0.9M, funded\\n- Demand forecasting and replenishment models (fresh first): $1.4M, funded\\n- Assumption: Benefits ramp 15% / 55% / full run-rate over Years 1-3\", \"clear\")",
-      "source": "fallback",
+      "left": "root = Card([view])\nview = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Cumulative gain reaches $12.8M by Year 3, targeting payback around month 17 with 1.6x ROI.\")\nb2 = ListItem(\"Allocate $0.9M for change management and training, plus $1.4M for forecasting models to support ramp-up.\")\nb3 = ListItem(\"Benefits ramp 15% in Year 1, 55% in Year 2, then full run-rate by Year 3.\")",
+      "right": "root = Card([chart, keptFacts])\nchart = AreaChart([\"Year 1\", \"Year 2\", \"Year 3\"], [s1], \"linear\", null, \"$M\")\ns1 = Series(\"Cumulative benefit minus investment ($M)\", [-1.7, 2.2, 12.8])\nkeptFacts = MarkDownRenderer(\"- Over 3 years (ramping up): benefits $20.7M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17\\n- Change management, training and PMO: $0.9M, funded\\n- Demand forecasting and replenishment models (fresh first): $1.4M, funded\\n- Assumption: Benefits ramp 15% / 55% / full run-rate over Years 1-3\", \"clear\")",
+      "source": "llm+facts",
       "attempts": [
         {
           "try": 1,
           "seconds": 8,
-          "problems": [
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Over 3 years (ramping up): benefits $20.8M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17'",
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Change management, training and PMO: $0.9M, funded'",
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Demand forecasting and replenishment models (fresh first): $1.4M, funded'",
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Assumption: Benefits ramp 15% / 55% / full run-rate over Years 1-3'"
-          ]
-        },
-        {
-          "try": 2,
-          "seconds": 15,
-          "problems": [
-            "RIGHT: the slide has chart data; draw it with a chart component",
-            "RIGHT: chart label 'Year 1' missing",
-            "RIGHT: chart label 'Year 2' missing",
-            "RIGHT: chart label 'Year 3' missing",
-            "RIGHT: chart value -1.73 of series 'Cumulative benefit minus investment ($M)' missing"
-          ]
-        },
-        {
-          "try": 3,
-          "seconds": 8,
-          "problems": [
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Over 3 years (ramping up): benefits $20.8M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17'",
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Change management, training and PMO: $0.9M, funded'",
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Demand forecasting and replenishment models (fresh first): $1.4M, funded'",
-            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Assumption: Benefits ramp 15% / 55% / full run-rate over Years 1-3'"
-          ]
+          "problems": [],
+          "repaired": "appended dropped facts"
         }
       ]
     },
@@ -250,7 +226,7 @@
     {
       "id": "s11",
       "left": "root = Card([view])\nview = ListBlock([b1, b2], \"number\")\nb1 = ListItem(\"Adopt realistic targets as board commitment; keep RFP targets for upside potential.\")\nb2 = ListItem(\"Do not shift strategy before verifying inventory turnover constraints and supplier terms.\")",
-      "right": "root = Card([tiles, notes])\ntiles = OverviewCardBlock([t1, t2], \"grid\")\nt1 = OverviewCardItem(\"funding\", Text(\"text\", \"Decision\", \"Approve Year 1 funding\"), MetricIndicatorInline(\"$3.6M\"))\nt2 = OverviewCardItem(\"access\", Text(\"text\", \"Next 30 days\", \"Data access & KPI baselines\"), MetricIndicatorInline(\"Pending\"))\nnotes = MarkDownRenderer(\"- Decision: adopt the realistic target set as the board commitment; RFP targets stay as upside\\n- Assumption: Benchmarks are illustrative mock values pending verification\", \"clear\")",
+      "right": "root = Card([tiles, notes])\ntiles = OverviewCardBlock([t1, t2], \"grid\")\nt1 = OverviewCardItem(\"funding\", Text(\"text\", \"Decision\", \"Approve Year 1 funding\"), MetricIndicatorInline(\"$3.5M\"))\nt2 = OverviewCardItem(\"access\", Text(\"text\", \"Next 30 days\", \"Data access & KPI baselines\"), MetricIndicatorInline(\"Pending\"))\nnotes = MarkDownRenderer(\"- Decision: adopt the realistic target set as the board commitment; RFP targets stay as upside\\n- Assumption: Benchmarks are illustrative mock values pending verification\", \"clear\")",
       "source": "llm",
       "attempts": [
         {

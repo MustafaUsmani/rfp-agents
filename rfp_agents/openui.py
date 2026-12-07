@@ -19,7 +19,7 @@ import re
 import time
 from pathlib import Path
 
-from . import config, guardrails
+from . import config, guardrails, wording
 from .llm import LLMError, OllamaLLM
 
 BUNDLE = "https://cdn.jsdelivr.net/npm/@openuidev/browser-bundle@0.2.4/dist"
@@ -100,7 +100,7 @@ Text("text", value, subtext?) - label line inside a tile
 MetricIndicatorInline(value, subtext?) - headline number inside a tile
 
 Design rules:
-- LEFT column = "Our view": present EVERY bullet you are given, word for word (you may group them under InlineHeader labels, use a numbered ListBlock, Steps for phases, or a TextCallout for a bullet that is a caveat or risk). The frame already prints the column labels "Our view" and "Evidence and numbers": do not add them. Show each bullet once.
+- LEFT column = "Our view": present EVERY bullet you are given, word for word (you may group them under InlineHeader labels, use a numbered ListBlock, Steps for phases, or a TextCallout for a bullet that is a caveat or risk). The frame already prints the column labels "Our view" and "Evidence and numbers": do not add them. Show each bullet once. No tables, charts, tiles or key-value lists in LEFT: they go in RIGHT.
 - RIGHT column = "Evidence and numbers": pick the components that make the data clearest: charts for series, Table or EntityList for rows, OverviewCardBlock tiles for 2-4 headline numbers, TextCallout for warnings. Keep every number exactly as given; if a chart is given, draw it with the same labels and values. Draw a chart ONLY when the slide gives "chart" data; never build one from the facts. Never add, subtract or total figures yourself: every total you show must be one given in the facts (they already add up).
 - Use ONLY the text and numbers provided. Never invent numbers, sources, percentages or targets.
 - Slides are 16:9: keep each column compact (no more than about 6 components; short labels).
@@ -301,6 +301,44 @@ def dump(stmts) -> str:
     return "\n".join(f"{k} = {dump_node(stmts[k])}" for k in order if k in stmts)
 
 
+TABLE_PAGE = 10      # the library's Table shows 10 rows and pages the rest behind arrows, which a PDF cannot click
+
+
+def split_tables(stmts) -> list:
+    """Page-safe tables: a Table longer than TABLE_PAGE rows becomes consecutive Tables of at most TABLE_PAGE rows."""
+    done = []
+    for name in [k for k, v in stmts.items() if v[0] == "call" and v[1] == "Table"]:
+        node = stmts[name]
+        if not node[2] or _resolve(stmts, node[2][0])[0] != "arr":
+            continue
+        cols = [_resolve(stmts, c) for c in _resolve(stmts, node[2][0])[1]]
+        if not cols or any(c[:2] != ("call", "Col") or len(c[2]) < 2 or _resolve(stmts, c[2][1])[0] != "arr" for c in cols):
+            continue
+        data = [_resolve(stmts, c[2][1])[1] for c in cols]
+        n = max(len(d) for d in data)
+        if n <= TABLE_PAGE:
+            continue
+        parts = []
+        for i, start in enumerate(range(0, n, TABLE_PAGE)):
+            part = f"{name}P{i + 1}" if i else name
+            stmts[part] = ("call", "Table", [("arr", [("call", "Col", [c[2][0], ("arr", d[start:start + TABLE_PAGE])] + c[2][2:])
+                                                       for c, d in zip(cols, data)])])
+            parts.append(part)
+        for v in stmts.values():                       # put the extra parts right after the original in every list
+            for arr in ([v] if v[0] == "arr" else [a for a in (v[2] if v[0] == "call" else []) if a[0] == "arr"]):
+                items = arr[1]
+                for j in range(len(items) - 1, -1, -1):
+                    if items[j] == ("ref", name):
+                        items[j + 1:j + 1] = [("ref", p) for p in parts[1:]]
+        done.append(f"split {name} ({n} rows) into {len(parts)} tables")
+    if done:                                           # the original Col statements are now inlined copies
+        used = set()
+        _walk(stmts, ("ref", "root"), used, lambda n: None)
+        for k in [k for k in stmts if k not in used and k != "root"]:
+            del stmts[k]
+    return done
+
+
 def repair(stmts) -> list:
     """Deterministic fixes for known positional slips; the content is untouched. Returns what was fixed."""
     fixed = []
@@ -393,6 +431,7 @@ def check_content(ctx, slide, left, right) -> list:
     """Content guardrails: bullets kept, numbers grounded, data kept, no banned phrases or over-claims."""
     probs = []
     pool = guardrails.allowed_numbers(ctx, slide)
+    names = wording.id_names(ctx)
     # text the agents already wrote and checked; only what the composer adds is checked again
     known = sorted({*slide["left"], *(f["text"] for f in slide["right"]),
                     *(str(c) for row in (slide.get("table") or []) for c in row)}, key=len, reverse=True)
@@ -424,6 +463,22 @@ def check_content(ctx, slide, left, right) -> list:
         hits = guardrails.banned_phrases(text) + guardrails.overclaims(ctx, text)
         if hits:
             probs.append(f"{col}: banned or over-claiming wording: {hits[:3]}")
+        added = [x for x in new if x.strip()]
+        for p in wording.scope_claim_problems(added, ctx, slide) + wording.hypothesis_problems(added, slide):
+            probs.append(f"{col}: {p}")
+        leaks = wording.id_leaks(text, names)
+        if leaks:
+            probs.append(f"{col}: internal ids {leaks} in text; use the names instead")
+    # one point, one place: a fact sits in RIGHT only, and nothing is shown in both columns
+    lstrs = _strings_and_data(left)[0]
+    rkeys = {_norm(x) for x in _strings_and_data(right)[0] if len(_norm(x)) > 25}
+    cross = [x for x in lstrs if len(_norm(x)) > 25 and _norm(x) in rkeys]
+    if cross:
+        probs.append(f"LEFT and RIGHT both show {cross[0][:60]!r}; show each point once")
+    bullets, ljoined = {_norm(b) for b in slide["left"]}, _norm(" ".join(lstrs))
+    placed = [f["text"] for f in slide["right"] if _norm(f["text"]) not in bullets and _norm(f["text"]) in ljoined]
+    if placed:
+        probs.append(f"LEFT: {placed[0][:60]!r} is a fact; it belongs in the RIGHT column only")
     ltext = _norm(" ".join(_strings_and_data(left)[0]))
     for b in slide["left"]:
         if _norm(b) not in ltext:
@@ -437,6 +492,9 @@ def check_content(ctx, slide, left, right) -> list:
     for col, stmts in (("LEFT", left), ("RIGHT", right)):
         for d in guardrails.equation_errors(" | ".join(_strings_and_data(stmts)[0]), S):
             probs.append(f"{col}: arithmetic: {d}; use the figures exactly as given, do not compute new totals")
+    in_left = sorted({n[1] for n in _calls(left) if n[1] in DATA.split("|")})
+    if in_left:
+        probs.append(f"LEFT: {in_left[0]} belongs in the RIGHT column; LEFT is the written view only (lists, steps, callouts, text)")
     drawn = [n[1] for n in _calls(left) + _calls(right) if n[0] == "call" and n[1] in CHARTS]
     if drawn and not slide.get("chart"):
         # a chart built from loose facts invents a shape (a timeline, a trend) the value model never produced
@@ -652,7 +710,7 @@ def html(ctx, doc) -> str:
         for k in ("left", "right"):                 # deterministic repairs also apply to saved layouts
             try:
                 st = parse(u[k])
-                if repair(st):
+                if repair(st) + split_tables(st):
                     u[k] = dump(st)
             except ParseError:
                 pass
@@ -686,8 +744,6 @@ PAGE = """<!DOCTYPE html>
  .col .lab{font-size:11px;font-weight:700;letter-spacing:.06em;color:#e07a10;margin-bottom:4px}
  .col.over{outline:2px dashed #c0392b}
  .foot{display:flex;justify-content:space-between;font-size:11px;color:#777;padding-top:6px;gap:12px}
- .badge{font-size:10px;padding:1px 6px;border-radius:8px;background:#eef;color:#335}
- .badge.fallback{background:#fde8e8;color:#922}
  .err{color:#a00;font-size:12px;white-space:pre-wrap}
  details.src{display:none;max-width:1280px;margin:-10px auto 16px;font-size:12px}
  body.showsrc details.src{display:block}
@@ -717,7 +773,7 @@ if (!window.__OpenUI) {
       <div class="cols"><div class="col" data-col="left"><div class="lab">OUR VIEW</div><div class="mount"></div></div>
       <div class="col" data-col="right"><div class="lab">EVIDENCE AND NUMBERS</div><div class="mount"></div></div></div>
       <div class="foot"><span>Trace: ${esc(s.req.join(' '))} | Evidence: ${esc(s.ev.join(' ') || 'see slides cited')}${s.flags.length ? ' | ' + esc(s.flags.join('; ')) : ''}</span>
-      <span><span class="badge ${s.source === 'fallback' ? 'fallback' : ''}">UI: ${esc(s.source)}</span> ${s.n}</span></div>`;
+      <span>${s.n}</span></div>`;
     deck.appendChild(el);
     const src = document.createElement('details'); src.className = 'src';
     src.innerHTML = `<summary>${s.id} OpenUI source (${esc(s.source)})</summary><pre>LEFT\\n${esc(s.left)}\\n\\nRIGHT\\n${esc(s.right)}</pre>`;

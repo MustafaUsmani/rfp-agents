@@ -1,6 +1,6 @@
 """Agent 1: Research & Analysis.
 Decomposes the RFP, pulls benchmarks via MCP, hypothesises root causes (LLM), sizes value (deterministic)."""
-from .. import guardrails, value_model
+from .. import guardrails, storyline, value_model, wording
 
 SYSTEM = ("You are a senior retail-operations analyst. Be specific and sceptical. "
           "Use ONLY numbers given to you. Label hypotheses as hypotheses. Reply with ONE JSON object.")
@@ -41,6 +41,11 @@ JSON: {{"issue_tree":[{{"scope_id":"S1","questions":["...","..."]}}]}}""")
             ctx.evidence[b["id"]].update(metric=b["metric"], low=b["low"], high=b["high"], unit=b["unit"], kpi=b.get("kpi"))
         self.assump = self.mcp.call("benchmarks", "get_lever_assumptions")
         ctx.risks = self.assump["risks"]
+        # practices for the scope's non-numeric elements (e.g. governance, integration), chosen by the RFP's own words
+        terms = [el for _, el in storyline.scope_elements(ctx.rfp)]
+        for p in self.mcp.call("engagement", "search_delivery_practices", terms=terms):
+            ctx.practices.append(p)
+            ctx.add_evidence(p["id"], p["text"], "mock:engagement MCP (firm delivery practices)", False, "practice", mock=True)
 
     # 3. root causes (LLM, validated) --------------------------------------------------------
     def root_causes(self, ctx):
@@ -50,13 +55,14 @@ JSON: {{"issue_tree":[{{"scope_id":"S1","questions":["...","..."]}}]}}""")
         out = self.llm.json(SYSTEM, f"""Grocery retailer: {ctx.rfp['summary']}
 KPIs:\n{kp}\nBenchmarks (illustrative):\n{bms}
 List 4 root-cause HYPOTHESES for weak forecasts, stockouts and waste. Each must be a short sentence (max 25 words),
-cite evidence_ids from the lists above (RFP-K* or BM-*), give confidence high|medium|low.
+cite evidence_ids from the lists above (RFP-K* or BM-*) in "evidence_ids" only: the "cause" text uses names, never ids.
+Word each cause as a hypothesis to test ("likely", "may"), not as a proven fact. Give confidence high|medium|low.
 JSON: {{"root_causes":[{{"area":"forecasting","cause":"...","evidence_ids":["RFP-K6","BM-1"],"confidence":"medium","validate":"how to test with data"}}]}}""")
         pool = guardrails.numbers(str(ctx.rfp["kpis"])) + [n for e in ctx.evidence.values() for n in guardrails.numbers(e["claim"])]
-        good = []
+        good, names = [], wording.id_names(ctx)
         for rc in out.get("root_causes", []):
             ids = [i for i in rc.get("evidence_ids", []) if i in ctx.evidence]
-            text = str(rc.get("cause", ""))
+            text = wording.humanize_ids(str(rc.get("cause", "")), names)   # ids stay in evidence_ids, names in text
             if not text or guardrails.ungrounded(text, pool) or guardrails.banned_phrases(text):
                 continue                                     # guardrail: drop ungrounded or overpromising causes
             good.append({"area": str(rc.get("area", "")), "cause": text, "evidence_ids": ids,
@@ -83,8 +89,12 @@ JSON: {{"root_causes":[{{"area":"forecasting","cause":"...","evidence_ids":["RFP
         ctx.data_gaps += ["No SKU-store level sales, stock and waste history provided",
                           "No supplier-level delivery data to segment by maturity",
                           "Current markdown and promo rules unknown"]
+        gaps = storyline.unsupported_scope(ctx)
+        if gaps:
+            sn = {x["id"]: x["name"] for x in ctx.rfp["scope"]}
+            ctx.data_gaps.append("No evidence yet on these scope items: " + "; ".join(f"{el} ({sn[sid]})" for sid, el in gaps))
         if m["costs_dropped"]:
-            ctx.data_gaps.append("Descoped items could be revisited if the envelope grows: " + ", ".join(c["id"] for c in m["costs_dropped"]))
+            ctx.data_gaps.append("Descoped items could be revisited if the envelope grows: " + "; ".join(c["name"] for c in m["costs_dropped"]))
 
     # 5. respond to Engagement Lead challenges ------------------------------------------------
     def respond(self, ctx, issues):

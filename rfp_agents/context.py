@@ -16,6 +16,7 @@ class Context:
     assumptions: list = field(default_factory=list)
     data_gaps: list = field(default_factory=list)
     risks: list = field(default_factory=list)
+    practices: list = field(default_factory=list)      # delivery practices (governance, integration...) the scope asks for
     storyline: dict = field(default_factory=dict)      # the model's slide plan, plan-gate attempts, Lead critique
     slides: list = field(default_factory=list)         # see agents/strategy.py
     reviews: list = field(default_factory=list)        # one entry per critique round

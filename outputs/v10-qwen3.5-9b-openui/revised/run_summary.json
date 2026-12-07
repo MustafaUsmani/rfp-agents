@@ -53,11 +53,11 @@
   "mcp_calls": 9,
   "seconds": 808,
   "ui_model": "qwen3.5:9b",
-  "ui_seconds": 286,
+  "ui_seconds": 17,
   "ui_sources": {
     "fallback": 2,
-    "llm": 7,
-    "llm-retry1": 2,
+    "llm": 8,
+    "llm-retry1": 1,
     "llm-retry2": 1
   },
   "ui_pdf": "deck_openui.pdf"

@@ -10,6 +10,9 @@ the model chooses what to show, the code supplies every number. This module hold
 - validate(): the plan gate (slide count, coverage, valid references, visual fits its data)
 - default_plan(): the fallback storyline when the model cannot produce a valid plan
 """
+import re
+
+from . import wording
 from .figures import r1, shown
 
 M = lambda x: f"${r1(x):.1f}M"          # half-up, so 4.05 shows as 4.1 everywhere
@@ -27,6 +30,13 @@ VISUALS = {
     "constraint_table": "table: every hard constraint and whether the plan meets it; bullets written by rule",
     "cost_table": "table: investment items, amount, funded or dropped",
     "roadmap_table": "table: phases, months and what happens; first benefit month",
+}
+# what each visual shows, for scope coverage (words the RFP may use for it)
+VISUAL_TOPICS = {
+    "benefit_vs_investment": "benefits costs investment", "cumulative_position": "payback roi benefits investment",
+    "lever_value": "benefits value levers", "kpi_gap": "targets kpis gap", "kpi_table": "targets kpis realism",
+    "benchmark_table": "benchmarks comparison", "constraint_table": "constraints compliance",
+    "cost_table": "costs investment budget", "roadmap_table": "roadmap timeline phases plan",
 }
 
 
@@ -74,17 +84,21 @@ def catalogue(ctx) -> dict:
     S = shown(m)                                  # reconciled figures: every sum and difference shown adds up
     C = {}
 
-    def add(ref, text, ev):
-        C[ref] = {"text": text, "ev": [e for e in dict.fromkeys(ev) if e in ctx.evidence]}
+    names = wording.id_names(ctx)
+
+    def add(ref, text, ev, topics=""):
+        C[ref] = {"text": wording.humanize_ids(text, names), "ev": [e for e in dict.fromkeys(ev) if e in ctx.evidence],
+                  "topics": topics}
 
     n = {s: sum(1 for k in m["kpis"] if k["status"] == s) for s in ("achievable", "stretch", "unrealistic")}
     yrs = rfp.get("horizon_years", 3)
     add("MODEL-ASK", f"Ask: approve {M(S['invest_total'])} over {yrs} years (cap {M(m['invest_cap'])}), "
-                     f"incl. {int(m['contingency_pct'] * 100)}% contingency", ["MODEL-COST"])
+                     f"incl. {int(m['contingency_pct'] * 100)}% contingency", ["MODEL-COST"], "costs investment budget")
     add("MODEL-UPLIFT", f"Annual gross-profit uplift reached in Year {yrs} (risk-adjusted): {M(S['run_rate_net_gp'])} a year "
                         f"(range {M(m['net_gp_range'][0])}-{M(m['net_gp_range'][1])})", ["MODEL-ROI"])
     add("MODEL-GAIN", f"Over {yrs} years (ramping up): benefits {M(S['cum_benefit'])} minus investment {M(S['invest_total'])} "
-                      f"= {M(S['net_3yr'])} cumulative gain; ROI {S['roi_x']:.1f}x, payback about month {m['payback_month']}", ["MODEL-ROI"])
+                      f"= {M(S['net_3yr'])} cumulative gain; ROI {S['roi_x']:.1f}x, payback about month {m['payback_month']}", ["MODEL-ROI"],
+        "benefits costs roi payback")
     add("MODEL-FIRST", f"First measurable benefit in month {m['first_benefit_month']}", ["MODEL-ROI"])
     add("MODEL-REALISM", f"Of {len(m['kpis'])} RFP targets: {n['achievable']} achievable, {n['stretch']} stretch, "
                          f"{n['unrealistic']} not realistic in {yrs} years", ["MODEL-KPI"])
@@ -117,19 +131,21 @@ def catalogue(ctx) -> dict:
         if e.get("kind") == "benchmark":
             add(e["id"], e["claim"] + " (illustrative)", [e["id"]])
     for i, rc in enumerate(ctx.root_causes, 1):
-        add(f"RC-{i}", f"Hypothesis [{rc['confidence']}]: {rc['cause']}", rc.get("evidence_ids") or ["MODEL-KPI"])
+        add(f"RC-{i}", f"Hypothesis [{rc['confidence']}]: {rc['cause']}", rc.get("evidence_ids") or ["MODEL-KPI"], "root causes hypotheses")
     for c in m["costs_funded"]:
-        add(f"COST-{c['id']}", f"{c['name']}: {M(S['cost_items'].get(c['id'], c['usd_m']))}, funded", ["MODEL-COST"])
+        add(f"COST-{c['id']}", f"{c['name']}: {M(S['cost_items'].get(c['id'], c['usd_m']))}, funded", ["MODEL-COST"], "costs investment")
     for c in m["costs_dropped"]:
-        add(f"COST-{c['id']}", f"{c['name']}: {M(c['usd_m'])}, NOT funded ({c['reason']})", ["MODEL-COST"])
+        add(f"COST-{c['id']}", f"{c['name']}: {M(c['usd_m'])}, NOT funded ({c['reason']})", ["MODEL-COST"], "costs")
     for i, r in enumerate(ctx.risks, 1):
-        add(f"RISK-{i}", f"Risk: {r['risk']}. Mitigation: {r['mitigation']}", ["MODEL-COST"])
+        add(f"RISK-{i}", f"Risk: {r['risk']}. Mitigation: {r['mitigation']}", ["MODEL-COST"], "risks mitigation")
     for i, a in enumerate(ctx.assumptions, 1):
-        add(f"ASSUME-{i}", f"Assumption: {a}", ["MODEL-COST"])
+        add(f"ASSUME-{i}", f"Assumption: {a}", ["MODEL-COST"], "assumptions")
     for i, g in enumerate(ctx.data_gaps, 1):
-        add(f"GAP-{i}", f"Data gap: {g}", ["MODEL-COST"])
+        add(f"GAP-{i}", f"Data gap: {g}", ["MODEL-COST"], "data gaps")
+    for p in getattr(ctx, "practices", None) or []:          # delivery practices (mock, via MCP) the RFP scope asks about
+        add(p["id"], f"Proposed approach: {p['text']}", [p["id"]], " ".join(p.get("topics", [])))
     for i, (when, what) in enumerate(_phases(ctx), 1):
-        add(f"PHASE-{i}", f"{when}: {what}", ["MODEL-COST", "MODEL-ROI"])
+        add(f"PHASE-{i}", f"{when}: {what}", ["MODEL-COST", "MODEL-ROI"], "roadmap timeline phases")
     add("NEXT-FUND", f"Decision: approve Year 1 funding ({M(S['costs_by_year'][0])}) and name an executive sponsor", ["MODEL-COST"])
     add("NEXT-TARGETS", "Decision: adopt the realistic target set as the board commitment; RFP targets stay as upside", ["MODEL-KPI"])
     add("NEXT-30", "Next 30 days: data access, KPI baselines, benchmark verification", ["MODEL-COST"])
@@ -201,6 +217,73 @@ def build_visual(ctx, v):
 
 # --- the plan gate -------------------------------------------------------------------------------
 
+def _key(w):
+    return wording._stem(w).replace("z", "s")[:5]
+
+
+def scope_elements(rfp) -> list:
+    """[(scope id, element)]: the items each scope line lists, e.g. 'Benefits, costs, ROI, risks, roadmap'."""
+    out = []
+    for s in rfp.get("scope", []):
+        for el in re.split(r",|;|/|\band\b|&", s.get("text", "")):
+            if wording.content_words(el):
+                out.append((s["id"], el.strip()))
+    return out
+
+
+def _shows(element, text) -> bool:
+    """An element is shown when its head noun (last content word) appears in the text, matched on its stem."""
+    head = _key(wording.content_words(element)[-1])
+    return head in {_key(w) for w in wording.content_words(text)}
+
+
+def _ref_text(cat, ref):
+    return f"{cat[ref]['text']} {cat[ref].get('topics', '')}"
+
+
+def scope_support(ctx, cat=None) -> dict:
+    """(scope id, element) -> refs and visuals that can show it; [] when the evidence has nothing on it."""
+    cat = cat or catalogue(ctx)
+    out = {}
+    for sid, el in scope_elements(ctx.rfp):
+        vis = [f"visual:{v}" for v, t in VISUAL_TOPICS.items() if _shows(el, t)]
+        out[(sid, el)] = vis + [r for r in cat if _shows(el, _ref_text(cat, r))]
+    return out
+
+
+def uncovered_scope(ctx, slides, cat=None) -> list:
+    """[(scope id, element, support)] for elements the evidence supports but no slide shows."""
+    cat = cat or catalogue(ctx)
+    shown_text = " ".join(" ".join(_ref_text(cat, r) for r in s["facts"] if r in cat)
+                          + " " + VISUAL_TOPICS.get(s["visual"].get("type"), "") for s in slides)
+    return [(sid, el, sup) for (sid, el), sup in scope_support(ctx, cat).items() if sup and not _shows(el, shown_text)]
+
+
+def unsupported_scope(ctx) -> list:
+    return [(sid, el) for (sid, el), sup in scope_support(ctx).items() if not sup]
+
+
+def cover_scope(ctx, plan) -> list:
+    """Deterministic fix for the default storyline: show every supported scope element somewhere."""
+    cat = catalogue(ctx)
+    for sid, el, _ in uncovered_scope(ctx, plan, cat):
+        sup = next((x[2] for x in uncovered_scope(ctx, plan, cat) if x[:2] == (sid, el)), None)
+        if sup is None:                              # an earlier fix already shows it
+            continue
+        home = next((p for p in plan if sid in p["req_ids"] and p["role"] == "analysis"), None)
+        vis = [x.split(":", 1)[1] for x in sup if x.startswith("visual:")]
+        refs = [x for x in sup if not x.startswith("visual:")]
+        if home and refs and len(home["facts"]) < 6:
+            home["facts"].append(refs[0])
+        elif home and vis and home["visual"].get("type", "none") == "none":
+            home["visual"] = {"type": vis[0]}
+        elif len(plan) < ctx.rfp["deliverable"]["max_slides"]:
+            plan.insert(max(1, len(plan) - 1), {"role": "analysis", "purpose": f"{el[:1].upper() + el[1:]}: our approach",
+                                                "req_ids": [sid], "facts": refs[:4],
+                                                "visual": {"type": vis[0] if vis and not refs else "none"}})
+    return plan
+
+
 def implied_reqs(ctx, refs):
     """A slide that shows a KPI, constraint, lever or cost fact also covers that requirement."""
     smap = {s["key"]: s["id"] for s in ctx.rfp["scope"]}
@@ -267,6 +350,9 @@ def validate(ctx, raw):
         slides.append({"role": role, "purpose": purpose, "req_ids": list(dict.fromkeys(req)), "facts": refs, "visual": v})
     if slides and slides[0]["role"] != "summary":
         problems.append("slide 1 must be the summary (answer first)")
+    for sid, el, sup in uncovered_scope(ctx, slides, cat):
+        hint = " or ".join(x.replace("visual:", "visual ") for x in sup[:3])
+        problems.append(f"scope {sid} asks for '{el}' but no slide shows it: add {hint} to a slide")
     missing = sorted(reqs - {r for s in slides for r in s["req_ids"]})
     if missing:
         how = [f"{r}: add {r} to a slide's req_ids" + (f" and fact {h}" if h else "")
@@ -306,4 +392,4 @@ def default_plan(ctx):
               + (["GAP-1"] if ctx.data_gaps else []), "visual": {"type": "none"}},
              {"role": "decision", "purpose": "Decisions needed and next 90 days", "req_ids": [scope[-1]["id"]],
               "facts": ["NEXT-FUND", "NEXT-TARGETS", "NEXT-30", "NEXT-90"], "visual": {"type": "none"}}]
-    return plan[:rfp["deliverable"]["max_slides"]]
+    return cover_scope(ctx, plan[:rfp["deliverable"]["max_slides"]])

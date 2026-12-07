@@ -38,6 +38,9 @@ chart and table, the plan gate, guardrails, the gate decision, the three judgeme
 | Honesty on targets | blocks text claiming to "hit/achieve/deliver" an RFP target the value model rates stretch or unrealistic |
 | Constraints | cap <= $8M, first benefit within window, no hardware (revised), no double counting, reconciliation of lever sum |
 | Traceability | unknown IDs, uncovered requirements, slides without evidence |
+| Scope elements | every item a scope line lists (e.g. "Benefits, costs, ROI, risks, roadmap") must be shown by some slide's facts or visual; matched on the item's head noun, so it works for any RFP. Items with no evidence become a data gap instead of invented content (`storyline.scope_support`, plan gate) |
+| Wording (`wording.py`) | titles are a so-what sentence (no "Present..."/"Define...", not the planner's purpose, max 14 words); causes on hypothesis slides carry a hedge ("likely", "to be tested"); "excludes X" / "limited to X" only when X is in the facts or the RFP; a timing tied to a subject must match the facts ("pilot in 30 days" vs "90 days"); bullets that copy a fact are rejected; internal ids (K3, I4, BM-1) are replaced by names and flagged if any remain. The Strategy writer retries on these, the gate routes them back, the OpenUI composer checks its own added text |
+| One point, one place (OpenUI) | a fact may not sit in the left column, and no text may appear in both columns |
 
 ### MCP templates (mock data, no real integration)
 `rfp_agents/mcp_templates/`: `engagement_server` (playbook, QA rubric, gate policy, past engagements), `lead_server` (CEO profile, stakeholders, partner profile), `benchmarks_server` (benchmarks, lever and cost assumptions). Each JSON record names a `suggested_source` (where the real data would come from: CRM, firm knowledge base, ECR/WRAP/GS1 studies, analyst reports). To go real, replace `_common.load()` with the real call. `MCP_MODE=inprocess` calls the functions directly; `MCP_MODE=stdio` launches each as a genuine MCP server (`python -m rfp_agents.mcp_templates.lead_server`).
@@ -152,6 +155,27 @@ Two runs before these fixes fell back to the default 13-slide storyline because 
 instead of fact `CON-C4`; the plan gate's feedback now names the right fact id, and the next run planned 11 slides.
 Slides 1 and 8 of the base deck were recomposed (`python run.py openui <run_dir> --slides s1,s8`) after the
 "Approved" check was added; the revised deck's saved layouts were re-rendered with the heading repair.
+
+**Arithmetic re-render (after the runs, no new agent calls).** The base deck said "benefits $20.8M minus investment
+$7.9M = $12.8M" and showed year costs summing to $8.0M against $7.9M; figures are now reconciled (`figures.py`) and
+checked (`check_arithmetic`). Both v10 runs were re-rendered from their saved context. One agent bullet that quoted
+the old rounding ("$4.0M" for fresh waste, now $4.1M) was updated by a strict old-to-new figure map, only where the
+slide's facts carry the new figure. The OpenUI layouts that quoted old figures were recomposed on Ollama (base slides
+1, 5, 7, 11; revised 6, 7, 8): all were accepted from the model, three after code appended facts the model had left
+out. A long cost table that OpenUI paged behind arrows is now split into tables of at most 10 rows, and tables or
+charts in the left column are rejected. Result: no broken identity, no wrong equation or ROI, no paged table, no
+stale figure in either PDF.
+
+**Review fixes (code only; decks not regenerated yet).** A review of the revised v10 deck found: no roadmap page, "UI:
+llm/fallback" badges on every page, an unsupported "scope excludes non-fresh categories" bullet and a decision shown
+twice on the last page, two titles that were the planner's instructions ("Present the funded investment...", "Define
+the immediate next steps...") with "30 days" for a pilot the facts put at 90, cost ids ("I4, I3, I5, I6") instead of
+names, causes stated as proven ("indicating model failure"), and nothing on data governance (scope S5). All are now
+caught or fixed generically: badges removed from the page template; scope-element coverage in the plan gate (roadmap,
+governance and every other listed item); delivery practices (governance, integration, adoption) served as mock data
+by `engagement_server.search_delivery_practices` and chosen by the RFP's own scope words; and the wording checks
+above. Replayed on the saved revised deck, the checks flag every one of these items. The decks in `outputs/` still
+show the old text until the pipeline is run again.
 
 ## Known limitations
 - Every model tested still produces some slides whose meaning drifts from the facts; see the comparison above.

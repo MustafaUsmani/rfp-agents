@@ -108,6 +108,8 @@ def check_slides(ctx) -> list:
     v = []
     req_ids = set(ctx.req_ids())
     n, lim = len(ctx.slides), ctx.rfp["deliverable"]
+    from . import wording
+    names = wording.id_names(ctx)
     if not lim["min_slides"] <= n <= lim["max_slides"]:
         v.append(dict(rule="slide_count", severity="blocker", slide=None, detail=f"{n} slides, need {lim['min_slides']}-{lim['max_slides']}"))
     for s in ctx.slides:
@@ -131,6 +133,10 @@ def check_slides(ctx) -> list:
                 v.append(dict(rule="traceability", severity="major", slide=sid, detail=f"unknown evidence {e}"))
         if not s.get("ev_ids") and s["key"] not in GLOBAL_SLIDES:
             v.append(dict(rule="traceability", severity="major", slide=sid, detail="slide cites no evidence"))
+        # wording: so-what titles, hypotheses as hypotheses, no invented scope claims, timings as in the facts, names not ids
+        bullets = [] if s.get("generated_by") == "fallback" else s.get("left", [])
+        for p in wording.slide_text_problems(ctx, s, s.get("title", ""), bullets, names):
+            v.append(dict(rule="wording", severity="minor" if p.startswith("title has") else "major", slide=sid, detail=p))
         if len(s.get("left", [])) > 4 or len(s.get("right", [])) > 7:
             v.append(dict(rule="density", severity="minor", slide=sid, detail="too many bullets"))
     covered = {r for s in ctx.slides for r in s.get("req_ids", [])}

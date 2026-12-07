@@ -30,5 +30,13 @@ def search_past_engagements(topic: str = "") -> list:
     return [r for r in rows if not topic or topic.lower() in (r["title"] + r["lesson"]).lower()]
 
 
+@tool
+def search_delivery_practices(terms: list[str] | None = None) -> list:
+    """Delivery practices (governance, integration, adoption...) whose topics match any of the terms."""
+    rows = load("engagement").get("delivery_practices", [])
+    want = [t.lower().strip() for t in (terms or []) if t and t.strip()]
+    return [r for r in rows if not want or any(w in tp or tp in w for w in want for tp in r["topics"])]
+
+
 if __name__ == "__main__":
     serve("rfp-engagement", TOOLS)

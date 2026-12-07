@@ -104,7 +104,7 @@ Three servers expose tools over mock JSON data (`data/*.json`); each record name
 
 | Server | Tools | Used by |
 |---|---|---|
-| `engagement_server` | playbook (house rules, red lines), QA rubric, gate policy, past engagements | Lead |
+| `engagement_server` | playbook (house rules, red lines), QA rubric, gate policy, past engagements; delivery practices (governance, integration, adoption) matched to the RFP's scope words | Lead; Research (practices) |
 | `lead_server` | client CEO profile, stakeholders, partner profile | Lead |
 | `benchmarks_server` | benchmarks; lever assumptions (levers, cost catalogue, ramp, haircut, risks) | Research |
 
@@ -221,6 +221,16 @@ verdicts and constraint checks are recomputed, and the planner builds a new stor
   carries subtotal, contingency and total rows. `guardrails.check_arithmetic` blocks a broken identity and flags any
   "$A minus/plus $B = $C" or ROI on a slide that does not compute; the OpenUI composer applies the same check to layouts.
   Exact values stay in the model for the gate and `run_summary.json`.
+- **Wording checks (`wording.py`).** Generic, data-driven checks on everything a model writes: so-what titles (not an
+  instruction, not the planner's purpose, max 14 words); hedged causes on slides that show hypotheses; scope claims
+  ("excludes X", "limited to X") only when X appears in the facts or the RFP; a timing tied to a subject must match the
+  facts; no bullet that copies a fact; internal ids replaced by names (`humanize_ids`) and flagged if any remain. The
+  writer retries on them, `check_slides` reports them for routing, and the OpenUI composer checks the text it adds, plus
+  "one point, one place": no fact in the left column, no text in both columns.
+- **Scope-element coverage.** The plan gate splits each RFP scope line into its items (e.g. "Benefits, costs, ROI,
+  risks, roadmap") and requires every item the evidence supports to be shown by a slide's facts or visual (matched on
+  the item's head noun and on topic tags of facts and visuals). Items with no support become a stated data gap, not
+  invented content. The default storyline adds what is missing to the slide for that scope item.
 - **Terminology normalisation.** `guardrails.normalise_terms` rewrites ambiguous labels such as "net benefit" or "net
   gain" to "annual gross-profit uplift" or "cumulative 3-year gain", choosing by the number the sentence cites.
 

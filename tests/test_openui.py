@@ -78,6 +78,16 @@ class OpenUITests(unittest.TestCase):
         bad = GOOD.replace('"target 2.5%"', '"$4.1M minus $2.5M = $1.0M"')
         self.assertIn("arithmetic", " ".join(self.check(bad)))
 
+    def test_long_table_is_split_not_paged(self):
+        rows = ", ".join(f'"r{i}"' for i in range(12))
+        st = openui.parse(f'root = Card([t, n])\nt = Table([c])\nc = Col("Item", [{rows}])\nn = TextContent("after")')
+        self.assertTrue(openui.split_tables(st))
+        self.assertEqual(openui.check_program(st), [])
+        kids = [x[1] for x in st["root"][2][0][1]]
+        self.assertEqual(kids, ["t", "tP2", "n"])                       # order kept, all 12 rows shown
+        sizes = [len(openui._resolve(st, openui._resolve(st, st[k])[2][0])[1][0][2][1][1]) for k in ("t", "tP2")]
+        self.assertEqual(sizes, [10, 2])
+
     def test_fallback_passes_own_checks(self):
         l, r = openui.fallback(SLIDE)
         L, R = openui.parse(l), openui.parse(r)

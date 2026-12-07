@@ -1,7 +1,7 @@
 {
   "model": "qwen3.5:9b",
   "bundle": "https://cdn.jsdelivr.net/npm/@openuidev/browser-bundle@0.2.4/dist",
-  "seconds": 286,
+  "seconds": 17,
   "slides": [
     {
       "id": "s1",
@@ -102,41 +102,34 @@
     },
     {
       "id": "s6",
-      "left": "root = Card([view])\nview = ListBlock([b1, b2, b3, b4], \"number\")\nb1 = ListItem(\"Data foundation and integration layer (reads from ERP/POS, no replacement): $1.5M, funded\")\nb2 = ListItem(\"Demand forecasting and replenishment models (fresh first): $1.4M, funded\")\nb3 = ListItem(\"Waste and shrink analytics, store workflows: $0.4M, funded\")\nb4 = ListItem(\"Change management, training and PMO: $0.9M, funded\")",
-      "right": "root = Card([table])\ntable = Table([c1, c2, c3])\nc1 = Col(\"Item\", [\"Change management, training and PMO\", \"Demand forecasting and replenishment models\", \"Data foundation and integration layer\", \"Waste and shrink analytics, store workflows\", \"Supplier collaboration portal and OTIF scorecards\", \"Inventory and DC network optimisation\", \"Pricing, promo and markdown analytics\", \"Store execution tooling\"])\nc2 = Col(\"$M\", [\"0.9\", \"1.4\", \"1.5\", \"0.4\", \"0.7\", \"0.9\", \"0.8\", \"0.6\"])\nc3 = Col(\"Status\", [\"Funded\", \"Funded\", \"Funded\", \"Funded\", \"Dropped\", \"Dropped\", \"Dropped\", \"Dropped\"])",
-      "source": "llm-retry1",
+      "left": "root = Card([view, risk])\nview = ListBlock([p1, p2, p3, p4], \"number\")\np1 = ListItem(\"Data foundation and integration layer (reads from ERP/POS, no replacement): $1.5M, funded\")\np2 = ListItem(\"Demand forecasting and replenishment models (fresh first): $1.4M, funded\")\np3 = ListItem(\"Waste and shrink analytics, store workflows: $0.4M, funded\")\np4 = ListItem(\"Change management, training and PMO: $0.9M, funded\")\nrisk = TextCallout(\"warning\", \"Excluded items due to constraints\", \"Supplier collaboration portal and OTIF scorecards: $0.7M\\nInventory and DC network optimisation: $0.9M\\nPricing, promo and markdown analytics: $0.8M\\nStore execution tooling: $0.6M\")",
+      "right": "root = Card([table])\ntable = Table([c1, c2, c3])\nc1 = Col(\"Item\", [\"Change management, training and PMO\", \"Demand forecasting and replenishment models\", \"Data foundation and integration layer\", \"Waste and shrink analytics, store workflows\", \"Funded items subtotal\", \"Contingency (10%)\", \"Total investment\", \"Supplier collaboration portal and OTIF scorecards\", \"Inventory and DC network optimisation\", \"Pricing, promo and markdown analytics\", \"Store execution tooling\"], \"string\")\nc2 = Col(\"$M\", [0.9, 1.4, 1.5, 0.4, 4.2, 0.4, 4.6, 0.7, 0.9, 0.8, 0.6], \"number\")\nc3 = Col(\"Status\", [\"Funded\", \"Funded\", \"Funded\", \"Funded\", \"\", \"\", \"cap 5.0\", \"Dropped\", \"Dropped\", \"Dropped\", \"Dropped\"], \"string\")",
+      "source": "llm",
       "attempts": [
         {
           "try": 1,
-          "seconds": 18,
-          "problems": [
-            "RIGHT: numbers not in the slide's facts: [3.0, 5.2]"
-          ]
-        },
-        {
-          "try": 2,
-          "seconds": 12,
+          "seconds": 17,
           "problems": []
         }
       ]
     },
     {
       "id": "s7",
-      "left": "root = Card([view])\nview = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Cumulative gain reaches $9.7M by Year 3 after $4.6M investment.\")\nb2 = ListItem(\"Annual gross-profit uplift targets $8.4M in Year 3 range.\")\nb3 = ListItem(\"We will not promise outcomes without benchmark or client-data support.\")",
-      "right": "root = Card([chart, facts])\nchart = AreaChart([\"Year 1\", \"Year 2\", \"Year 3\"], [s1], \"linear\", null, \"$M\")\ns1 = Series(\"Cumulative benefit minus investment ($M)\", [-0.81, 2.21, 9.72])\nfacts = MarkDownRenderer(\"- Over 3 years (ramping up): benefits $14.3M minus investment $4.6M = $9.7M cumulative gain; ROI 2.1x, payback about month 15\\n- Annual gross-profit uplift reached in Year 3 (risk-adjusted): $8.4M a year (range $5.8M-$11.0M)\", \"clear\")",
+      "left": "root = Card([header, bullets])\nheader = TextContent(\"Investment pays back by month 15 with $9.7M cumulative gain.\", \"large\")\nbullets = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Cumulative gain reaches $9.7M by Year 3 after $4.6M investment.\")\nb2 = ListItem(\"Annual gross-profit uplift targets $8.4M in Year 3 range.\")\nb3 = ListItem(\"We will not promise outcomes without benchmark or client-data support.\")",
+      "right": "root = Card([chart, facts])\nchart = AreaChart([\"Year 1\", \"Year 2\", \"Year 3\"], [s1], \"linear\", null, \"$M\")\ns1 = Series(\"Cumulative benefit minus investment ($M)\", [-0.8, 2.2, 9.7])\nfacts = MarkDownRenderer(\"- Over 3 years (ramping up): benefits $14.3M minus investment $4.6M = $9.7M cumulative gain; ROI 2.1x, payback about month 15\\n- Annual gross-profit uplift reached in Year 3 (risk-adjusted): $8.4M a year (range $5.8M-$11.0M)\", \"clear\")",
       "source": "llm",
       "attempts": [
         {
           "try": 1,
-          "seconds": 10,
+          "seconds": 11,
           "problems": []
         }
       ]
     },
     {
       "id": "s8",
-      "left": "root = Card([header, bullets])\nheader = InlineHeader(\"Our view\", \"Break down the value drivers\")\nbullets = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Target $4.0M gross profit by Year 3 via Fresh waste reduction signals starting month 4.\")\nb2 = ListItem(\"Capture $2.7M annual gross profit by Year 3 through Lost-sales recovery availability improvements.\")\nb3 = ListItem(\"Generate $1.7M annual gross profit by Year 3 using Assortment optimisation signals from month 12.\")",
-      "right": "root = Card([chart, facts])\nchart = BarChart([\"Fresh waste reduction\", \"Lost-sales recovery\", \"Assortment optimisation\", \"Shrink reduction\"], [s1], \"grouped\", null, \"$M\")\ns1 = Series(\"Year-3 gross profit ($M a year)\", [4.05, 2.7, 1.69, 0.68])\nfacts = MarkDownRenderer(\"- Fresh waste reduction (ML forecast + dynamic markdown): $4.0M a year gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4\\n- Lost-sales recovery (availability): $2.7M a year gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6\\n- Assortment optimisation: $1.7M a year gross profit by Year 3 (range $1.1M-$2.2M), first signal month 12\\n- Shrink reduction: $0.7M a year gross profit by Year 3 (range $0.5M-$0.9M), first signal month 5\", \"clear\")",
+      "left": "root = Card([bullets])\nbullets = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Target $4.0M gross profit by Year 3 via Fresh waste reduction signals starting month 4.\")\nb2 = ListItem(\"Capture $2.7M annual gross profit by Year 3 through Lost-sales recovery availability improvements.\")\nb3 = ListItem(\"Generate $1.7M annual gross profit by Year 3 using Assortment optimisation signals from month 12.\")",
+      "right": "root = Card([chart, notes])\nchart = BarChart([\"Fresh waste reduction\", \"Lost-sales recovery\", \"Assortment optimisation\", \"Shrink reduction\"], [s1], \"grouped\", null, \"$M a year\")\ns1 = Series(\"Year-3 gross profit ($M a year)\", [4, 2.7, 1.7, 0.7])\nnotes = MarkDownRenderer(\"- Fresh waste reduction (ML forecast + dynamic markdown): $4.0M a year gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4\\n- Lost-sales recovery (availability): $2.7M a year gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6\\n- Assortment optimisation: $1.7M a year gross profit by Year 3 (range $1.1M-$2.3M), first signal month 12\\n- Shrink reduction: $0.7M a year gross profit by Year 3 (range $0.5M-$0.9M), first signal month 5\", \"clear\")",
       "source": "llm",
       "attempts": [
         {

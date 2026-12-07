@@ -49,5 +49,55 @@
       "title": "Markdown optimisation for a convenience retailer (fictional)",
       "lesson": "Quick win on near-expiry markdown, but benefits overlapped with waste savings; track once in the waste line"
     }
+  ],
+  "delivery_practices": [
+    {
+      "id": "DP-1",
+      "topics": [
+        "governance",
+        "data governance",
+        "data quality",
+        "data ownership"
+      ],
+      "text": "Data governance: a named owner for each data domain (sales, stock, waste, supplier), automated quality checks on every feed before a model uses it, and a data council that meets monthly"
+    },
+    {
+      "id": "DP-2",
+      "topics": [
+        "governance",
+        "models",
+        "model risk",
+        "monitoring"
+      ],
+      "text": "Model governance: forecasts and stock policies go through change control, are monitored for drift and bias, and planners can override them with the reason logged"
+    },
+    {
+      "id": "DP-3",
+      "topics": [
+        "integration",
+        "systems",
+        "architecture"
+      ],
+      "text": "Integration: models read from and write back to the existing ERP and replenishment systems through a shared data layer, with no rip-and-replace"
+    },
+    {
+      "id": "DP-4",
+      "topics": [
+        "governance",
+        "programme governance",
+        "steering",
+        "roadmap"
+      ],
+      "text": "Programme governance: a monthly steering committee with the sponsor, CFO and supply-chain lead, and a stage gate before each roll-out wave"
+    },
+    {
+      "id": "DP-5",
+      "topics": [
+        "change management",
+        "adoption",
+        "training"
+      ],
+      "text": "Adoption: store and planner champions, role-based training before each wave, and usage tracked alongside the KPIs"
+    }
   ]
 }

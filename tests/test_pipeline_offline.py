@@ -16,13 +16,13 @@ ROOT = Path(__file__).resolve().parent.parent
 PLAN = {"slides": [
     {"role": "summary", "purpose": "Approve the capped programme; part of the targets is realistic", "req_ids": ["S1", "S2", "S3", "S4", "S5", "S6"],
      "facts": ["MODEL-ASK", "MODEL-UPLIFT", "MODEL-GAIN", "MODEL-REALISM"], "visual": {"type": "none"}},
-    {"role": "analysis", "purpose": "Operations lag leaders", "facts": ["RC-1", "KPI-K6"], "visual": {"type": "kpi_gap", "kpis": ["K6", "K7", "K8"]}},
-    {"role": "analysis", "purpose": "Where the value comes from", "facts": ["LEVER-L1", "LEVER-L2", "LEVER-L5"], "visual": {"type": "lever_value"}},
+    {"role": "analysis", "purpose": "Operations lag leaders", "facts": ["RC-1", "KPI-K6", "KPI-K8"], "visual": {"type": "kpi_gap", "kpis": ["K6", "K7", "K8"]}},
+    {"role": "analysis", "purpose": "Where the value comes from", "facts": ["LEVER-L1", "LEVER-L2", "LEVER-L5", "LEVER-L7"], "visual": {"type": "lever_value"}},
     {"role": "analysis", "purpose": "Which targets are realistic", "facts": ["MODEL-REALISM"], "visual": {"type": "kpi_table"}},
     {"role": "analysis", "purpose": "The programme pays back", "req_ids": ["S6", "C6"], "facts": ["MODEL-GAIN", "MODEL-OVERLAP"], "visual": {"type": "cumulative_position"}},
-    {"role": "analysis", "purpose": "What we fund", "facts": ["COST-I1", "COST-I2"], "visual": {"type": "cost_table"}},
+    {"role": "analysis", "purpose": "What we fund", "facts": ["COST-I1", "COST-I2", "DP-1"], "visual": {"type": "cost_table"}},
     {"role": "analysis", "purpose": "Benefits start early", "facts": ["MODEL-FIRST", "PHASE-1"], "visual": {"type": "roadmap_table"}},
-    {"role": "analysis", "purpose": "Risks are managed", "req_ids": ["C4", "C5"], "facts": ["RISK-1", "RISK-2"], "visual": {"type": "none"}},
+    {"role": "analysis", "purpose": "Risks are managed", "req_ids": ["C4", "C5"], "facts": ["RISK-1", "RISK-2", "GAP-4"], "visual": {"type": "none"}},
     {"role": "analysis", "purpose": "Every constraint is met", "facts": ["CON-C1"], "visual": {"type": "constraint_table"}},
     {"role": "decision", "purpose": "Decisions for the board", "req_ids": ["S6"], "facts": ["NEXT-FUND", "NEXT-30"], "visual": {"type": "none"}}]}
 
