@@ -40,6 +40,8 @@ def _table(slide, rows, x, y, w, h):
             cell.margin_top = cell.margin_bottom = Inches(0.03)
             cell.margin_left = cell.margin_right = Inches(0.05)
             para = cell.text_frame.paragraphs[0]
+            if not para.runs:                     # empty cell (e.g. a subtotal row's status)
+                para.add_run()
             para.runs[0].font.size = size
             if r == 0:
                 para.runs[0].font.bold = True; para.runs[0].font.color.rgb = RGBColor(255, 255, 255)

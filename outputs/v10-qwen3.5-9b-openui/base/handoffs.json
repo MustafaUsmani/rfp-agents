@@ -18,14 +18,28 @@
     "from": "strategy",
     "to": "lead",
     "type": "storyline_plan",
-    "summary": "model plan failed the plan gate 3x; default storyline used"
+    "summary": "11 slides planned by the model (attempt 2)"
+  },
+  {
+    "round": 0,
+    "from": "lead",
+    "to": "strategy",
+    "type": "storyline_critique",
+    "summary": "3 major issue(s) on the 11-slide plan"
+  },
+  {
+    "round": 0,
+    "from": "strategy",
+    "to": "lead",
+    "type": "storyline_plan",
+    "summary": "11 slides planned by the model (attempt 1)"
   },
   {
     "round": 0,
     "from": "strategy",
     "to": "lead",
     "type": "storyline",
-    "summary": "13 slides drafted (6 clean LLM drafts)"
+    "summary": "11 slides drafted (8 clean LLM drafts)"
   },
   {
     "round": 1,
@@ -37,15 +51,43 @@
   {
     "round": 1,
     "from": "lead",
-    "to": "research",
-    "type": "challenge",
-    "summary": "1 evidence challenge(s)"
+    "to": "strategy",
+    "type": "revision_request",
+    "summary": "slides ['s3']"
   },
   {
     "round": 1,
+    "from": "strategy",
+    "to": "lead",
+    "type": "revised_storyline",
+    "summary": "revised ['s3']"
+  },
+  {
+    "round": 2,
     "from": "lead",
-    "to": "human",
-    "type": "escalation",
-    "summary": "1 issue(s) need verified data, a working critic or a decision"
+    "to": "strategy",
+    "type": "critique",
+    "summary": "round 2: passed=False, avg=4.50, det_blockers/majors=0, llm_blockers=0"
+  },
+  {
+    "round": 2,
+    "from": "lead",
+    "to": "strategy",
+    "type": "revision_request",
+    "summary": "slides ['s3']"
+  },
+  {
+    "round": 2,
+    "from": "strategy",
+    "to": "lead",
+    "type": "revised_storyline",
+    "summary": "revised ['s3']"
+  },
+  {
+    "round": 3,
+    "from": "lead",
+    "to": "strategy",
+    "type": "critique",
+    "summary": "round 3: passed=False, avg=4.50, det_blockers/majors=0, llm_blockers=0"
   }
 ]

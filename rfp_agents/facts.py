@@ -1,7 +1,9 @@
 """Deterministic slide facts: every number on the right-hand side of a slide comes from here
 (RFP, benchmark ledger or the value model), never from an LLM."""
 
-M = lambda x: f"${x:.1f}M"
+from .figures import r1, shown
+
+M = lambda x: f"${r1(x):.1f}M"
 
 
 def kpi(ctx, key):
@@ -22,7 +24,7 @@ def lever_fact(ctx, lid, label):
         return {"text": f"{label}: not funded under the current investment envelope", "ev": [f"MODEL-{lid}"]}
     lo = next(x for x in ctx.model["levers_low"] if x["id"] == lid)
     hi = next(x for x in ctx.model["levers_high"] if x["id"] == lid)
-    v = (L["gp"], lo["gp"], hi["gp"]) if L["gp"] else (L["cash"], lo["cash"], hi["cash"])
+    v = (shown(ctx.model)["lever_gp"].get(lid, L["gp"]), lo["gp"], hi["gp"]) if L["gp"] else (L["cash"], lo["cash"], hi["cash"])
     unit = "run-rate gross profit" if L["gp"] else "one-off cash release (not P&L)"
     return {"text": f"{label}: {M(v[0])} {unit} by Year 3 (range {M(v[1])}-{M(v[2])}), first signal month {L['ttfb_months']}",
             "ev": [f"MODEL-{lid}"] + L["benchmark_ids"]}
@@ -30,14 +32,15 @@ def lever_fact(ctx, lid, label):
 
 def build(ctx, key):
     m, rfp = ctx.model, ctx.rfp
+    S = shown(m)                       # reconciled figures: sums and differences on the slide add up
     kp = lambda k: kpi(ctx, k)
     table = chart = None
     F = []
     if key == "exec":
         n = {s: sum(1 for k in m["kpis"] if k["status"] == s) for s in ("achievable", "stretch", "unrealistic")}
-        F = [{"text": f"Ask: approve {M(m['invest_total'])} over 3 years (cap {M(m['invest_cap'])}), incl. {int(m['contingency_pct']*100)}% contingency", "ev": ["MODEL-COST"]},
-             {"text": f"Annual gross-profit uplift reached in Year 3 (risk-adjusted): {M(m['run_rate_net_gp'])} a year (range {M(m['net_gp_range'][0])}-{M(m['net_gp_range'][1])})", "ev": ["MODEL-ROI"]},
-             {"text": f"Cumulative 3-year gain after paying for the investment: {M(m['net_3yr'])}, ROI {m['roi_x']:.1f}x, payback about month {m['payback_month']}; first measurable benefit month {m['first_benefit_month']}", "ev": ["MODEL-ROI"]},
+        F = [{"text": f"Ask: approve {M(S['invest_total'])} over 3 years (cap {M(m['invest_cap'])}), incl. {int(m['contingency_pct']*100)}% contingency", "ev": ["MODEL-COST"]},
+             {"text": f"Annual gross-profit uplift reached in Year 3 (risk-adjusted): {M(S['run_rate_net_gp'])} a year (range {M(m['net_gp_range'][0])}-{M(m['net_gp_range'][1])})", "ev": ["MODEL-ROI"]},
+             {"text": f"Cumulative 3-year gain after paying for the investment: {M(S['net_3yr'])}, ROI {S['roi_x']:.1f}x, payback about month {m['payback_month']}; first measurable benefit month {m['first_benefit_month']}", "ev": ["MODEL-ROI"]},
              {"text": f"Of 8 RFP targets: {n['achievable']} achievable, {n['stretch']} stretch, {n['unrealistic']} not realistic in 3 years", "ev": ["MODEL-KPI"]},
              {"text": f"Gross margin realistic at {kp('gross_margin')['p50']:.1f}% vs 30% target; cash release {M(m['cash_release'])} reported separately", "ev": ["MODEL-KPI", "BM-10"]}]
     elif key == "diagnostic":
@@ -61,7 +64,7 @@ def build(ctx, key):
     elif key == "waste_margin":
         F = [lever_fact(ctx, "L1", "Waste reduction"), lever_fact(ctx, "L8", "Shrink reduction"),
              {"text": f"Wastage {M(kp('wastage')['today'])} to about {M(kp('wastage')['p50'])} vs target {M(kp('wastage')['target'])}; target exceeds the 20-40% benchmark", "ev": ["RFP-K3", "BM-2"]},
-             {"text": f"Overlap with availability gains deducted once: {M(m['overlap_deduction'])}", "ev": ["MODEL-ROI"]}]
+             {"text": f"Overlap with availability gains deducted once: {M(S['overlap_deduction'])}", "ev": ["MODEL-ROI"]}]
     elif key == "data_ai":
         F = [{"text": f"{c['name']}: {M(c['usd_m'])}", "ev": ["MODEL-COST"]} for c in m["costs_funded"] if c["id"] in ("I1", "I2", "I7", "I5")]
         F += [{"text": "Governance: data-quality scorecard, model monitoring, human override on every replenishment and markdown rule", "ev": ["MODEL-COST"]}]
@@ -74,23 +77,23 @@ def build(ctx, key):
             suf = "M" if k["unit"] == "$M" else ""
             table.append([k["name"], f"{pre}{f(k['today'])}{suf}{u}", f"{pre}{f(k['target'])}{suf}{u}",
                           f"{pre}{f(k['p50'])}{suf}{u} ({f(k['range'][0])}-{f(k['range'][1])})", k["status"].upper()])
-        F = [{"text": f"{sum(1 for k in m['kpis'] if k['status']=='unrealistic')} of 8 targets exceed the benchmark ceiling for a 3-year, {M(m['invest_total'])} programme", "ev": ["MODEL-KPI"]}]
+        F = [{"text": f"{sum(1 for k in m['kpis'] if k['status']=='unrealistic')} of 8 targets exceed the benchmark ceiling for a 3-year, {M(S['invest_total'])} programme", "ev": ["MODEL-KPI"]}]
     elif key == "business_case":
-        F = [{"text": f"Investment {M(m['invest_total'])} (cap {M(m['invest_cap'])}); annual gross-profit uplift reached in Year 3: {M(m['run_rate_net_gp'])} a year", "ev": ["MODEL-COST", "MODEL-ROI"]},
-             {"text": f"Over 3 years (ramping up): benefits {M(m['cum_benefit'])} minus investment {M(m['invest_total'])} = {M(m['net_3yr'])} cumulative gain; ROI {m['roi_x']:.1f}x, payback about month {m['payback_month']}", "ev": ["MODEL-ROI"]},
+        F = [{"text": f"Investment {M(S['invest_total'])} (cap {M(m['invest_cap'])}); annual gross-profit uplift reached in Year 3: {M(S['run_rate_net_gp'])} a year", "ev": ["MODEL-COST", "MODEL-ROI"]},
+             {"text": f"Over 3 years (ramping up): benefits {M(S['cum_benefit'])} minus investment {M(S['invest_total'])} = {M(S['net_3yr'])} cumulative gain; ROI {S['roi_x']:.1f}x, payback about month {m['payback_month']}", "ev": ["MODEL-ROI"]},
              {"text": f"Working-capital release {M(m['cash_release'])} is one-off cash, excluded from ROI", "ev": ["MODEL-L3"]},
-             {"text": f"Gross {M(m['run_rate_gross_gp'])} less {M(m['overlap_deduction'])} overlap; 10% execution haircut already applied", "ev": ["MODEL-ROI"]}]
+             {"text": f"Gross {M(S['run_rate_gross_gp'])} less {M(S['overlap_deduction'])} overlap; 10% execution haircut already applied", "ev": ["MODEL-ROI"]}]
         chart = {"categories": ["Year 1", "Year 2", "Year 3"],
-                 "series": {"Benefit after overlap and haircut ($M)": [round(x, 2) for x in m["benefits_by_year"]],
-                            "Investment ($M)": [round(x, 2) for x in m["costs_by_year"]]}}
+                 "series": {"Benefit after overlap and haircut ($M)": S["benefits_by_year"],
+                            "Investment ($M)": S["costs_by_year"]}}
     elif key == "constraints":
         win = next(c for c in rfp["constraints"] if c["check"] == "benefit_window")
-        res = {"max_investment": f"Met: {M(m['invest_total'])} vs cap {M(m['invest_cap'])}",
+        res = {"max_investment": f"Met: {M(S['invest_total'])} vs cap {M(m['invest_cap'])}",
                "benefit_window": f"Met: first measurable benefit month {m['first_benefit_month']} (limit {win['benefits_within_months']})",
                "no_replacement": "Met: integration layer reads from existing ERP/POS",
                "data_maturity": "Addressed: start with top fresh SKUs and cleanest stores; segment suppliers",
                "no_harm": "Addressed: availability floor at 88% baseline is a stop-the-line gate; food-safety rules stay in markdown logic",
-               "no_double_count": f"Met: one P&L line per lever, overlap {M(m['overlap_deduction'])} deducted, cash shown separately",
+               "no_double_count": f"Met: one P&L line per lever, overlap {M(S['overlap_deduction'])} deducted, cash shown separately",
                "no_hardware": "Met: no hardware funded"}
         table = [["#", "Constraint", "Status"]] + [[c["id"], c["text"], res.get(c["check"], "Review")] for c in rfp["constraints"]]
         if m["costs_dropped"]:
@@ -111,7 +114,7 @@ def build(ctx, key):
         F += [{"text": f"Assumption: {a}", "ev": ["MODEL-COST"]} for a in ctx.assumptions[:2]]
         F += [{"text": f"Data gap: {g}", "ev": ["MODEL-COST"]} for g in list(dict.fromkeys(ctx.data_gaps[:1] + ctx.data_gaps[-1:]))]
     elif key == "next":
-        F = [{"text": f"Decision 1: approve Phase 1 funding ({M(m['invest_total']*0.45)} Year 1) and name an executive sponsor", "ev": ["MODEL-COST"]},
+        F = [{"text": f"Decision 1: approve Phase 1 funding ({M(S['costs_by_year'][0])} Year 1) and name an executive sponsor", "ev": ["MODEL-COST"]},
              {"text": "Decision 2: agree the realistic target set (slide 8) as the board commitment", "ev": ["MODEL-KPI"]},
              {"text": "Next 30 days: data access, KPI baselines, benchmark verification", "ev": ["MODEL-COST"]},
              {"text": "Next 90 days: waste and markdown pilot live in 30 stores", "ev": ["BM-11"]}]

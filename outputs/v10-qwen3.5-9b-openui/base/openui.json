@@ -1,0 +1,264 @@
+{
+  "model": "qwen3.5:9b",
+  "bundle": "https://cdn.jsdelivr.net/npm/@openuidev/browser-bundle@0.2.4/dist",
+  "seconds": 54,
+  "slides": [
+    {
+      "id": "s1",
+      "left": "root = Card([view])\nview = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Request approval for $7.9M over three years within the $8.0M cap.\")\nb2 = ListItem(\"First measurable benefit expected in month 4, well within six months.\")\nb3 = ListItem(\"Cumulative gain targets $12.8M with payback about month 17.\")",
+      "right": "root = Card([tiles, table])\ntiles = OverviewCardBlock([t1, t2], \"grid\")\nt1 = OverviewCardItem(\"ask\", Text(\"text\", \"Ask\", null), MetricIndicatorInline(\"Approve $7.9M over 3 years (cap $8.0M), incl. 10% contingency\"))\nt2 = OverviewCardItem(\"gain\", Text(\"text\", \"Gain\", null), MetricIndicatorInline(\"Over 3 years (ramping up): benefits $20.8M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17\"))\ntable = Table([c1, c2])\nc1 = Col(\"Compliance\", [\"Met: $7.9M vs cap $8.0M\", \"Met: first measurable benefit month 4 (limit 6)\"])\nc2 = Col(\"Status\", [\"Met\", \"Met\"])",
+      "source": "llm-retry2",
+      "attempts": [
+        {
+          "try": 1,
+          "seconds": 14,
+          "problems": [
+            "LineChart: this slide has no chart data; do not draw a chart, use tiles, a table or text"
+          ]
+        },
+        {
+          "try": 2,
+          "seconds": 9,
+          "problems": [
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Ask: approve $7.9M over 3 years (cap $8.0M), incl. 10% contingency'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Over 3 years (ramping up): benefits $20.8M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17'"
+          ]
+        },
+        {
+          "try": 3,
+          "seconds": 12,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "left": "root = Card([view])\nview = MarkDownRenderer(\"- Not realistic: Annual revenue, Gross margin, Product wastage, Lost sales (stockouts), Average inventory\\n- Stretch, at the top of the benchmark range: Forecast accuracy, On-shelf availability, Supplier on-time delivery\\n- We recommend the board commits to the realistic column and treats the RFP targets as upside\", \"clear\")",
+      "right": "root = Card([table, facts])\ntable = Table([c0, c1, c2, c3, c4])\nc0 = Col(\"KPI\", [\"Annual revenue\", \"Gross margin\", \"Product wastage\", \"Lost sales (stockouts)\", \"Average inventory\", \"Forecast accuracy\", \"On-shelf availability\", \"Supplier on-time delivery\"])\nc1 = Col(\"Today\", [\"$500.0M\", \"25.0%\", \"$15.0M\", \"$30.0M\", \"$65.0M\", \"65.0%\", \"88.0%\", \"78.0%\"])\nc2 = Col(\"Target\", [\"$575.0M\", \"30.0%\", \"$7.5M\", \"$12.0M\", \"$48.8M\", \"85.0%\", \"97.0%\", \"95.0%\"])\nc3 = Col(\"Realistic (range)\", [\"$517.5M (512.6-522.5)\", \"26.5% (26.0-27.0)\", \"$10.9M (9.6-12.3)\", \"$19.2M (16.5-21.9)\", \"$56.2M (53.3-59.1)\", \"80.0% (75.0-85.0)\", \"94.0% (92.0-97.0)\", \"90.0% (86.0-95.0)\"])\nc4 = Col(\"Verdict\", [\"UNREALISTIC\", \"UNREALISTIC\", \"UNREALISTIC\", \"UNREALISTIC\", \"UNREALISTIC\", \"STRETCH\", \"STRETCH\", \"STRETCH\"])\nfacts = MarkDownRenderer(\"- Of 8 RFP targets: 0 achievable, 3 stretch, 5 not realistic in 3 years\\n- Forecast accuracy: today 65.0%, target 85.0%, realistic about 80.0% (range 75.0%-85.0%): stretch\\n- On-shelf availability: today 88.0%, target 97.0%, realistic about 94.0% (range 92.0%-97.0%): stretch\\n- Product wastage: today $15.0M, target $7.5M, realistic about $10.9M (range $9.6M-$12.3M): unrealistic\\n- Lost sales (stockouts): today $30.0M, target $12.0M, realistic about $19.2M (range $16.5M-$21.9M): unrealistic\", \"clear\")",
+      "source": "fallback",
+      "attempts": [
+        {
+          "try": 1,
+          "seconds": 24,
+          "problems": [
+            "ParseError: named arguments (name: value) are not allowed; arguments are positional"
+          ]
+        },
+        {
+          "try": 2,
+          "seconds": 25,
+          "problems": [
+            "ParseError: named arguments (name: value) are not allowed; arguments are positional"
+          ]
+        },
+        {
+          "try": 3,
+          "seconds": 19,
+          "problems": [
+            "RIGHT: Table argument 1 should be array of Col",
+            "RIGHT: `t1` is defined but not reachable from root (it would not render)",
+            "RIGHT: `t2` is defined but not reachable from root (it would not render)",
+            "RIGHT: `t3` is defined but not reachable from root (it would not render)",
+            "RIGHT: `t4` is defined but not reachable from root (it would not render)",
+            "RIGHT: `t5` is defined but not reachable from root (it would not render)",
+            "RIGHT: `t6` is defined but not reachable from root (it would not render)",
+            "RIGHT: `t7` is defined but not reachable from root (it would not render)",
+            "RIGHT: `t8` is defined but not reachable from root (it would not render)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "left": "root = Card([header, bullets])\nheader = InlineHeader(\"Our view\", \"Protect service: Availability floor at 88% prevents harm to food safety or stockouts.\")\nbullets = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Address availability by treating today's 88.0% as a stop-the-line gate while safety rules stay in logic.\", null)\nb2 = ListItem(\"Target 97.0% on-shelf availability with realistic expectations around 94.0%, noting the stretch from current 88.0%.\", null)\nb3 = ListItem(\"Mitigate risk of over-aggressive stock cuts by maintaining the 88% baseline as a stop-the-line gate.\", null)",
+      "right": "root = Card([tiles, facts])\ntiles = OverviewCardBlock([t1, t2], \"grid\")\nt1 = OverviewCardItem(\"t1\", Text(\"text\", \"Current Availability\", \"Today\"), MetricIndicatorInline(\"88.0%\"))\nt2 = OverviewCardItem(\"t2\", Text(\"text\", \"Target Availability\", \"Goal\"), MetricIndicatorInline(\"97.0%\"))\nfacts = MarkDownRenderer(\"- No harm to availability, food safety or service: Addressed: availability floor at today's level (88%) is a stop-the-line gate; safety rules stay in the logic\\n- On-shelf availability: today 88.0%, target 97.0%, realistic about 94.0% (range 92.0%-97.0%): stretch\\n- Hypothesis [high]: Inefficient inventory allocation drives high average stock (65M) while simultaneously causing 30M in lost sales.\\n- Risk: Over-aggressive stock cuts hurt availability. Mitigation: Availability floor at 88% baseline as a stop-the-line gate\", \"clear\")",
+      "source": "llm",
+      "attempts": [
+        {
+          "try": 1,
+          "seconds": 15,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "left": "root = Card([view, risk])\nview = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Target average inventory at $48.8M to unlock one-off cash release of $8.8M.\")\nb2 = ListItem(\"Release $8.8M cash by reducing stock 10-20% while holding availability targets.\")\nb3 = ListItem(\"Exclude the one-off $8.8M release from ROI calculations as per working-capital rules.\")\nrisk = TextCallout(\"warning\", \"Caveat\", \"Working-capital release $8.8M is one-off cash, excluded from ROI\")",
+      "right": "root = Card([tiles, facts])\ntiles = OverviewCardBlock([t1, t2], \"grid\")\nt1 = OverviewCardItem(\"t1\", Text(\"text\", \"Inventory Release\", null), MetricIndicatorInline(\"$8.8M\"))\nt2 = OverviewCardItem(\"t2\", Text(\"text\", \"Target Inventory\", null), MetricIndicatorInline(\"$48.8M\"))\nfacts = MarkDownRenderer(\"- Working-capital release $8.8M is one-off cash, excluded from ROI\\n- Inventory reduction (cash release, not P&L): $8.8M one-off cash release (not P&L) (range $5.9M-$11.7M), first signal month 9\\n- Average inventory: today $65.0M, target $48.8M, realistic about $56.2M (range $53.3M-$59.1M): unrealistic\\n- Inventory optimisation releases 10-20% of stock while holding availability (illustrative)\", \"clear\")",
+      "source": "llm-retry1",
+      "attempts": [
+        {
+          "try": 1,
+          "seconds": 14,
+          "problems": [
+            "RIGHT: MetricIndicatorInline argument 1 should be str"
+          ]
+        },
+        {
+          "try": 2,
+          "seconds": 14,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "left": "root = Card([view, risk])\nview = ListBlock([p1, p2, p3, p4, p5], \"number\")\np1 = ListItem(\"Fresh waste reduction (ML forecast + dynamic markdown): $4.0M a year gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4\")\np2 = ListItem(\"Lost-sales recovery (availability): $2.7M a year gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6\")\np3 = ListItem(\"Pricing and promo effectiveness: $2.2M a year gross profit by Year 3 (range $1.4M-$3.1M), first signal month 9\")\np4 = ListItem(\"ML fresh forecasting plus dynamic markdown cuts food waste by 20-40% (illustrative)\")\np5 = ListItem(\"Availability programmes recover 30-50% of stockout lost sales (illustrative)\")\nrisk = TextCallout(\"warning\", \"Caveat\", \"All figures are illustrative or forecasts.\")",
+      "right": "root = Card([chart, notes])\nchart = BarChart([\"Fresh waste reduction\", \"Lost-sales recovery\", \"Pricing and promo effectiveness\", \"Assortment optimisation\", \"Supplier terms and funding\", \"Shrink reduction\"], [s1], \"grouped\", null, \"$M\")\ns1 = Series(\"Year-3 gross profit ($M a year)\", [4.05, 2.7, 2.25, 1.69, 1.52, 0.68])\nnotes = MarkDownRenderer(\"- Fresh waste reduction (ML forecast + dynamic markdown): $4.0M a year gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4\\n- Lost-sales recovery (availability): $2.7M a year gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6\\n- Pricing and promo effectiveness: $2.2M a year gross profit by Year 3 (range $1.4M-$3.1M), first signal month 9\\n- ML fresh forecasting plus dynamic markdown cuts food waste by 20-40% (illustrative)\\n- Availability programmes recover 30-50% of stockout lost sales (illustrative)\", \"clear\")",
+      "source": "llm-retry1",
+      "attempts": [
+        {
+          "try": 1,
+          "seconds": 9,
+          "problems": [
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Fresh waste reduction (ML forecast + dynamic markdown): $4.0M a year gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Lost-sales recovery (availability): $2.7M a year gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Pricing and promo effectiveness: $2.2M a year gross profit by Year 3 (range $1.4M-$3.1M), first signal month 9'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'ML fresh forecasting plus dynamic markdown cuts food waste by 20-40% (illustrative)'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Availability programmes recover 30-50% of stockout lost sales (illustrative)'"
+          ]
+        },
+        {
+          "try": 2,
+          "seconds": 20,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "left": "root = Card([header, bullets])\nheader = InlineHeader(\"Our view\", \"Supply chain resilience strategy\")\nbullets = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Target 95.0% OTIF from today's 78.0%, expecting ~90.0% realistically.\")\nb2 = ListItem(\"Collaborate with top 50 by volume first to mitigate uneven maturity.\")\nb3 = ListItem(\"Programmes typically add 8-17 pts from low-80s; stretch targets apply.\")",
+      "right": "root = Card([callout, facts])\ncallout = TextCallout(\"warning\", \"Risk: Supplier maturity is uneven, so OTIF gains stall. Mitigation: Segment suppliers; collaborate with top 50 by volume first\")\nfacts = MarkDownRenderer(\"- Supplier on-time delivery (enabler, no $ attributed): performance enabler, no $ attributed to avoid double counting\\n- Supplier on-time delivery: today 78.0%, target 95.0%, realistic about 90.0% (range 86.0%-95.0%): stretch\\n- Best-in-class supplier on-time delivery is 92-96%; programmes typically add 8-17 pts from low-80s (illustrative)\", \"clear\")",
+      "source": "llm",
+      "attempts": [
+        {
+          "try": 1,
+          "seconds": 9,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "left": "root = Card([view])\nview = MarkDownRenderer(\"- Cumulative gain reaches $12.8M by Year 3, targeting payback around month 17 with 1.6x ROI.\\n- Allocate $0.9M for change management and training, plus $1.4M for forecasting models to support ramp-up.\\n- Benefits ramp 15% in Year 1, 55% in Year 2, then full run-rate by Year 3.\", \"clear\")",
+      "right": "root = Card([chart, facts])\nchart = LineChart([\"Year 1\", \"Year 2\", \"Year 3\"], [s0], null, null, null, 220)\ns0 = Series(\"Cumulative benefit minus investment ($M)\", [-1.73, 2.21, 12.83])\nfacts = MarkDownRenderer(\"- Over 3 years (ramping up): benefits $20.8M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17\\n- Change management, training and PMO: $0.9M, funded\\n- Demand forecasting and replenishment models (fresh first): $1.4M, funded\\n- Assumption: Benefits ramp 15% / 55% / full run-rate over Years 1-3\", \"clear\")",
+      "source": "fallback",
+      "attempts": [
+        {
+          "try": 1,
+          "seconds": 8,
+          "problems": [
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Over 3 years (ramping up): benefits $20.8M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Change management, training and PMO: $0.9M, funded'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Demand forecasting and replenishment models (fresh first): $1.4M, funded'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Assumption: Benefits ramp 15% / 55% / full run-rate over Years 1-3'"
+          ]
+        },
+        {
+          "try": 2,
+          "seconds": 15,
+          "problems": [
+            "RIGHT: the slide has chart data; draw it with a chart component",
+            "RIGHT: chart label 'Year 1' missing",
+            "RIGHT: chart label 'Year 2' missing",
+            "RIGHT: chart label 'Year 3' missing",
+            "RIGHT: chart value -1.73 of series 'Cumulative benefit minus investment ($M)' missing"
+          ]
+        },
+        {
+          "try": 3,
+          "seconds": 8,
+          "problems": [
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Over 3 years (ramping up): benefits $20.8M minus investment $7.9M = $12.8M cumulative gain; ROI 1.6x, payback about month 17'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Change management, training and PMO: $0.9M, funded'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Demand forecasting and replenishment models (fresh first): $1.4M, funded'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Assumption: Benefits ramp 15% / 55% / full run-rate over Years 1-3'"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "left": "root = Card([view])\nview = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Fund Data foundation and integration layer at $1.5M to enable real-time POS reads.\")\nb2 = ListItem(\"Allocate $0.9M for Inventory and DC network optimisation across the 4 DCs.\")\nb3 = ListItem(\"Total investment of $7.9M remains under the $8M cap with 10% contingency.\")",
+      "right": "root = Card([tiles, facts])\ntiles = OverviewCardBlock([t1, t2], \"grid\")\nt1 = OverviewCardItem(\"t1\", Text(\"text\", \"Ask\", null), MetricIndicatorInline(\"$7.9M over 3 years (cap $8.0M), incl. 10% contingency\"))\nt2 = OverviewCardItem(\"t2\", Text(\"text\", \"Total investment <= $8M over three years\", null), MetricIndicatorInline(\"Met: $7.9M vs cap $8.0M\"))\nfacts = MarkDownRenderer(\"- Data foundation and integration layer (reads from ERP/POS, no replacement): $1.5M, funded\\n- Inventory and DC network optimisation: $0.9M, funded\", \"clear\")",
+      "source": "llm-retry1",
+      "attempts": [
+        {
+          "try": 1,
+          "seconds": 9,
+          "problems": [
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Ask: approve $7.9M over 3 years (cap $8.0M), incl. 10% contingency'",
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Total investment <= $8M over three years: Met: $7.9M vs cap $8.0M'"
+          ]
+        },
+        {
+          "try": 2,
+          "seconds": 10,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "left": "root = Card([view, risk])\nview = ListBlock([b1, b2, b3], \"number\")\nb1 = ListItem(\"Address gaps: No SKU-store sales history or supplier delivery data limits segmentation.\")\nb2 = ListItem(\"Mitigate risk: Start with top fresh SKUs and cleanest 30 stores to improve accuracy.\")\nb3 = ListItem(\"Adoption is slow; use store champions and weekly KPIs for simple exception-based UX.\")\nrisk = TextCallout(\"warning\", \"Data gaps and risks\", \"Address data gaps: No SKU-store sales history or supplier delivery data limits segmentation. Mitigate risk: Start with top fresh SKUs and cleanest 30 stores to improve accuracy. Adoption is slow; use store champions and weekly KPIs for simple exception-based UX.\")",
+      "right": "root = Card([gaps, risks, benchmarks, integration])\ngaps = EntityList([{left: \"Data gap\", right: \"No SKU-store level sales, stock and waste history provided\"}, {left: \"Data gap\", right: \"No supplier-level delivery data to segment by maturity\"}, {left: \"Data gap\", right: \"Current markdown and promo rules unknown\"}], \"small\")\nrisks = EntityList([{left: \"Risk\", right: \"Poor master and stock-record accuracy limits model quality. Mitigation: Start with top fresh SKUs and cleanest 30 stores; add data-quality scorecard\"}, {left: \"Risk\", right: \"Store adoption of new replenishment and markdown workflows is slow. Mitigation: Store champions, weekly adoption KPI, simple exception-based UX\"}], \"small\")\nbenchmarks = OverviewCardBlock([b1, b2], \"grid\")\nb1 = OverviewCardItem(\"b1\", Text(\"text\", \"On-shelf availability\", null), MetricIndicatorInline(\"96-98%\"))\nb2 = OverviewCardItem(\"b2\", Text(\"text\", \"Typical gains\", null), MetricIndicatorInline(\"4-9 pts\"))\nintegration = TextCallout(\"success\", \"Integration layer\", \"No ERP or POS replacement: Met: integration layer reads from existing systems; nothing is replaced\")",
+      "source": "llm-retry1",
+      "attempts": [
+        {
+          "try": 1,
+          "seconds": 20,
+          "problems": [
+            "RIGHT: MetricIndicatorInline argument 1 should be str"
+          ]
+        },
+        {
+          "try": 2,
+          "seconds": 15,
+          "problems": []
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "left": "root = Card([view])\nview = MarkDownRenderer(\"- Build data foundation on cleanest sites for first pilot live in next 90 days.\\n- Target fresh waste reduction, lost-sales recovery, and shrink with first benefit month four.\\n- Ensure measurable benefits within six months by limiting horizon to month six.\", \"clear\")",
+      "right": "root = Card([table, facts])\ntable = Table([c0, c1])\nc0 = Col(\"When\", [\"Months 0-6\", \"Months 6-18\", \"Months 18-36\"])\nc1 = Col(\"What happens\", [\"Data foundation on the cleanest data; pilots: Fresh waste reduction, Lost-sales recovery, Shrink reduction; first benefit month 4\", \"Roll out: Inventory reduction, Supplier on-time delivery, Pricing and promo effectiveness, Supplier terms and funding, Assortment optimisation; KPI baselines tracked monthly\", \"Scale to 150 stores and 4 DCs; hand over to the run organisation\"])\nfacts = MarkDownRenderer(\"- Months 0-6: Data foundation on the cleanest data; pilots: Fresh waste reduction, Lost-sales recovery, Shrink reduction; first benefit month 4\\n- Next 90 days: first pilot live on the cleanest sites\\n- Measurable benefits within six months: Met: first measurable benefit month 4 (limit 6)\\n- Waste and shrink analytics, store workflows: $0.4M, funded\", \"clear\")",
+      "source": "fallback",
+      "attempts": [
+        {
+          "try": 1,
+          "seconds": 16,
+          "problems": [
+            "RIGHT: fact dropped or its numbers changed; include it word for word: 'Next 90 days: first pilot live on the cleanest sites'"
+          ]
+        },
+        {
+          "try": 2,
+          "seconds": 14,
+          "problems": [
+            "RIGHT: Table takes at most 1 arguments, got 2"
+          ]
+        },
+        {
+          "try": 3,
+          "seconds": 16,
+          "problems": [
+            "ParseError: unexpected character '.'"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "left": "root = Card([view])\nview = ListBlock([b1, b2], \"number\")\nb1 = ListItem(\"Adopt realistic targets as board commitment; keep RFP targets for upside potential.\")\nb2 = ListItem(\"Do not shift strategy before verifying inventory turnover constraints and supplier terms.\")",
+      "right": "root = Card([tiles, notes])\ntiles = OverviewCardBlock([t1, t2], \"grid\")\nt1 = OverviewCardItem(\"funding\", Text(\"text\", \"Decision\", \"Approve Year 1 funding\"), MetricIndicatorInline(\"$3.6M\"))\nt2 = OverviewCardItem(\"access\", Text(\"text\", \"Next 30 days\", \"Data access & KPI baselines\"), MetricIndicatorInline(\"Pending\"))\nnotes = MarkDownRenderer(\"- Decision: adopt the realistic target set as the board commitment; RFP targets stay as upside\\n- Assumption: Benchmarks are illustrative mock values pending verification\", \"clear\")",
+      "source": "llm",
+      "attempts": [
+        {
+          "try": 1,
+          "seconds": 8,
+          "problems": []
+        }
+      ]
+    }
+  ]
+}

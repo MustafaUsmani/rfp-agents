@@ -14,6 +14,7 @@ def main(argv=None):
                    help="openui: also compose deck.html with OpenUI components on Ollama (v10)")
     u = sub.add_parser("openui", help="compose deck.html with OpenUI components on Ollama for a saved run")
     u.add_argument("run_dir")
+    u.add_argument("--slides", default="", help="comma-separated slide ids to recompose; others keep their saved layout")
     c = sub.add_parser("compare", help="diff two run_summary.json files (base vs revised)")
     c.add_argument("a"); c.add_argument("b")
     d = sub.add_parser("render", help="re-render deck + trace from a saved run (no LLM calls)")
@@ -63,7 +64,7 @@ def main(argv=None):
         out = Path(a.run_dir)
         ctx = Context(**json.loads((out / "context.json").read_text(encoding="utf-8")))
         StrategyAgent(None).refresh_facts(ctx)
-        res = openui.compose(ctx, out)
+        res = openui.compose(ctx, out, only={x.strip() for x in a.slides.split(',') if x.strip()} or None)
         sp = out / "run_summary.json"
         if sp.exists():
             summ = json.loads(sp.read_text(encoding="utf-8")); summ.update(res)

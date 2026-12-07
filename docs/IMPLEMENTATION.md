@@ -16,41 +16,23 @@ python -m unittest discover -s tests -t .                               # offlin
 ```
 Outputs per run (versioned folders `outputs/vN-model/{base,revised}` are tracked; other runs, logs and `llm_trace.jsonl` are git-ignored): `deck.pptx`, `traceability.md/json`, `context.json` (shared context), `handoffs.json`, `llm_trace.jsonl`, `run_summary.json`.
 
-## Architecture
-```
-Lead (MCP: playbook, rubric, CEO profile) --brief--> Research --evidence pack--> Strategy --plan--> plan gate --> Lead storyline review
-                                                                                      (slides, facts, visuals)        (code)        (Partner; one revision)
-                                                                                 Strategy --slide drafts--> Lead
-   ^                                                      ^                          ^                    |
-   |                                                      +---- research challenge --+---- slide fixes ---+
-   +------------------ gate: deterministic guardrails + Partner critic + CEO critic (max 3 rounds) -----------+
-```
-Shared state is one `Context` object (requirements, evidence ledger, value model, slides, reviews, hand-offs), dumped to JSON.
+## Architecture, method and AI techniques
+Full write-up: **[ARCHITECTURE.md](ARCHITECTURE.md)** (components, agents, shared context, hand-offs, LLM and MCP layers,
+the step-by-step method, and every AI technique with where it lives in the code). In short:
 
-| Agent | Does | AI vs deterministic |
-|---|---|---|
-| 01 Research & Analysis | Decomposes RFP into requirement IDs (K* KPIs, S* scope, C* constraints); issue tree; pulls benchmarks via MCP; root-cause hypotheses; sizes value | LLM: issue tree, root causes. Code: value model, ROI, descoping |
-| 02 Strategy & Storyboarding | Plans the storyline (v5+): number of slides, order, one message per slide, which requirements, facts and visual each slide uses; code validates the plan; then writes action title + "our view" column per slide and self-checks it; right column is deterministic facts; renders pptx | LLM: storyline, chart choice, wording, faithfulness check. Code: plan gate, all numbers, chart and table data, judgement-slide bullets |
-| 03 Engagement Lead & QA | Kick-off brief via MCP; reviews as Partner and as client CEO; merges with guardrails; gate; routes issues back | LLM: critique and scores. Code: gate decision |
-
-### Method and AI techniques
-- **Model-planned storyline** (`rfp_agents/storyline.py`, v5 onwards). The Strategy agent decides how many slides (within the RFP's own 10-15), their order, the message of each, which requirements it covers, which facts it shows and which visual it uses. It can only *reference* things: about 70 fact ids built from the RFP, evidence ledger and value model (`KPI-K3`, `LEVER-L1`, `CON-C7`, `MODEL-GAIN`, `RISK-1`, ...) and 10 visual types (`benefit_vs_investment`, `cumulative_position`, `lever_value`, `kpi_gap`, `kpi_table`, `benchmark_table`, `constraint_table`, `cost_table`, `roadmap_table`, `none`). The model chooses the graph; the code fills it from the value model, so a chart can never show a number the model invented. Because the catalogue is generated from the RFP's lists (KPIs, scope, constraints, levers), a different RFP gets a different menu and a different deck.
-- **Plan gate** (code, before any slide is written): slide count within the RFP's limits, slide 1 is the summary, every fact id and visual exists, `kpi_gap` KPIs share a unit, every slide covers a requirement, every requirement is covered somewhere (showing `KPI-`/`CON-`/`LEVER-`/`COST-` facts covers that requirement automatically). Failures go back to the model with the reasons (3 tries); if it still fails, a generic default storyline built from the RFP's own lists is used and `storyline.source` says `fallback`.
-- **Storyline critique**: the Lead's Partner persona reviews the plan before slides are written (flow, one message per slide, redundancy, CEO priorities). Major issues trigger one re-plan, which must pass the plan gate again or the earlier valid plan is kept. Everything is in `context.json` -> `storyline` (raw plan, attempts with gate problems, critique).
-- **Facts-vs-voice split**: numbers come only from the RFP, benchmark ledger or value model; the LLM never does arithmetic.
-- **Claim-level grounding**: each LLM bullet cites the facts it uses (`F1`, `F2`...) and may only use numbers from those facts; titles may use any number on the slide. Failures trigger retry (with the rejection reason), then bullet dropping, then a deterministic fallback. `left_facts` in `context.json` records bullet -> fact.
-- **Faithfulness self-check**: after the deterministic checks, a second LLM pass judges each statement against its facts as a yes/no question (reversed meaning, gross vs net, benchmark as Horizon result). Rejections are stored as `verifier_rejections`.
-- **Rules where correctness matters**: slides showing a `benchmark_table`, `kpi_table` (target realism) or `constraint_table` get rule-written titles and bullets from the model, wherever the planner puts them (v1-v4: fixed slides s3, s8, s10). In testing, `qwen3:8b` inverted these ("Horizon outperforms benchmarks", "focus on the descoped items") even past the verifier and 3 critique rounds. The LLM keeps the narrative slides; critics still review all of them.
-- **Structured JSON hand-offs** with schema validation and retry; unknown slide IDs or evidence IDs are discarded.
-- **Gate**: passes only with zero deterministic blocker/major violations, zero critic blockers, zero critic majors (`gate_policy` in the engagement MCP), average score >= 3.8 and no dimension < 3. Otherwise issues are routed back; after 3 rounds the deck ships with the open issues listed in `run_summary.json`.
-- **Critique loop**: two personas with different MCP context (partner pet peeves; CEO red lines), scored on a rubric; issues are tagged `strategy` or `research` and routed (slide-level regeneration, or extra assumptions/data gaps).
-- **Value model**: lever x baseline x benchmark range (low / p50 / high), 10% execution haircut, overlap deduction between waste and availability, one P&L line per lever, cash release excluded from ROI, greedy investment scoping by priority to the cap.
-- **Honest verdicts**: each KPI target is `achievable` (<= p50), `stretch` (<= high) or `unrealistic` (> high).
+```
+Lead (MCP brief) -> Research (evidence, value model) -> Strategy (plan) -> plan gate -> Lead storyline review
+   -> Strategy (slide drafts) -> Lead gate: guardrails + Partner + CEO critics (max 3 rounds, routed fixes, human escalation)
+   -> deck.pptx + traceability  [-> deck.html via OpenUI, v10]
+```
+The model chooses and words (storyline, chart type, titles, bullets, critique); code computes and checks (every number,
+chart and table, the plan gate, guardrails, the gate decision, the three judgement slides).
 
 ### Guardrails (`rfp_agents/guardrails.py`)
 | Risk | Check |
 |---|---|
 | Hallucinated numbers | grounding check per slide; benchmarks flagged illustrative and unverified in every footer |
+| Numbers that do not add up | one reconciled set of shown figures (`figures.py`: half-up rounding, largest-remainder parts) so items sum to subtotals, years to totals, gross less overlap to net, benefits less investment to gain; `check_arithmetic` checks those identities, every "$A minus $B = $C" written on a slide, the ROI quoted, cost-table totals and chart totals (also on OpenUI layouts) |
 | Scope creep | regex for ERP/POS replacement, e-commerce, new stores, M&A (negations allowed); every slide must cite a requirement |
 | Overpromising | bans guarantee / eliminate / 100% / zero waste, invented "(source: ...)" citations |
 | Honesty on targets | blocks text claiming to "hit/achieve/deliver" an RFP target the value model rates stretch or unrealistic |
@@ -142,6 +124,34 @@ v5 vs v6:
 - Both decks still fail the gate, for the same reasons as v1-v4: mock benchmarks and wording disputes. The model-planned storyline changes the shape, not the honesty problem.
 - Running Groq: the free tier allows 200k tokens a day per model, and one base+revised run of this pipeline uses most of it; `gpt-oss-20b` also often fails Groq's JSON validation on the planner prompt. The client retries JSON-validation failures, stops at once on a daily-quota error, and sends `reasoning_effort=low` to gpt-oss models. If planning fails, the default storyline is used and `run_summary.json` says `storyline_source: fallback`.
 - After the runs, "net gain" was added to the terminology normaliser (it read like the annual figure); decks were re-rendered without LLM calls.
+
+## v10: OpenUI generative UI, printed to PDF (Ollama only)
+Same agents as v5 (`qwen3.5:9b` on Ollama, model-planned storyline), plus `--ui openui`: per slide the local model writes
+two OpenUI Lang programs (one per column) choosing the components; code parses and checks them, retries, falls back to
+a code layout, and prints `deck_openui.pdf` (fixed 16:9 pages, nothing scrolls). See [ARCHITECTURE.md §3.6](ARCHITECTURE.md).
+
+| | base RFP | revised RFP |
+|---|---|---|
+| Slides (model-planned, after Partner re-plan) | 11 | 12 |
+| Layouts accepted from the model | 8 of 11 (4 first try, 4 after a retry) | 10 of 12 (7 first try) |
+| Code-fallback layouts | 3 | 2 |
+| Components the model chose | KPI tiles, tables, key-value list, numbered lists, callouts, bar and line charts | KPI tiles, tables, numbered lists, callouts, bar and area charts |
+| Gate | not passed: 3 rounds, avg 4.5, 1 open issue | not passed: 3 rounds, avg 4 |
+| Time | 17 min agents + 5 min UI | 13 min agents + 5 min UI |
+
+What the checks caught (and why each exists):
+- Syntax slips: named arguments, `Text("label")` without its variant (now repaired in code), undefined or unused names.
+- Dropped content: a fact left out or its numbers changed; most fallbacks are this, after three tries.
+- An invented chart: the model drew "Month 4 → Month 17, $0 → $12.8M" from loose facts. Every number existed, but the
+  timeline did not. Rule since: a chart may only be drawn from the slide's own chart data.
+- An invented decision: a status column saying the ask was "Approved". New text may not claim approved / signed off /
+  agreed / secured.
+- Repeated text and headings that repeat the frame's column labels ("Our view"): rejected or removed.
+
+Two runs before these fixes fell back to the default 13-slide storyline because the planner cited requirement `C4`
+instead of fact `CON-C4`; the plan gate's feedback now names the right fact id, and the next run planned 11 slides.
+Slides 1 and 8 of the base deck were recomposed (`python run.py openui <run_dir> --slides s1,s8`) after the
+"Approved" check was added; the revised deck's saved layouts were re-rendered with the heading repair.
 
 ## Known limitations
 - Every model tested still produces some slides whose meaning drifts from the facts; see the comparison above.

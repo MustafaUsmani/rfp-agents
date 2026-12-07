@@ -1,0 +1,93 @@
+[
+  {
+    "round": 0,
+    "from": "lead",
+    "to": "research+strategy",
+    "type": "brief",
+    "summary": "house rules (6), red lines, CEO profile and gate policy loaded via MCP"
+  },
+  {
+    "round": 0,
+    "from": "research",
+    "to": "strategy",
+    "type": "evidence_pack",
+    "summary": "21 requirements, 31 evidence items, 4 root-cause hypotheses, value model (invest 4.62M)"
+  },
+  {
+    "round": 0,
+    "from": "strategy",
+    "to": "lead",
+    "type": "storyline_plan",
+    "summary": "12 slides planned by the model (attempt 3)"
+  },
+  {
+    "round": 0,
+    "from": "lead",
+    "to": "strategy",
+    "type": "storyline_critique",
+    "summary": "2 major issue(s) on the 12-slide plan"
+  },
+  {
+    "round": 0,
+    "from": "strategy",
+    "to": "lead",
+    "type": "storyline_plan",
+    "summary": "12 slides planned by the model (attempt 1)"
+  },
+  {
+    "round": 0,
+    "from": "strategy",
+    "to": "lead",
+    "type": "storyline",
+    "summary": "12 slides drafted (8 clean LLM drafts)"
+  },
+  {
+    "round": 1,
+    "from": "lead",
+    "to": "strategy",
+    "type": "critique",
+    "summary": "round 1: passed=False, avg=4.50, det_blockers/majors=0, llm_blockers=0"
+  },
+  {
+    "round": 1,
+    "from": "lead",
+    "to": "strategy",
+    "type": "revision_request",
+    "summary": "slides ['s3']"
+  },
+  {
+    "round": 1,
+    "from": "strategy",
+    "to": "lead",
+    "type": "revised_storyline",
+    "summary": "revised ['s3']"
+  },
+  {
+    "round": 2,
+    "from": "lead",
+    "to": "strategy",
+    "type": "critique",
+    "summary": "round 2: passed=False, avg=4.00, det_blockers/majors=0, llm_blockers=0"
+  },
+  {
+    "round": 2,
+    "from": "lead",
+    "to": "strategy",
+    "type": "revision_request",
+    "summary": "slides ['s3']"
+  },
+  {
+    "round": 2,
+    "from": "strategy",
+    "to": "lead",
+    "type": "revised_storyline",
+    "summary": "revised ['s3']"
+  },
+  {
+    "round": 3,
+    "from": "lead",
+    "to": "strategy",
+    "type": "critique",
+    "summary": "round 3: passed=False, avg=4.00, det_blockers/majors=0, llm_blockers=0"
+  }
+]

@@ -20,10 +20,11 @@ One folder per model version, each with a `base` run (original RFP) and a `revis
 | v4 | Groq: `openai/gpt-oss-120b` (open weights, hosted) | [deck](outputs/v4-groq-gpt-oss-120b/base/deck.pptx) | [deck](outputs/v4-groq-gpt-oss-120b/revised/deck.pptx) |
 | v5 | `qwen3.5:9b` (Ollama, local), **model-planned storyline**: the model chose 11 / 12 slides, their order and charts | [deck](outputs/v5-qwen3.5-9b/base/deck.pptx) | [deck](outputs/v5-qwen3.5-9b/revised/deck.pptx) |
 | v6 | Groq `openai/gpt-oss-120b`, **model-planned storyline**: 12 / 13 slides | [deck](outputs/v6-groq-gpt-oss-120b/base/deck.pptx) | [deck](outputs/v6-groq-gpt-oss-120b/revised/deck.pptx) |
+| v10 | `qwen3.5:9b` (Ollama only), model-planned storyline **plus OpenUI generative UI**: the model also picks each slide's components (KPI tiles, chart type, tables, callouts); printed to a fixed 16:9 PDF | [PDF](outputs/v10-qwen3.5-9b-openui/base/deck_openui.pdf) · [pptx](outputs/v10-qwen3.5-9b-openui/base/deck.pptx) · [html](outputs/v10-qwen3.5-9b-openui/base/deck.html) | [PDF](outputs/v10-qwen3.5-9b-openui/revised/deck_openui.pdf) · [pptx](outputs/v10-qwen3.5-9b-openui/revised/deck.pptx) · [html](outputs/v10-qwen3.5-9b-openui/revised/deck.html) |
 
 v1-v4 use a fixed 13-slide plan, so they look alike. From v5 the Strategy agent plans the deck itself (slide count, order,
 facts, which chart or table); code checks the plan and fills every chart from the value model (see
-[model-planned storyline](docs/IMPLEMENTATION.md#method-and-ai-techniques)).
+[model-planned storyline](docs/ARCHITECTURE.md#32-controlling-what-the-model-can-say)).
 
 Each run folder also has `traceability.md`, `run_summary.json`, `handoffs.json` and `context.json` (the full shared context).
 No version passes the quality gate: v1-v3 escalate to a human because the benchmarks are mock data, and v4's stricter critics
@@ -40,10 +41,14 @@ python run.py compare outputs/v1-qwen3-8b/base/run_summary.json outputs/v1-qwen3
 python -m unittest discover -s tests -t .
 ```
 Pick the model with `OLLAMA_MODEL` (all agents) or `RESEARCH_MODEL` / `STRATEGY_MODEL` / `LEAD_MODEL`, in the shell or a `.env` copied from `.env.example`.
+v10 (OpenUI, Ollama only): add `--ui openui` to `run`, or compose a saved run with `python run.py openui <run_dir>`.
+This writes `deck.html` and prints it to `deck_openui.pdf` (one 16:9 page per slide) with the Edge or Chrome already
+installed; the OpenUI renderer loads from jsDelivr, so it needs the internet. `python run.py render <run_dir>` rebuilds both without LLM calls.
 For Gemini or Groq set `LLM_PROVIDER=gemini` or `groq` plus `GEMINI_API_KEY` / `GROQ_API_KEY` in `.env`; `python run.py models` lists what your key can use.
 
 ## Docs
-- [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md): architecture, method, AI techniques, guardrails, MCP templates, expected open-weight models, results, limitations
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): architecture, method (step by step) and AI techniques
+- [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md): run, guardrails, MCP templates, expected open-weight models, results, limitations
 - [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md): what else can be done
 
 ## Layout

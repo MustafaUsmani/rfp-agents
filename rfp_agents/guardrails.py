@@ -139,8 +139,71 @@ def check_slides(ctx) -> list:
     return v
 
 
+# --- arithmetic: everything a reader can add up must add up ----------------------------------------
+_AMT = r"\$\s?(\d[\d,]*(?:\.\d+)?)\s?(?:M|m|million)?"
+_W = r"(?:\s+[A-Za-z][\w-]*){0,3}"
+EQUATION = re.compile(_AMT + _W + r"\s+(minus|less|plus|[-−+])" + _W + r"\s+" + _AMT + _W
+                      + r"\s*(?:=|equals|leaves|leaving|gives|giving|makes|making)\s*" + _AMT)
+ROI = re.compile(r"\bROI\b(?:\s+of)?\s+(\d+(?:\.\d+)?)\s?x", re.I)
+
+
+def equation_errors(text: str, shown=None) -> list:
+    """Sums and differences written out in text ('$20.7M minus $7.9M = $12.8M') and the ROI quoted."""
+    out = []
+    for m in EQUATION.finditer(text):
+        a, op, b, c = float(m.group(1).replace(",", "")), m.group(2), float(m.group(3).replace(",", "")), float(m.group(4).replace(",", ""))
+        want = a + b if op in ("plus", "+") else a - b
+        if abs(want - c) > 0.051:
+            out.append(f"'{m.group(0)}' does not add up ({want:.1f})")
+    if shown and shown.get("invest_total"):
+        roi = shown["net_3yr"] / shown["invest_total"]
+        for m in ROI.finditer(text):
+            if abs(float(m.group(1)) - roi) > 0.051:
+                out.append(f"ROI {m.group(1)}x but gain / investment = {shown['net_3yr']:.1f} / {shown['invest_total']:.1f} = {roi:.1f}x")
+    return out
+
+
+def _cell_num(x):
+    try:
+        return float(str(x).replace("$", "").replace("M", "").replace(",", "").strip())
+    except ValueError:
+        return None
+
+
+def check_arithmetic(ctx) -> list:
+    from .figures import identities, shown
+    S = shown(ctx.model)
+    v = [dict(rule="arithmetic", severity="blocker", slide=None, detail=d) for d in identities(S)]
+    v += [dict(rule="arithmetic", severity="minor", slide=None, detail=f"rounding: {w}") for w in S.get("warnings", [])]
+    for s in ctx.slides:
+        texts = [s.get("title", "")] + s.get("left", []) + [f["text"] for f in s.get("right", [])]
+        texts += [" ".join(map(str, r)) for r in (s.get("table") or [])]
+        for d in equation_errors(" | ".join(texts), S):
+            v.append(dict(rule="arithmetic", severity="major", slide=s["id"], detail=d))
+        rows = s.get("table") or []
+        lab = {str(r[0]).lower(): r for r in rows[1:]}
+        sub, cont, tot = (next((r for k, r in lab.items() if k.startswith(p)), None) for p in ("funded items subtotal", "contingency", "total investment"))
+        if sub and tot:
+            items = [_cell_num(r[1]) for r in rows[1:] if len(r) > 2 and r[2] == "Funded"]
+            if abs(sum(x for x in items if x is not None) - _cell_num(sub[1])) > 1e-6:
+                v.append(dict(rule="arithmetic", severity="blocker", slide=s["id"], detail="cost items do not sum to the subtotal"))
+            if cont and abs(_cell_num(sub[1]) + _cell_num(cont[1]) - _cell_num(tot[1])) > 1e-6:
+                v.append(dict(rule="arithmetic", severity="blocker", slide=s["id"], detail="subtotal plus contingency is not the total"))
+        ch = s.get("chart") or {}
+        ser = ch.get("series", {})
+        if ch.get("type") == "benefit_vs_investment":
+            b, c = list(ser.values())[:2]
+            if abs(sum(b) - S["cum_benefit"]) > 1e-6 or abs(sum(c) - S["invest_total"]) > 1e-6:
+                v.append(dict(rule="arithmetic", severity="blocker", slide=s["id"], detail="chart years do not sum to the totals in the text"))
+        if ch.get("type") == "cumulative_position":
+            last = list(ser.values())[0][-1]
+            if abs(last - S["net_3yr"]) > 1e-6:
+                v.append(dict(rule="arithmetic", severity="blocker", slide=s["id"], detail="cumulative chart does not end at the stated gain"))
+    return v
+
+
 def run_all(ctx) -> list:
-    return check_model(ctx.rfp, ctx.model) + check_slides(ctx)
+    return check_model(ctx.rfp, ctx.model) + check_slides(ctx) + check_arithmetic(ctx)
 
 
 # --- terminology normaliser -------------------------------------------------------------------

@@ -83,7 +83,11 @@ class ModelPlannedStoryline(unittest.TestCase):
         self.assertEqual(charts, {"kpi_gap", "lever_value", "cumulative_position"})
         model = ctx["model"]
         cum = next(sl for sl in ctx["slides"] if sl["visual"]["type"] == "cumulative_position")["chart"]
-        self.assertEqual(cum["series"]["Cumulative benefit minus investment ($M)"], [round(x, 2) for x in model["cum_net_by_year"]])
+        series = cum["series"]["Cumulative benefit minus investment ($M)"]
+        self.assertEqual(series, model["shown"]["cum_net_by_year"])      # chart = the reconciled figures
+        self.assertAlmostEqual(series[-1], model["shown"]["net_3yr"])      # ends at the gain the text states
+        for a, b in zip(series, model["cum_net_by_year"]):
+            self.assertLessEqual(abs(a - b), 0.1 + 1e-9)                     # within one rounding step of exact
 
     def test_invalid_plan_falls_back(self):
         class BadPlanner(StubLLM):

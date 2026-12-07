@@ -10,7 +10,9 @@ the model chooses what to show, the code supplies every number. This module hold
 - validate(): the plan gate (slide count, coverage, valid references, visual fits its data)
 - default_plan(): the fallback storyline when the model cannot produce a valid plan
 """
-M = lambda x: f"${x:.1f}M"
+from .figures import r1, shown
+
+M = lambda x: f"${r1(x):.1f}M"          # half-up, so 4.05 shows as 4.1 everywhere
 ROLES = ("summary", "analysis", "decision")
 GLOBAL_ROLES = ("summary", "decision")          # these slides may quote numbers from anywhere in the deck
 
@@ -38,9 +40,10 @@ def kpi_benchmarks(ctx, key):
 
 def constraint_status(ctx, c):
     m = ctx.model
+    S = shown(m)
     osa = next((k for k in m["kpis"] if k["key"] == "osa"), None)
     return {
-        "max_investment": f"Met: {M(m['invest_total'])} vs cap {M(m['invest_cap'])}",
+        "max_investment": f"Met: {M(S['invest_total'])} vs cap {M(m['invest_cap'])}",
         "benefit_window": f"Met: first measurable benefit month {m['first_benefit_month']} (limit {c.get('benefits_within_months')})"
         if m["first_benefit_month"] is not None and m["first_benefit_month"] <= c.get("benefits_within_months", 99)
         else f"NOT met: first measurable benefit month {m['first_benefit_month']}",
@@ -48,7 +51,7 @@ def constraint_status(ctx, c):
         "data_maturity": "Addressed: start with the cleanest data and stores; segment suppliers by maturity",
         "no_harm": "Addressed: availability floor at today's level" + (f" ({osa['today']:.0f}%)" if osa else "")
         + " is a stop-the-line gate; safety rules stay in the logic",
-        "no_double_count": f"Met: one P&L line per lever, overlap {M(m['overlap_deduction'])} deducted, cash shown separately",
+        "no_double_count": f"Met: one P&L line per lever, overlap {M(S['overlap_deduction'])} deducted, cash shown separately",
         "no_hardware": "Met: no hardware funded" if not any(x.get("hardware") for x in m["costs_funded"]) else "NOT met: hardware funded",
     }.get(c["check"], "Not checked automatically: needs review")
 
@@ -68,6 +71,7 @@ def _phases(ctx):
 def catalogue(ctx) -> dict:
     """ref -> {"text", "ev"}: the only facts a slide can show. Built from data, so it adapts to any RFP."""
     m, rfp = ctx.model, ctx.rfp
+    S = shown(m)                                  # reconciled figures: every sum and difference shown adds up
     C = {}
 
     def add(ref, text, ev):
@@ -75,16 +79,16 @@ def catalogue(ctx) -> dict:
 
     n = {s: sum(1 for k in m["kpis"] if k["status"] == s) for s in ("achievable", "stretch", "unrealistic")}
     yrs = rfp.get("horizon_years", 3)
-    add("MODEL-ASK", f"Ask: approve {M(m['invest_total'])} over {yrs} years (cap {M(m['invest_cap'])}), "
+    add("MODEL-ASK", f"Ask: approve {M(S['invest_total'])} over {yrs} years (cap {M(m['invest_cap'])}), "
                      f"incl. {int(m['contingency_pct'] * 100)}% contingency", ["MODEL-COST"])
-    add("MODEL-UPLIFT", f"Annual gross-profit uplift reached in Year {yrs} (risk-adjusted): {M(m['run_rate_net_gp'])} a year "
+    add("MODEL-UPLIFT", f"Annual gross-profit uplift reached in Year {yrs} (risk-adjusted): {M(S['run_rate_net_gp'])} a year "
                         f"(range {M(m['net_gp_range'][0])}-{M(m['net_gp_range'][1])})", ["MODEL-ROI"])
-    add("MODEL-GAIN", f"Over {yrs} years (ramping up): benefits {M(m['cum_benefit'])} minus investment {M(m['invest_total'])} "
-                      f"= {M(m['net_3yr'])} cumulative gain; ROI {m['roi_x']:.1f}x, payback about month {m['payback_month']}", ["MODEL-ROI"])
+    add("MODEL-GAIN", f"Over {yrs} years (ramping up): benefits {M(S['cum_benefit'])} minus investment {M(S['invest_total'])} "
+                      f"= {M(S['net_3yr'])} cumulative gain; ROI {S['roi_x']:.1f}x, payback about month {m['payback_month']}", ["MODEL-ROI"])
     add("MODEL-FIRST", f"First measurable benefit in month {m['first_benefit_month']}", ["MODEL-ROI"])
     add("MODEL-REALISM", f"Of {len(m['kpis'])} RFP targets: {n['achievable']} achievable, {n['stretch']} stretch, "
                          f"{n['unrealistic']} not realistic in {yrs} years", ["MODEL-KPI"])
-    add("MODEL-OVERLAP", f"Gross {M(m['run_rate_gross_gp'])} less {M(m['overlap_deduction'])} overlap between levers; "
+    add("MODEL-OVERLAP", f"Gross {M(S['run_rate_gross_gp'])} less {M(S['overlap_deduction'])} overlap = {M(S['run_rate_net_gp'])} a year net; "
                          "execution haircut already applied", ["MODEL-ROI"])
     if m["cash_release"]:
         add("MODEL-CASH", f"Working-capital release {M(m['cash_release'])} is one-off cash, excluded from ROI", ["MODEL-ROI"])
@@ -103,7 +107,7 @@ def catalogue(ctx) -> dict:
         elif L["kind"] == "enabler":
             text = f"{L['name']}: performance enabler, no $ attributed to avoid double counting"
         else:
-            v = (L["gp"], lo["gp"], hi["gp"]) if L["gp"] else (L["cash"], lo["cash"], hi["cash"])
+            v = (S["lever_gp"].get(L["id"], L["gp"]), lo["gp"], hi["gp"]) if L["gp"] else (L["cash"], lo["cash"], hi["cash"])
             unit = "a year gross profit by Year 3" if L["gp"] else "one-off cash release (not P&L)"
             text = f"{L['name']}: {M(v[0])} {unit} (range {M(v[1])}-{M(v[2])}), first signal month {L['ttfb_months']}"
         add(f"LEVER-{L['id']}", text, [f"MODEL-{L['id']}"] + L["benchmark_ids"])
@@ -115,7 +119,7 @@ def catalogue(ctx) -> dict:
     for i, rc in enumerate(ctx.root_causes, 1):
         add(f"RC-{i}", f"Hypothesis [{rc['confidence']}]: {rc['cause']}", rc.get("evidence_ids") or ["MODEL-KPI"])
     for c in m["costs_funded"]:
-        add(f"COST-{c['id']}", f"{c['name']}: {M(c['usd_m'])}, funded", ["MODEL-COST"])
+        add(f"COST-{c['id']}", f"{c['name']}: {M(S['cost_items'].get(c['id'], c['usd_m']))}, funded", ["MODEL-COST"])
     for c in m["costs_dropped"]:
         add(f"COST-{c['id']}", f"{c['name']}: {M(c['usd_m'])}, NOT funded ({c['reason']})", ["MODEL-COST"])
     for i, r in enumerate(ctx.risks, 1):
@@ -126,7 +130,7 @@ def catalogue(ctx) -> dict:
         add(f"GAP-{i}", f"Data gap: {g}", ["MODEL-COST"])
     for i, (when, what) in enumerate(_phases(ctx), 1):
         add(f"PHASE-{i}", f"{when}: {what}", ["MODEL-COST", "MODEL-ROI"])
-    add("NEXT-FUND", f"Decision: approve Year 1 funding ({M(m['costs_by_year'][0])}) and name an executive sponsor", ["MODEL-COST"])
+    add("NEXT-FUND", f"Decision: approve Year 1 funding ({M(S['costs_by_year'][0])}) and name an executive sponsor", ["MODEL-COST"])
     add("NEXT-TARGETS", "Decision: adopt the realistic target set as the board commitment; RFP targets stay as upside", ["MODEL-KPI"])
     add("NEXT-30", "Next 30 days: data access, KPI baselines, benchmark verification", ["MODEL-COST"])
     add("NEXT-90", "Next 90 days: first pilot live on the cleanest sites", ["MODEL-ROI"])
@@ -143,18 +147,19 @@ def _kpis(ctx, ids):
 def build_visual(ctx, v):
     """-> (table, chart, evidence ids, implied requirement ids). Numbers come only from the value model."""
     m, t = ctx.model, (v or {}).get("type", "none")
+    S = shown(m)                                  # charts use the same reconciled figures as the text
     yrs = [f"Year {i}" for i in range(1, len(m["benefits_by_year"]) + 1)]
     if t == "benefit_vs_investment":
         return None, {"type": t, "categories": yrs, "series": {
-            "Benefit after overlap and haircut ($M)": [round(x, 2) for x in m["benefits_by_year"]],
-            "Investment ($M)": [round(x, 2) for x in m["costs_by_year"]]}}, ["MODEL-ROI", "MODEL-COST"], []
+            "Benefit after overlap and haircut ($M)": S["benefits_by_year"],
+            "Investment ($M)": S["costs_by_year"]}}, ["MODEL-ROI", "MODEL-COST"], []
     if t == "cumulative_position":
         return None, {"type": t, "categories": yrs, "series": {
-            "Cumulative benefit minus investment ($M)": [round(x, 2) for x in m["cum_net_by_year"]]}}, ["MODEL-ROI"], []
+            "Cumulative benefit minus investment ($M)": S["cum_net_by_year"]}}, ["MODEL-ROI"], []
     if t == "lever_value":
         ls = sorted((L for L in m["levers"] if L["funded"] and L["gp"]), key=lambda L: -L["gp"])
         return None, {"type": t, "categories": [L["name"].split(" (")[0] for L in ls], "series": {
-            "Year-3 gross profit ($M a year)": [round(L["gp"], 2) for L in ls]}}, [f"MODEL-{L['id']}" for L in ls], []
+            "Year-3 gross profit ($M a year)": [S["lever_gp"].get(L["id"], r1(L["gp"])) for L in ls]}}, [f"MODEL-{L['id']}" for L in ls], []
     if t == "kpi_gap":
         ks = _kpis(ctx, v.get("kpis"))
         u = ks[0]["unit"] if ks else ""
@@ -180,8 +185,13 @@ def build_visual(ctx, v):
         rows = [["#", "Constraint", "Status"]] + [[c["id"], c["text"], constraint_status(ctx, c)] for c in ctx.rfp["constraints"]]
         return rows, None, ["MODEL-COST", "MODEL-ROI"], [c["id"] for c in ctx.rfp["constraints"]]
     if t == "cost_table":
-        rows = [["Item", "$M", "Status"]] + [[c["name"].split(" (")[0], f"{c['usd_m']:.1f}", "Funded"] for c in m["costs_funded"]] \
-            + [[c["name"].split(" (")[0], f"{c['usd_m']:.1f}", "Dropped"] for c in m["costs_dropped"]]
+        pct = int(round(m["contingency_pct"] * 100))
+        funded = [[c["name"].split(" (")[0], f"{S['cost_items'].get(c['id'], c['usd_m']):.1f}", "Funded"] for c in m["costs_funded"]]
+        totals = [["Funded items subtotal", f"{S['invest_base']:.1f}", ""],          # the table adds up on the slide
+                  [f"Contingency ({pct}%)", f"{S['contingency']:.1f}", ""],
+                  ["Total investment", f"{S['invest_total']:.1f}", f"cap {m['invest_cap']:.1f}"]]
+        dropped = [[c["name"].split(" (")[0], f"{c['usd_m']:.1f}", "Dropped"] for c in m["costs_dropped"]]
+        rows = [["Item", "$M", "Status"]] + funded + totals + dropped
         return rows, None, ["MODEL-COST"], [c["id"] for c in ctx.rfp["constraints"] if c["check"] == "max_investment"]
     if t == "roadmap_table":
         rows = [["When", "What happens"]] + [[w, x] for w, x in _phases(ctx)]
@@ -225,7 +235,9 @@ def validate(ctx, raw):
         refs = [str(r).strip() for r in (it.get("facts") or []) if isinstance(r, (str, int))]
         unknown = [r for r in refs if r not in cat]
         if unknown:
-            problems.append(f"slide {i} uses unknown fact ids {unknown[:5]}")
+            hint = [f"{r} -> {h}" for r in unknown[:5] for h in [next((k for k in cat if k.endswith("-" + r)), None)] if h]
+            problems.append(f"slide {i} uses unknown fact ids {unknown[:5]}"
+                            + (f" (requirement ids are not fact ids; did you mean {', '.join(hint)}?)" if hint else ""))
         refs = list(dict.fromkeys(r for r in refs if r in cat))
         if len(refs) > 6:
             notes.append(f"slide {i}: kept the first 6 of {len(refs)} facts"); refs = refs[:6]
@@ -257,7 +269,9 @@ def validate(ctx, raw):
         problems.append("slide 1 must be the summary (answer first)")
     missing = sorted(reqs - {r for s in slides for r in s["req_ids"]})
     if missing:
-        problems.append(f"requirements not covered by any slide: {missing}")
+        how = [f"{r}: add {r} to a slide's req_ids" + (f" and fact {h}" if h else "")
+               for r in missing for h in [next((k for k in cat if k.endswith("-" + r)), None)]]
+        problems.append(f"requirements not covered by any slide: {missing} ({'; '.join(how)})")
     return slides, problems, notes
 
 

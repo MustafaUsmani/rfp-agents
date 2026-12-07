@@ -55,6 +55,29 @@ class OpenUITests(unittest.TestCase):
         self.assertIn("numbers not in the slide's facts", p)
         self.assertIn("chart value 2.5", p)
 
+    def test_no_invented_chart(self):
+        slide = {**SLIDE, "chart": None}
+        ctx = SimpleNamespace(rfp=CTX.rfp, slides=[slide], model=CTX.model)
+        l, r = openui.split_reply(GOOD)
+        p = " ".join(openui.check_content(ctx, slide, openui.parse(l), openui.parse(r)))
+        self.assertIn("no chart data", p)
+
+    def test_dropped_fact_is_appended_not_discarded(self):
+        l, r = openui.split_reply(GOOD.replace('MetricIndicatorInline("4.1%", "target 2.5%")', 'MetricIndicatorInline("4.1%")')
+                                  .replace('s2 = Series("Target (%)", [2.5])', 's2 = Series("Target (%)", [2.5])'))
+        R = openui.parse(r)
+        slide = {**SLIDE, "right": SLIDE["right"] + [{"text": "Overlap deducted: $0.7M"}]}
+        ctx = SimpleNamespace(rfp=CTX.rfp, slides=[slide], model=CTX.model)
+        miss = openui.missing_facts(slide, R)
+        self.assertEqual(miss, ["Overlap deducted: $0.7M"])
+        self.assertTrue(openui.add_missing_facts(R, miss))
+        self.assertEqual(openui.check_program(R), [])
+        self.assertEqual(openui.missing_facts(slide, R), [])
+
+    def test_arithmetic_in_layout_is_rejected(self):
+        bad = GOOD.replace('"target 2.5%"', '"$4.1M minus $2.5M = $1.0M"')
+        self.assertIn("arithmetic", " ".join(self.check(bad)))
+
     def test_fallback_passes_own_checks(self):
         l, r = openui.fallback(SLIDE)
         L, R = openui.parse(l), openui.parse(r)

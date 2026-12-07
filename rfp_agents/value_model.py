@@ -2,6 +2,7 @@
 
 Computes lever benefits (low / p50 / high), scopes investment to the cap, applies the
 no-double-counting rules and judges each RFP target as achievable / stretch / unrealistic."""
+from . import figures
 
 SCEN = {"low": 0, "p50": 1, "high": 2}
 
@@ -81,6 +82,12 @@ def status(kpi, p50, high):
 
 
 def build(rfp, a):
+    m = _build(rfp, a)
+    m["shown"] = figures.reconcile(m)          # the rounded figures every slide shows; they add up
+    return m
+
+
+def _build(rfp, a):
     funded, dropped, base, cap = scope_investment(rfp, a)
     fids = {c["id"] for c in funded}
     sc = {s: compute(rfp, a, s, fids) for s in SCEN}

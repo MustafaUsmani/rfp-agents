@@ -14,6 +14,7 @@ The page loads the OpenUI browser bundle (React renderer + openuiChatLibrary) fr
 so there is no Node build step. Ollama only: this step never calls a hosted API.
 """
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -89,7 +90,6 @@ Separator()
 Table(columns: Col[]) - column-oriented table
 Col(label, data: array, type?: "string"|"number") - one column with its own data array
 BarChart(labels: string[], series: Series[], variant?: "grouped"|"stacked", xLabel?, yLabel?) - compare categories
-HorizontalBarChart(labels: string[], series: Series[], variant?: "grouped"|"stacked", xLabel?, yLabel?) - long labels, ranked items
 LineChart(labels: string[], series: Series[], variant?: "linear"|"natural"|"step", xLabel?, yLabel?) - trend over time
 AreaChart(labels: string[], series: Series[], variant?: "linear"|"natural"|"step", xLabel?, yLabel?) - cumulative totals over time
 Series(category, values: number[])
@@ -100,8 +100,8 @@ Text("text", value, subtext?) - label line inside a tile
 MetricIndicatorInline(value, subtext?) - headline number inside a tile
 
 Design rules:
-- LEFT column = "Our view": present EVERY bullet you are given, word for word (you may group them under InlineHeader labels, use a numbered ListBlock, Steps for phases, or a TextCallout for the key caveat).
-- RIGHT column = "Evidence and numbers": pick the components that make the data clearest: charts for series, Table or EntityList for rows, OverviewCardBlock tiles for 2-4 headline numbers, TextCallout for warnings. Keep every number exactly as given; if a chart is given, draw it with the same labels and values.
+- LEFT column = "Our view": present EVERY bullet you are given, word for word (you may group them under InlineHeader labels, use a numbered ListBlock, Steps for phases, or a TextCallout for a bullet that is a caveat or risk). The frame already prints the column labels "Our view" and "Evidence and numbers": do not add them. Show each bullet once.
+- RIGHT column = "Evidence and numbers": pick the components that make the data clearest: charts for series, Table or EntityList for rows, OverviewCardBlock tiles for 2-4 headline numbers, TextCallout for warnings. Keep every number exactly as given; if a chart is given, draw it with the same labels and values. Draw a chart ONLY when the slide gives "chart" data; never build one from the facts. Never add, subtract or total figures yourself: every total you show must be one given in the facts (they already add up).
 - Use ONLY the text and numbers provided. Never invent numbers, sources, percentages or targets.
 - Slides are 16:9: keep each column compact (no more than about 6 components; short labels).
 """
@@ -313,6 +313,17 @@ def repair(stmts) -> list:
                 fixed.append(f"{n[1]}: added the missing variant argument")
     for node in stmts.values():
         _walk(stmts, node, set(), visit)
+    # the frame already prints the column labels: drop headings that only repeat them
+    frame = {"our view", "evidence and numbers"}
+    drop = {k for k, v in stmts.items() if k != "root" and v[0] == "call" and v[1] in ("InlineHeader", "CardHeader")
+            and v[2] and v[2][0][0] == "str" and _norm(v[2][0][1]) in frame}
+    if drop:
+        for v in stmts.values():
+            if v[0] == "call" and v[1] == "Card" and v[2] and v[2][0][0] == "arr":
+                v[2][0][1][:] = [x for x in v[2][0][1] if not (x[0] == "ref" and x[1] in drop)]
+        for k in drop:
+            del stmts[k]
+        fixed.append(f"removed heading(s) repeating the column label: {sorted(drop)}")
     return fixed
 
 
@@ -399,6 +410,17 @@ def check_content(ctx, slide, left, right) -> list:
                 and not any(abs(v - p) <= max(0.06, 0.015 * abs(p)) for p in pool)]
         if bad:
             probs.append(f"{col}: numbers not in the slide's facts: {sorted(set(bad))[:6]}")
+        seen = {}
+        for x in strs:
+            key = _norm(x)
+            if len(key) > 25:
+                seen[key] = seen.get(key, 0) + 1
+        dup = [k for k, c in seen.items() if c > 1]
+        if dup:
+            probs.append(f"{col}: the same text appears twice; show each point once: {dup[0][:60]!r}")
+        decided = re.findall(r"(?<!not )(?<!un)\b(approved|signed off|agreed|secured)\b", text, re.I)
+        if decided:
+            probs.append(f"{col}: {decided[0]!r} claims a client decision that has not been made; the deck asks for it")
         hits = guardrails.banned_phrases(text) + guardrails.overclaims(ctx, text)
         if hits:
             probs.append(f"{col}: banned or over-claiming wording: {hits[:3]}")
@@ -408,10 +430,17 @@ def check_content(ctx, slide, left, right) -> list:
             probs.append(f"LEFT: bullet missing or reworded: {b[:70]!r}")
     rstrs, rdata = _strings_and_data(right)
     rnums = guardrails.numbers(" ".join(rstrs)) + rdata
-    for f in slide["right"]:
-        missing = [v for v in guardrails.numbers(f["text"]) if not any(abs(v - x) <= 1e-6 + 0.005 * abs(v) for x in rnums)]
-        if missing:
-            probs.append(f"RIGHT: fact dropped or its numbers changed: {f['text'][:70]!r}")
+    for f in missing_facts(slide, right):
+        probs.append(f"{DROPPED}{f!r}")
+    from .figures import shown
+    S = shown(ctx.model) if "invest_total" in (ctx.model or {}) else None
+    for col, stmts in (("LEFT", left), ("RIGHT", right)):
+        for d in guardrails.equation_errors(" | ".join(_strings_and_data(stmts)[0]), S):
+            probs.append(f"{col}: arithmetic: {d}; use the figures exactly as given, do not compute new totals")
+    drawn = [n[1] for n in _calls(left) + _calls(right) if n[0] == "call" and n[1] in CHARTS]
+    if drawn and not slide.get("chart"):
+        # a chart built from loose facts invents a shape (a timeline, a trend) the value model never produced
+        probs.append(f"{drawn[0]}: this slide has no chart data; do not draw a chart, use tiles, a table or text")
     if slide.get("chart"):
         has_chart = any(n[0] == "call" and n[1] in CHARTS for n in _calls(right))
         if not has_chart:
@@ -430,6 +459,30 @@ def check_content(ctx, slide, left, right) -> list:
             if _norm(str(row[0])) not in rt:
                 probs.append(f"RIGHT: table row {str(row[0])[:40]!r} missing")
     return probs
+
+
+DROPPED = "RIGHT: fact dropped or its numbers changed; include it word for word: "
+
+
+def missing_facts(slide, right) -> list:
+    """Right-column facts whose numbers do not all appear in the RIGHT program."""
+    rstrs, rdata = _strings_and_data(right)
+    rnums = guardrails.numbers(" ".join(rstrs)) + rdata
+    return [f["text"] for f in slide["right"]
+            if any(not any(abs(v - x) <= 1e-6 + 0.005 * abs(v) for x in rnums) for v in guardrails.numbers(f["text"]))]
+
+
+def add_missing_facts(right, facts) -> bool:
+    """Deterministic repair: keep the model's layout and append the facts it left out, word for word."""
+    root = _resolve(right, right.get("root", ("null", None)))
+    if root[:2] != ("call", "Card") or not root[2] or root[2][0][0] != "arr":
+        return False
+    name = "keptFacts"
+    while name in right:
+        name += "X"
+    right[name] = ("call", "MarkDownRenderer", [("str", "\n".join(f"- {f}" for f in facts)), ("str", "clear")])
+    root[2][0][1].append(("ref", name))
+    return True
 
 
 def _calls(stmts):
@@ -455,12 +508,12 @@ def fallback(slide):
     kids, lines = [], []
     if slide.get("chart"):
         ch = slide["chart"]
-        comp = {"lever_value": "HorizontalBarChart", "cumulative_position": "LineChart"}.get(ch.get("type"), "BarChart")
+        comp = {"cumulative_position": "LineChart"}.get(ch.get("type"), "BarChart")
         names = []
         for i, (name, vals) in enumerate(ch["series"].items()):
             names.append(f"s{i}")
             lines.append(f"s{i} = Series({_q(name)}, [{', '.join(_num(v) for v in vals)}])")
-        tail = "" if comp == "HorizontalBarChart" else ", null, null, null, 220"   # compact height for 16:9
+        tail = ", null, null, null, 220"   # compact height for 16:9
         lines.insert(0, f"chart = {comp}([{', '.join(_q(c) for c in ch['categories'])}], [{', '.join(names)}]{tail})")
         kids.append("chart")
     if slide.get("table"):
@@ -505,6 +558,11 @@ def compose_slide(ctx, slide, llm, tries=3, log=print):
             probs = [f"LEFT: {p}" for p in check_program(left)] + [f"RIGHT: {p}" for p in check_program(right)]
             if not probs:
                 probs = check_content(ctx, slide, left, right)
+            if probs and all(p.startswith(DROPPED) for p in probs) and add_missing_facts(right, missing_facts(slide, right)):
+                if not check_program(right) and not check_content(ctx, slide, left, right):
+                    rsrc, probs = dump(right), []
+                    attempts.append({"try": n, "seconds": round(time.time() - t0), "problems": [], "repaired": "appended dropped facts"})
+                    return {"left": lsrc, "right": rsrc, "source": f"llm{'' if n == 1 else f'-retry{n - 1}'}+facts", "attempts": attempts}
         except (ParseError, LLMError) as e:
             lsrc, rsrc, probs = "", "", [f"{type(e).__name__}: {e}"]
         attempts.append({"try": n, "seconds": round(time.time() - t0), "problems": probs})
@@ -516,27 +574,64 @@ def compose_slide(ctx, slide, llm, tries=3, log=print):
     return {"left": lsrc, "right": rsrc, "source": "fallback", "attempts": attempts}
 
 
-def compose(ctx, out: Path, log=print) -> dict:
-    """Write openui.json and deck.html into out. Always uses the local Ollama model (OLLAMA_MODEL)."""
+def compose(ctx, out: Path, log=print, only=None) -> dict:
+    """Write openui.json and deck.html into out. Always uses the local Ollama model (OLLAMA_MODEL).
+    only: slide ids to recompose; the others keep their saved layout from openui.json."""
     llm = OllamaLLM("ui", config.UI_MODEL)
     llm.trace_path = out / "llm_trace.jsonl"
     log(f"[ui]       OpenUI composer on Ollama {llm.model}")
+    prev = {}
+    if only and (out / "openui.json").exists():
+        prev = {x["id"]: x for x in json.loads((out / "openui.json").read_text(encoding="utf-8"))["slides"]}
     t0, slides = time.time(), []
     for s in ctx.slides:
+        if s["id"] in prev and s["id"] not in only:
+            slides.append(prev[s["id"]])
+            continue
         r = compose_slide(ctx, s, llm, log=log)
         log(f"           {s['id']}: {r['source']}")
         slides.append({"id": s["id"], **r})
     doc = {"model": llm.model, "bundle": BUNDLE, "seconds": round(time.time() - t0), "slides": slides}
     (out / "openui.json").write_text(json.dumps(doc, indent=2, ensure_ascii=False), encoding="utf-8")
     (out / "deck.html").write_text(html(ctx, doc), encoding="utf-8")
-    return {"ui_model": llm.model, "ui_seconds": doc["seconds"],
+    pdf = export_pdf(out)
+    log(f"[ui]       {'PDF: ' + str(pdf) if pdf else 'no Edge/Chrome found: open deck.html and print to PDF'}")
+    return {"ui_model": llm.model, "ui_seconds": doc["seconds"], "ui_pdf": pdf.name if pdf else None,
             "ui_sources": {k: sum(1 for x in slides if x["source"] == k) for k in sorted({x["source"] for x in slides})}}
 
 
 def render_saved(ctx, out: Path):
-    """Rebuild deck.html from a saved openui.json (no LLM calls)."""
+    """Rebuild deck.html and the PDF from a saved openui.json (no LLM calls)."""
     doc = json.loads((out / "openui.json").read_text(encoding="utf-8"))
     (out / "deck.html").write_text(html(ctx, doc), encoding="utf-8")
+    return export_pdf(out)
+
+
+BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+            r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+            r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+            "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"]
+
+
+def export_pdf(out: Path):
+    """deck.html -> deck_openui.pdf, one fixed 16:9 page per slide (headless Edge/Chrome, no new install).
+    Returns the PDF path, or None if no Chromium browser is found."""
+    import shutil
+    import subprocess
+    import tempfile
+    exe = os.getenv("CHROME_PATH") or next((b for b in BROWSERS if Path(b).exists()), None) \
+        or shutil.which("msedge") or shutil.which("google-chrome") or shutil.which("chromium")
+    if not exe:
+        return None
+    pdf = (out / "deck_openui.pdf").resolve()
+    pdf.unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory() as prof:      # throwaway profile: never touches the user's browser
+        subprocess.run([exe, "--headless=new", "--disable-gpu", "--no-first-run", f"--user-data-dir={prof}",
+                        "--no-pdf-header-footer", "--virtual-time-budget=30000", "--run-all-compositor-stages-before-draw",
+                        f"--print-to-pdf={pdf}", (out / "deck.html").resolve().as_uri()],
+                       capture_output=True, timeout=180)
+    return pdf if pdf.exists() else None
 
 
 # ---------------------------------------------------------------- page
@@ -551,6 +646,16 @@ def html(ctx, doc) -> str:
             flags.append("Benchmarks are illustrative (mock data) and unverified")
         if any(e.startswith("MODEL") for e in s["ev_ids"]):
             flags.append("Model outputs depend on stated assumptions")
+        # The library's HorizontalBarChart folds rows behind a "show more" toggle, which a fixed page cannot show.
+        # Same positional arguments as BarChart, so draw it vertically.
+        u = {**u, **{k: re.sub(r"\bHorizontalBarChart\(", "BarChart(", u[k]) for k in ("left", "right")}}
+        for k in ("left", "right"):                 # deterministic repairs also apply to saved layouts
+            try:
+                st = parse(u[k])
+                if repair(st):
+                    u[k] = dump(st)
+            except ParseError:
+                pass
         data.append({"n": n, "id": s["id"], "title": s["title"], "left": u["left"], "right": u["right"],
                      "source": u["source"], "req": s["req_ids"], "ev": s["ev_ids"], "flags": flags})
     client = ctx.rfp.get("client", {})
@@ -569,12 +674,15 @@ PAGE = """<!DOCTYPE html>
  body{margin:0;background:#e9edf2;font-family:Segoe UI,Arial,sans-serif;color:#222}
  header.top{max-width:1280px;margin:16px auto 0;padding:0 8px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#555}
  header.top label{cursor:pointer}
- .slide{max-width:1280px;margin:16px auto;aspect-ratio:16/9;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);
+ .slide{width:1280px;height:720px;margin:16px auto;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);
         display:grid;grid-template-rows:auto 1fr auto;padding:22px 34px 10px;box-sizing:border-box;overflow:hidden}
  .slide h1{margin:0 0 6px;font-size:28px;color:#14284b;line-height:1.15}
  .slide .rule{height:3px;background:#e07a10;margin-bottom:10px}
  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;min-height:0}
- .col{min-height:0;overflow:auto;display:flex;flex-direction:column}
+ .col{min-height:0;overflow:hidden;display:flex;flex-direction:column}
+ .mount{transform-origin:top left}
+ .mount td,.mount th{white-space:normal!important;overflow-wrap:break-word}
+ .mount table{width:100%!important;table-layout:auto}
  .col .lab{font-size:11px;font-weight:700;letter-spacing:.06em;color:#e07a10;margin-bottom:4px}
  .col.over{outline:2px dashed #c0392b}
  .foot{display:flex;justify-content:space-between;font-size:11px;color:#777;padding-top:6px;gap:12px}
@@ -584,6 +692,8 @@ PAGE = """<!DOCTYPE html>
  details.src{display:none;max-width:1280px;margin:-10px auto 16px;font-size:12px}
  body.showsrc details.src{display:block}
  details.src pre{background:#f6f8fa;padding:8px;overflow:auto;max-height:300px}
+ @page{size:1280px 720px;margin:0}
+ @media print{body{background:#fff}header.top,details.src{display:none!important}.slide{margin:0;box-shadow:none;break-after:page;page-break-after:always}.col.over{outline:none}}
 </style></head>
 <body>
 <header class="top"><span><b>__TITLE__</b>: slide layouts composed by Ollama <code>__MODEL__</code> in OpenUI Lang</span>
@@ -619,8 +729,32 @@ if (!window.__OpenUI) {
       createRoot(mount).render(React.createElement(Renderer, { response: s[side], library: openuiChatLibrary, isStreaming: false, onError }));
     }
   }
-  // flag columns whose content does not fit the 16:9 frame
-  setTimeout(() => document.querySelectorAll('.col').forEach(c => c.classList.toggle('over', c.scrollHeight > c.clientHeight + 4)), 1500);
+  // Fit every column inside its fixed 16:9 frame: shrink (CSS zoom) until nothing would need scrolling.
+  window.__fit = [];
+  function fit() {
+    // a slide cannot scroll: unfold any scroll box inside a component (long bar charts, wide tables)
+    for (const e of document.querySelectorAll('.mount *')) {
+      const cs = getComputedStyle(e);
+      if (/(auto|scroll)/.test(cs.overflowY + cs.overflowX) && (e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2)) {
+        e.style.overflow = 'visible'; e.style.maxHeight = 'none'; e.style.height = 'auto';
+      }
+    }
+    for (const col of document.querySelectorAll('.col')) {
+      const m = col.querySelector('.mount'), lab = col.querySelector('.lab');
+      const room = col.clientHeight - lab.offsetHeight - 4;
+      let z = 1; m.style.zoom = 1;
+      const h = () => m.getBoundingClientRect().height;
+      if (h() < room * 0.8) { z = Math.min(1.2, Math.floor(room / h() * 100) / 100 - 0.02); m.style.zoom = z; }  // short column: use the page
+      while (h() > room && z > 0.5) { z = Math.round((z - 0.04) * 100) / 100; m.style.zoom = z; }
+      const over = h() > room + 2;
+      col.classList.toggle('over', over);
+      const hidden = [...m.querySelectorAll('*')].filter(e => { const cs = getComputedStyle(e);
+        return /(auto|scroll|hidden)/.test(cs.overflowY + cs.overflowX) && (e.scrollHeight > e.clientHeight + 4 || e.scrollWidth > e.clientWidth + 4); }).length;
+      window.__fit.push({slide: col.closest('.slide').id, side: col.dataset.col, zoom: z, over, hidden});
+    }
+    window.__fitDone = true;
+  }
+  setTimeout(fit, 2500);       // after charts have laid out
 }
 </script>
 </body></html>
