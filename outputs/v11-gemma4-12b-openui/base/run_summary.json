@@ -1,0 +1,82 @@
+{
+  "rfp": "inputs/rfp.json",
+  "models": {
+    "research": "gemma4:12b",
+    "strategy": "gemma4:12b",
+    "lead": "gemma4:12b"
+  },
+  "provider": "ollama",
+  "gate_passed": false,
+  "rounds": 1,
+  "avg_score": 4.6,
+  "open_violations": [],
+  "open_llm_issues": [
+    {
+      "who": "partner",
+      "slide": "s3",
+      "severity": "major",
+      "target": "strategy",
+      "problem": "Lost sales (stockouts), target $12.0M",
+      "fix": "The slide presents a target of $12.0M for lost sales (stockouts) but labels it 'UNREALISTIC' while the evidence shows the 'realistic' value is $19.2M. This implies the target is actually easier to hit than the realistic projection, which contradicts the logic of a 'realistic' column. Align the 'real"
+    },
+    {
+      "who": "ceo",
+      "slide": "s1",
+      "severity": "major",
+      "target": "research",
+      "problem": "Risk-adjusted annual gross-profit uplift can reach $12.2M",
+      "fix": "The EVIDENCE shows a range of $8.2M-$16.2M. To avoid the board picking apart a single 'reach' number without context, the VIEW should state: 'Risk-adjusted annual gross-profit uplift targets $12.2M (range $8.2M-$16.2M) by Year 3.'"
+    }
+  ],
+  "escalated_to_human": [
+    "s3: Lost sales (stockouts), target $12.0M",
+    "s1: Risk-adjusted annual gross-profit uplift can reach $12.2M"
+  ],
+  "slides": 13,
+  "storyline_source": "llm-revised",
+  "storyline": [
+    "s1 [cumulative_position] Provide a one-page answer proving a $12.8M cumulative gain with a payback period of 17 months, meeting the CEO's 24-month cash discipline priority.",
+    "s2 [kpi_table] Establish the baseline reality for top-line growth and gross margin targets, identifying the gap between RFP goals and realistic outcomes.",
+    "s3 [kpi_table] Establish the baseline reality for operational efficiency, comparing current wastage, inventory, and accuracy against targets.",
+    "s4 [benchmark_table] Validate the opportunity by benchmarking Horizon Retail Group against industry leaders to prove the gap in forecasting and availability.",
+    "s5 [none] Identify the root causes of profit erosion, specifically focusing on forecasting, supplier reliability, and markdown inefficiency.",
+    "s6 [lever_value] Detail the strategy to drive sales growth through improved availability, assortment optimization, and pricing effectiveness.",
+    "s7 [none] Explain the supply and demand synchronization plan, focusing on ML-driven forecasting and supplier performance management.",
+    "s8 [none] Address the waste and margin erosion by implementing dynamic markdowns and shrink analytics while acknowledging data gaps in expiry and spoilage.",
+    "s9 [none] Outline the technical architecture, emphasizing a non-disruptive data layer and robust model governance.",
+    "s10 [constraint_table] Demonstrate how the plan respects all constraints, including investment caps, data maturity, and safety protocols.",
+    "s11 [cost_table] Break down the specific investment costs across the five key workstreams.",
+    "s12 [roadmap_table] Show the phased roadmap to delivery, highlighting the early wins in months 4-6.",
+    "s13 [none] Request approval for Year 1 funding and the adoption of the realistic target set."
+  ],
+  "invest_total_usd_m": 7.92,
+  "invest_cap_usd_m": 8.0,
+  "run_rate_net_gp_usd_m": 12.21,
+  "roi_x": 1.62,
+  "payback_month": 17,
+  "first_benefit_month": 4,
+  "descoped": [],
+  "kpi_verdicts": {
+    "revenue": "unrealistic",
+    "gross_margin": "unrealistic",
+    "wastage": "unrealistic",
+    "lost_sales": "unrealistic",
+    "inventory": "unrealistic",
+    "forecast_accuracy": "stretch",
+    "osa": "stretch",
+    "otif": "stretch"
+  },
+  "mcp_calls": 10,
+  "seconds": 221,
+  "ui_model": "gemma4:12b",
+  "ui_seconds": 91,
+  "ui_pdf": "deck_openui.pdf",
+  "ui_sources": {
+    "fallback": 4,
+    "llm": 4,
+    "llm+facts": 2,
+    "llm-retry1": 1,
+    "llm-retry1+facts": 1,
+    "llm-retry2+facts": 1
+  }
+}

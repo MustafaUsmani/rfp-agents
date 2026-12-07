@@ -46,7 +46,7 @@ def _rule_benchmarks(ctx, s):
         behind += gap > 0
         left.append(f"{k['name']}: {k['today']:g}{k['unit']} vs {e['low']:g}-{e['high']:g}{e.get('unit', '')} for leaders, "
                     + (f"{gap:g} pts behind the leader range" if gap > 0 else "within the leader range"))
-    left.append("These gaps share root causes; benchmarks are illustrative until verified")
+    left.append("These gaps likely share root causes, to be tested; benchmarks are illustrative until verified")
     title = (f"Horizon trails leaders on {behind} of {n} operational benchmarks" if behind
              else "Horizon is within the leader range on its core benchmarks")
     return title, left
@@ -241,12 +241,13 @@ JSON: {{"title":"...","left":[{{"text":"...","facts":[1]}},{{"text":"...","facts
             if wording.id_leaks(text, names):
                 out.append(f"'{text[:40]}...' uses internal ids {wording.id_leaks(text, names)}; use names")
             bad = guardrails.ungrounded(text, p)
-            if bad: out.append(f"'{text[:40]}...' uses numbers {bad} not in the facts it cites")
+            if bad: out.append(f"'{text[:40]}...' uses numbers {bad} not in the facts it cites; "
+                               "copy numbers exactly as the facts give them, never add up or compute new ones")
             bp = guardrails.banned_phrases(text) + guardrails.overclaims(ctx, text)
             if bp: out.append(f"banned wording: {bp}")
             return out
 
-        problems = []
+        problems, best = [], []
         for _ in range(3):
             try:
                 out = self.llm.json(SYSTEM, user + ("\nPrevious attempt rejected: " + "; ".join(problems) if problems else ""))
@@ -276,9 +277,28 @@ JSON: {{"title":"...","left":[{{"text":"...","facts":[1]}},{{"text":"...","facts
             title_ok = title and not problems_of(title, pool, title=True) and not any(p.startswith(f"'{title[:40]}") for p in problems)
             if title_ok and good:
                 s["title"], s["left"], s["left_facts"], s["generated_by"] = title, [b["text"] for b in good], [b["facts"] for b in good], "llm-filtered"
-        if not s["left"]:                              # deterministic fallback
+                return
+            if len(good) >= len(best):
+                best = good
+        if best:                                       # clean bullets but no clean title: keep the bullets
+            s["left"], s["left_facts"], s["generated_by"] = [b["text"] for b in best], [b["facts"] for b in best], "llm-filtered"
+        elif not s["left"]:                            # deterministic fallback
             s["left"] = FALLBACK_LEFT.get(s["key"], [f["text"] for f in s["right"][:2]] or [s["purpose"]])
             s["generated_by"] = "fallback"
+        if problems_of(s["title"], pool, title=True):  # never leave the planner's instruction or a bad title on the slide
+            s["title"] = self.title_only(s, problems_of, pool, names) or s["title"]
+
+    def title_only(self, s, problems_of, pool, names):
+        """Last resort: one short call for a title with no numbers, checked like any title."""
+        try:
+            view = " / ".join(s["left"])
+            out = self.llm.json(SYSTEM, f"Slide purpose: {s['purpose']}\nOur view: {view}\n"
+                                        "Write the action title: one so-what sentence, max 12 words, NO numbers, not an instruction. "
+                                        'JSON: {"title":"..."}')
+        except Exception:
+            return None
+        t = wording.humanize_ids(str(out.get("title", "")).strip(), names)
+        return t if t and not problems_of(t, pool, title=True) else None
 
     def verify(self, s, facts_txt, title, left):
         """Second-pass self-check: small models judge faithfulness far better than they write it."""

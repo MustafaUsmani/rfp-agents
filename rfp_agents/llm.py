@@ -58,8 +58,8 @@ class OllamaLLM(BaseLLM):
         """fmt="json" for agent calls; fmt=None for free text (the OpenUI Lang composer)."""
         body = {"model": self.model, "stream": False, "format": fmt, "think": False,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                "options": {"temperature": 0.2, "num_ctx": 8192}}
-        if fmt is None:
+                "options": {"temperature": 0.2, "num_ctx": 8192, "num_predict": config.OLLAMA_NUM_PREDICT}}
+        if fmt is None or (fmt == "json" and not config.OLLAMA_JSON_FORMAT):
             body.pop("format")
         try:
             return self._post(body)

@@ -134,3 +134,14 @@ class OpenUIOnePointOnePlace(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SmallModelTolerance(unittest.TestCase):
+    def test_named_argument_is_read_positionally(self):
+        p = openui.parse('root = Card([t])\nt = Table(columns=[c])\nc = Col("KPI", ["a"])')
+        self.assertEqual(p["t"], ("call", "Table", [("arr", [("ref", "c")])]))
+
+    def test_critic_math_claim_is_recognised(self):
+        from rfp_agents.agents.lead import MATH_CLAIM
+        self.assertTrue(MATH_CLAIM.search("The sum of the items (0.9+1.4+1.5) is 7.3, not 7.2"))
+        self.assertFalse(MATH_CLAIM.search("The title is vague; state the ask"))

@@ -32,6 +32,10 @@ def _host() -> str:
 OLLAMA_HOST = _host()
 DEFAULT_MODEL = os.getenv("OLLAMA_MODEL", "qwen3:8b")
 UI_MODEL = os.getenv("OLLAMA_UI_MODEL", DEFAULT_MODEL)   # v10 OpenUI composer: always a local Ollama model
+# Ollama's grammar-constrained JSON ("format": "json") hangs some models (gemma4 with thinking off); 0 = ask for JSON
+# in the prompt only and parse it from the text (extract_json strips fences). NUM_PREDICT caps a runaway reply.
+OLLAMA_JSON_FORMAT = os.getenv("OLLAMA_JSON_FORMAT", "1").strip().lower() not in ("0", "false", "no", "off")
+OLLAMA_NUM_PREDICT = int(os.getenv("OLLAMA_NUM_PREDICT", "4096"))
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")   # check `python run.py models` for what your key can use

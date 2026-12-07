@@ -201,6 +201,9 @@ class _P:
                 raise ParseError(f"missing {close!r}")
             if self.peek()[1] == ":":
                 raise ParseError("named arguments (name: value) are not allowed; arguments are positional")
+            nxt = self.t[self.i + 1] if self.i + 1 < len(self.t) else ("eof", "")
+            if close == ")" and self.peek()[0] == "id" and nxt[1] == "=":
+                self.i += 2              # Table(columns=[...]) -> Table([...]): kept in written order, then type-checked
             out.append(self.expr())
             self.skip_nl()
             if self.peek()[1] == ",":

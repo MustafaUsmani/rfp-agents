@@ -1,12 +1,17 @@
 """Agent 3: Engagement Lead & QA.
 Pulls standards and client context through MCP templates, critiques the deck as Partner and as client CEO,
 combines that with deterministic guardrails and decides whether the quality gate passes."""
+import re
 from statistics import mean
 
 from .. import guardrails, storyline
 
 SYSTEM = ("You are a demanding reviewer. Judge ONLY what is written. Be concrete: name the slide id and the fix. "
           "Reply with ONE JSON object.")
+
+
+MATH_CLAIM = re.compile(r"(sum|sums|summing|adds? up|add up|subtotal|totals?|arithmetic|math|calculation)[^.]*\d"
+                        r"|\d[\d.]*\s*(?:\+\s*\d[\d.]*\s*){2,}|is \$?\d[\d.,]*\w*,? not \$?\d", re.I)
 
 
 class LeadAgent:
@@ -108,6 +113,11 @@ JSON: {{"approve":true,"issues":[{{"slide":2,"severity":"major","problem":"...",
         det = guardrails.run_all(ctx)
         partner, ceo = self._persona(ctx, "partner"), self._persona(ctx, "ceo")
         llm_issues = partner["issues"] + ceo["issues"]
+        # code owns arithmetic: a critic's "does not add up" on a slide whose sums the code verified is dismissed, not gated
+        bad_math = {v["slide"] for v in det if v["rule"].startswith("arithmetic")}
+        dismissed = [] if None in bad_math else [i for i in llm_issues if MATH_CLAIM.search(i["problem"] + " " + i["fix"])
+                                                 and i["slide"] not in bad_math]
+        llm_issues = [i for i in llm_issues if i not in dismissed]
         all_scores = [v for p in (partner, ceo) for v in p["scores"].values()]
         avg, lo = mean(all_scores), min(all_scores)
         det_block = [v for v in det if v["severity"] in ("blocker", "major")]
@@ -119,7 +129,8 @@ JSON: {{"approve":true,"issues":[{{"slide":2,"severity":"major","problem":"...",
                   and avg >= pol["min_avg_score"] and lo >= pol["min_dim_score"])
         gate = {"round": round_no, "passed": passed, "critic_errors": critic_errors, "avg_score": round(avg, 2), "min_score": lo,
                 "ceo_would_sign": ceo["would_sign"], "deterministic_violations": det,
-                "llm_issues": llm_issues, "partner": partner, "ceo": ceo}
+                "llm_issues": llm_issues, "dismissed_issues": [dict(i, reason="arithmetic verified by code") for i in dismissed],
+                "partner": partner, "ceo": ceo}
         ctx.reviews.append(gate)
         ctx.gate = gate
         ctx.handoff("lead", "strategy", "critique",
