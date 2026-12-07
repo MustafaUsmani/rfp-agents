@@ -18,35 +18,35 @@
     "from": "strategy",
     "to": "lead",
     "type": "storyline_plan",
-    "summary": "12 slides planned by the model (attempt 2)"
+    "summary": "13 slides planned by the model (attempt 2)"
   },
   {
     "round": 0,
     "from": "lead",
     "to": "strategy",
     "type": "storyline_critique",
-    "summary": "2 major issue(s) on the 12-slide plan"
+    "summary": "3 major issue(s) on the 13-slide plan"
   },
   {
     "round": 0,
     "from": "strategy",
     "to": "lead",
     "type": "storyline_plan",
-    "summary": "12 slides planned by the model (attempt 1)"
+    "summary": "15 slides planned by the model (attempt 2)"
   },
   {
     "round": 0,
     "from": "strategy",
     "to": "lead",
     "type": "storyline",
-    "summary": "12 slides drafted (6 clean LLM drafts)"
+    "summary": "15 slides drafted (5 clean LLM drafts)"
   },
   {
     "round": 1,
     "from": "lead",
     "to": "strategy",
     "type": "critique",
-    "summary": "round 1: passed=False, avg=4.40, det_blockers/majors=1, llm_blockers=0"
+    "summary": "round 1: passed=False, avg=4.40, det_blockers/majors=0, llm_blockers=0"
   },
   {
     "round": 1,
@@ -60,48 +60,48 @@
     "from": "lead",
     "to": "strategy",
     "type": "revision_request",
-    "summary": "slides ['s5']"
+    "summary": "slides ['s1']"
   },
   {
     "round": 1,
     "from": "strategy",
     "to": "lead",
     "type": "revised_storyline",
-    "summary": "revised ['s5']"
+    "summary": "revised ['s1']"
   },
   {
     "round": 2,
     "from": "lead",
     "to": "strategy",
     "type": "critique",
-    "summary": "round 2: passed=False, avg=4.40, det_blockers/majors=1, llm_blockers=0"
+    "summary": "round 2: passed=False, avg=4.40, det_blockers/majors=0, llm_blockers=0"
   },
   {
     "round": 2,
     "from": "lead",
     "to": "research",
     "type": "challenge",
-    "summary": "2 evidence challenge(s)"
+    "summary": "1 evidence challenge(s)"
   },
   {
     "round": 2,
     "from": "lead",
     "to": "strategy",
     "type": "revision_request",
-    "summary": "slides ['s5']"
+    "summary": "slides ['s1', 's5']"
   },
   {
     "round": 2,
     "from": "strategy",
     "to": "lead",
     "type": "revised_storyline",
-    "summary": "revised ['s5']"
+    "summary": "revised ['s1', 's5']"
   },
   {
     "round": 3,
     "from": "lead",
     "to": "strategy",
     "type": "critique",
-    "summary": "round 3: passed=False, avg=4.40, det_blockers/majors=1, llm_blockers=0"
+    "summary": "round 3: passed=False, avg=4.40, det_blockers/majors=0, llm_blockers=0"
   }
 ]

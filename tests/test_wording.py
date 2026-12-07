@@ -145,3 +145,28 @@ class SmallModelTolerance(unittest.TestCase):
         from rfp_agents.agents.lead import MATH_CLAIM
         self.assertTrue(MATH_CLAIM.search("The sum of the items (0.9+1.4+1.5) is 7.3, not 7.2"))
         self.assertFalse(MATH_CLAIM.search("The title is vague; state the ask"))
+
+    def test_loose_list_item_and_unused_names_are_repaired(self):
+        st = openui.parse('root = Card([a, b])\na = ListBlock([x], "number")\nx = ListItem("one")\n'
+                          'b = ListItem("two")\nz = TextContent("never used")')
+        fixed = openui.repair(st)
+        self.assertEqual(openui.check_program(st), [])
+        self.assertNotIn("z", st)
+        self.assertTrue(any("ListItem" in f for f in fixed))
+
+    def test_stems_from_needs_a_hedge(self):
+        self.assertTrue(wording.hypothesis_problems(["Profit erosion stems from forecasting gaps"], RC_SLIDE))
+
+    def test_label_titles_and_driving_wording(self):
+        self.assertTrue(wording.title_problems("Sales growth"))
+        self.assertTrue(wording.hypothesis_problems(["Forecasting gaps are driving waste"], RC_SLIDE))
+        self.assertTrue(wording.hypothesis_problems(["Forecasting is the primary driver of waste"], RC_SLIDE))
+
+    def test_hedged_or_hyphenated_wording_is_fine(self):
+        self.assertEqual(wording.hypothesis_problems(["ML-driven forecasting can drive gross profit growth"], RC_SLIDE), [])
+        self.assertEqual(wording.hypothesis_problems(["Root cause analysis"], RC_SLIDE), [])
+
+    def test_near_number_is_not_grounded(self):
+        from rfp_agents import guardrails
+        self.assertEqual(guardrails.ungrounded("Total investment of $7.3M", [7.2, 7.92]), [7.3])
+        self.assertEqual(guardrails.ungrounded("Total investment of $7.9M", [7.92]), [])

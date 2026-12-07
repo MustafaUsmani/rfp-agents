@@ -107,9 +107,11 @@ def id_leaks(text: str, names: dict) -> list:
 
 
 # --- hypotheses ------------------------------------------------------------------------------------
-CERTAIN = re.compile(r"\b(indicat(?:e|es|ing|ed)|caus(?:e|es|ed|ing)|due to|because|failures?|fails?|drives?|driven by|"
-                     r"results? in|leads? to|proves?|shows? that|root causes? (?:is|are))\b", re.I)
-HEDGE = re.compile(r"\b(likely|unlikely|may|might|could|possibl[ey]|hypothes\w*|suggests?|appears?|seems?|"
+CERTAIN = re.compile(r"(?<!-)\b(indicat(?:e|es|ing|ed)|(?<!root )caus(?:e|es|ed|ing)|due to|because|failures?|fails?|"
+                     r"driv(?:e|es|en|ing|ers?)|(?:primary|main|key) (?:causes?|drivers?|reasons?)|"
+                     r"results? in|leads? to|proves?|shows? that|root causes? (?:is|are)|stems? from|stemming from|"
+                     r"(?:is|are) (?:caused|explained) by|comes? from|is the reason)\b", re.I)
+HEDGE = re.compile(r"\b(likely|unlikely|may|might|could|can|would|possibl[ey]|hypothes\w*|suggests?|appears?|seems?|"
                    r"to be (?:tested|confirmed|validated)|to test|to validate|probabl[ey]|potential(?:ly)?|"
                    r"test(?:s|ed|ing)?|validat\w*|we expect|we think|we believe|candidate)\b", re.I)
 
@@ -189,6 +191,8 @@ def title_problems(title: str, purpose: str = "") -> list:
         return ["missing title"]
     out = []
     n = len(t.split())
+    if n < 4:
+        out.append(f"title '{t}' is a label; write a so-what sentence")
     if n > TITLE_WORDS:
         out.append(f"title has {n} words; max {TITLE_WORDS}")
     if INSTRUCTION.match(t):

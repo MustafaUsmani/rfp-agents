@@ -79,10 +79,12 @@ class Tests(unittest.TestCase):
         bad = {"slides": [{"role": "analysis", "purpose": "x", "req_ids": ["S1"], "facts": ["KPI-K99"],
                            "visual": {"type": "kpi_gap", "kpis": ["K1", "K2"]}},
                           {"role": "analysis", "purpose": "y", "req_ids": ["S2"], "facts": ["MODEL-ASK"], "visual": {"type": "pie"}}]}
-        _, problems, _ = storyline.validate(ctx, bad)
+        slides, problems, notes = storyline.validate(ctx, bad)
         text = " ".join(problems)
-        for expect in ("2 slides", "unknown fact ids", "mixes units", "unknown visual", "must be the summary", "not covered"):
+        for expect in ("2 slides", "unknown fact ids", "unknown visual", "must be the summary", "not covered"):
             self.assertIn(expect, text)
+        self.assertIn("mixed units", " ".join(notes))                    # fixed by code, not a rejection
+        self.assertEqual(slides[0]["visual"]["type"], "kpi_table")       # one KPI per unit left: a table, not a chart
 
     def test_mcp_tools(self):
         c = McpClient()

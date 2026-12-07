@@ -32,34 +32,76 @@
     "from": "strategy",
     "to": "lead",
     "type": "storyline_plan",
-    "summary": "13 slides planned by the model (attempt 1)"
+    "summary": "12 slides planned by the model (attempt 1)"
   },
   {
     "round": 0,
     "from": "strategy",
     "to": "lead",
     "type": "storyline",
-    "summary": "13 slides drafted (6 clean LLM drafts)"
+    "summary": "12 slides drafted (6 clean LLM drafts)"
   },
   {
     "round": 1,
     "from": "lead",
     "to": "strategy",
     "type": "critique",
-    "summary": "round 1: passed=False, avg=4.60, det_blockers/majors=0, llm_blockers=0"
+    "summary": "round 1: passed=False, avg=4.40, det_blockers/majors=0, llm_blockers=0"
   },
   {
     "round": 1,
     "from": "lead",
     "to": "research",
     "type": "challenge",
-    "summary": "2 evidence challenge(s)"
+    "summary": "1 evidence challenge(s)"
   },
   {
     "round": 1,
     "from": "lead",
-    "to": "human",
-    "type": "escalation",
-    "summary": "2 issue(s) need verified data, a working critic or a decision"
+    "to": "strategy",
+    "type": "revision_request",
+    "summary": "slides ['s1']"
+  },
+  {
+    "round": 1,
+    "from": "strategy",
+    "to": "lead",
+    "type": "revised_storyline",
+    "summary": "revised ['s1']"
+  },
+  {
+    "round": 2,
+    "from": "lead",
+    "to": "strategy",
+    "type": "critique",
+    "summary": "round 2: passed=False, avg=4.50, det_blockers/majors=0, llm_blockers=0"
+  },
+  {
+    "round": 2,
+    "from": "lead",
+    "to": "research",
+    "type": "challenge",
+    "summary": "1 evidence challenge(s)"
+  },
+  {
+    "round": 2,
+    "from": "lead",
+    "to": "strategy",
+    "type": "revision_request",
+    "summary": "slides ['s12']"
+  },
+  {
+    "round": 2,
+    "from": "strategy",
+    "to": "lead",
+    "type": "revised_storyline",
+    "summary": "revised ['s12']"
+  },
+  {
+    "round": 3,
+    "from": "lead",
+    "to": "strategy",
+    "type": "critique",
+    "summary": "round 3: passed=False, avg=4.40, det_blockers/majors=0, llm_blockers=0"
   }
 ]

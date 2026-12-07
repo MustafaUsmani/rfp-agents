@@ -365,6 +365,31 @@ def repair(stmts) -> list:
         for k in drop:
             del stmts[k]
         fixed.append(f"removed heading(s) repeating the column label: {sorted(drop)}")
+    # a bare ListItem among a Card's children: join the list just before it, or wrap it in its own list
+    for v in list(stmts.values()):
+        if v[0] == "call" and v[1] == "Card" and v[2] and v[2][0][0] == "arr":
+            kids, out = v[2][0][1], []
+            for x in kids:
+                n = _resolve(stmts, x)
+                if n[0] == "call" and n[1] == "ListItem":
+                    prev = _resolve(stmts, out[-1]) if out else None
+                    if prev and prev[0] == "call" and prev[1] == "ListBlock" and prev[2] and prev[2][0][0] == "arr":
+                        prev[2][0][1].append(x)
+                    else:
+                        out.append(("call", "ListBlock", [("arr", [x]), ("str", "number")]))
+                    fixed.append("moved a loose ListItem into a ListBlock")
+                else:
+                    out.append(x)
+            kids[:] = out
+    # names defined but never used would not render; drop them (a dropped bullet is still caught by check_content)
+    if "root" in stmts:
+        used = set()
+        _walk(stmts, ("ref", "root"), used, lambda n: None)          # the seen-set collects every reachable name
+        dead = [k for k in stmts if k != "root" and k not in used]
+        for k in dead:
+            del stmts[k]
+        if dead:
+            fixed.append(f"removed unused definitions: {dead}")
     return fixed
 
 
@@ -449,7 +474,7 @@ def check_content(ctx, slide, left, right) -> list:
         text = " | ".join(new)
         bad = guardrails.ungrounded(text, pool)
         bad += [v for v in data if not (v == int(v) and 0 <= v <= 12)          # same small-count allowance as text
-                and not any(abs(v - p) <= max(0.06, 0.015 * abs(p)) for p in pool)]
+                and not any(abs(v - p) <= max(0.051, 0.005 * abs(p)) for p in pool)]
         if bad:
             probs.append(f"{col}: numbers not in the slide's facts: {sorted(set(bad))[:6]}")
         seen = {}
@@ -517,7 +542,7 @@ def check_content(ctx, slide, left, right) -> list:
     if slide.get("table"):
         rt = _norm(" ".join(rstrs))
         for row in slide["table"][1:]:
-            if _norm(str(row[0])) not in rt:
+            if not any(_norm(str(c)) in rt for c in row[:2] if str(c).strip()):     # a row is named by its id or its label
                 probs.append(f"RIGHT: table row {str(row[0])[:40]!r} missing")
     return probs
 

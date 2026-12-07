@@ -50,7 +50,7 @@ def allowed_numbers(ctx, slide=None) -> list:
 def ungrounded(text: str, pool) -> list:
     bad = []
     for v in numbers(text):
-        if not any(abs(v - p) <= max(0.06, 0.015 * abs(p)) for p in pool):
+        if not any(abs(v - p) <= max(0.051, 0.005 * abs(p)) for p in pool):
             bad.append(v)
     return bad
 

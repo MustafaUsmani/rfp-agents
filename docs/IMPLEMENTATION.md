@@ -177,6 +177,35 @@ by `engagement_server.search_delivery_practices` and chosen by the RFP's own sco
 above. Replayed on the saved revised deck, the checks flag every one of these items. The decks in `outputs/` still
 show the old text until the pipeline is run again.
 
+## v11: gemma4:12b, with the review fixes (Ollama only)
+Same pipeline as v10 (`--ui openui`) on `gemma4:12b` for all agents and the OpenUI composer, with the generic review
+fixes above. gemma4 hangs on Ollama's grammar-constrained JSON mode when thinking is off, so v11 runs with
+`OLLAMA_JSON_FORMAT=0` (JSON asked for in the prompt and parsed from the text) and a reply cap (`OLLAMA_NUM_PREDICT`).
+
+| | base RFP | revised RFP |
+|---|---|---|
+| Slides (model-planned, after Partner re-plan) | 12 | 15 |
+| Agent time + layout time | 207 s + 64 s | 245 s + 79 s |
+| Layouts accepted from the model | 12 of 12 | 14 of 15 |
+| Open deterministic violations | 0 | 0 |
+| Scope items not shown (roadmap, governance, ...) | none | none |
+| Roadmap slide / governance slide | s11 / s8 | s11 / s10 |
+| Gate | not passed: critics' majors on the summary wording | not passed: critics' majors on s1 and s5 |
+
+Review items, checked on both decks: roadmap slide present; no source badges; no unsupported scope claim and no
+point shown in both columns; no instruction or purpose-copy titles; no internal ids in text; root causes worded as
+hypotheses ("likely", "may"); governance shown from the mock delivery practices.
+
+Found and fixed while running gemma (all generic): a parser that now reads `name=value` arguments positionally; repairs
+for loose list items and unused definitions in OpenUI programs; kpi_gap unit and count slips fixed by the plan gate
+(notes, not rejections); a no-numbers title call when a slide's title keeps failing; a critic's arithmetic claim about
+code-written table rows is dismissed when the code's checks pass (one about the model's own text stays open); the
+number check's tolerance tightened from 1.5% to 0.5% (it let "$7.3M" through against a $7.2M subtotal).
+
+Known issues left: the revised deck uses all 15 slides with three `kpi_table` slides (the planner split the KPIs); its
+rule-written title reads "1 of 2 targets are not realistic; 1 are stretch" (grammar fixed in code since, not re-run); both gates still fail on LLM critics'
+majors (wording of the headline uplift and the overlap line), which code checks do not support.
+
 ## Known limitations
 - Every model tested still produces some slides whose meaning drifts from the facts; see the comparison above.
 - Benefit labels were relabelled in `facts.py`, and `guardrails.normalise_terms` rewrites LLM bullets that still say "net benefit", choosing the label from the number the bullet cites. This is regex-based; unusual phrasings could slip through. The saved gate verdicts predate the relabel; run `python run.py review <run_dir>` to re-gate a run.

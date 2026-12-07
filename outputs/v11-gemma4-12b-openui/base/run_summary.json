@@ -7,17 +7,17 @@
   },
   "provider": "ollama",
   "gate_passed": false,
-  "rounds": 1,
-  "avg_score": 4.6,
+  "rounds": 3,
+  "avg_score": 4.4,
   "open_violations": [],
   "open_llm_issues": [
     {
       "who": "partner",
-      "slide": "s3",
+      "slide": "s1",
       "severity": "major",
-      "target": "strategy",
-      "problem": "Lost sales (stockouts), target $12.0M",
-      "fix": "The slide presents a target of $12.0M for lost sales (stockouts) but labels it 'UNREALISTIC' while the evidence shows the 'realistic' value is $19.2M. This implies the target is actually easier to hit than the realistic projection, which contradicts the logic of a 'realistic' column. Align the 'real"
+      "target": "research",
+      "problem": "Risk-adjusted annual gross-profit uplift can reach $12.2M",
+      "fix": "The evidence shows a range of $8.2M-$16.2M. The VIEW should state the range or the specific midpoint to avoid presenting a single 'reach' figure without the supporting variance."
     },
     {
       "who": "ceo",
@@ -25,29 +25,25 @@
       "severity": "major",
       "target": "research",
       "problem": "Risk-adjusted annual gross-profit uplift can reach $12.2M",
-      "fix": "The EVIDENCE shows a range of $8.2M-$16.2M. To avoid the board picking apart a single 'reach' number without context, the VIEW should state: 'Risk-adjusted annual gross-profit uplift targets $12.2M (range $8.2M-$16.2M) by Year 3.'"
+      "fix": "The evidence shows a range of $8.2M-$16.2M. To satisfy the CEO's distrust of round numbers without sources, the VIEW should reflect the midpoint or the specific range to avoid appearing as an arbitrary 'round' figure."
     }
   ],
-  "escalated_to_human": [
-    "s3: Lost sales (stockouts), target $12.0M",
-    "s1: Risk-adjusted annual gross-profit uplift can reach $12.2M"
-  ],
-  "slides": 13,
+  "escalated_to_human": [],
+  "slides": 12,
   "storyline_source": "llm-revised",
   "storyline": [
-    "s1 [cumulative_position] Provide a one-page answer proving a $12.8M cumulative gain with a payback period of 17 months, meeting the CEO's 24-month cash discipline priority.",
-    "s2 [kpi_table] Establish the baseline reality for top-line growth and gross margin targets, identifying the gap between RFP goals and realistic outcomes.",
-    "s3 [kpi_table] Establish the baseline reality for operational efficiency, comparing current wastage, inventory, and accuracy against targets.",
-    "s4 [benchmark_table] Validate the opportunity by benchmarking Horizon Retail Group against industry leaders to prove the gap in forecasting and availability.",
-    "s5 [none] Identify the root causes of profit erosion, specifically focusing on forecasting, supplier reliability, and markdown inefficiency.",
-    "s6 [lever_value] Detail the strategy to drive sales growth through improved availability, assortment optimization, and pricing effectiveness.",
-    "s7 [none] Explain the supply and demand synchronization plan, focusing on ML-driven forecasting and supplier performance management.",
-    "s8 [none] Address the waste and margin erosion by implementing dynamic markdowns and shrink analytics while acknowledging data gaps in expiry and spoilage.",
-    "s9 [none] Outline the technical architecture, emphasizing a non-disruptive data layer and robust model governance.",
-    "s10 [constraint_table] Demonstrate how the plan respects all constraints, including investment caps, data maturity, and safety protocols.",
-    "s11 [cost_table] Break down the specific investment costs across the five key workstreams.",
-    "s12 [roadmap_table] Show the phased roadmap to delivery, highlighting the early wins in months 4-6.",
-    "s13 [none] Request approval for Year 1 funding and the adoption of the realistic target set."
+    "s1 [cumulative_position] Provide a one-page answer proving a $12.8M cumulative gain with a 17-month payback, meeting the CEO's 24-month cash discipline priority.",
+    "s2 [kpi_table] Establish the baseline reality by comparing current performance against RFP targets and identifying realistic achievable outcomes.",
+    "s3 [benchmark_table] Validate the opportunity by benchmarking current performance against industry leaders to prove the gap is addressable.",
+    "s4 [none] Identify the root causes of profit erosion, specifically focusing on forecasting, supplier reliability, and inventory inefficiency.",
+    "s5 [lever_value] Detail the strategy to drive sales growth through improved availability and assortment optimization.",
+    "s6 [none] Explain the supply and demand engine improvements, focusing on ML-driven forecasting and supplier collaboration.",
+    "s7 [none] Demonstrate how we will specifically target waste, spoilage, and shrinkage to protect margins while acknowledging current data gaps.",
+    "s8 [none] Outline the technical architecture, emphasizing a non-disruptive integration layer and robust data/model governance.",
+    "s9 [constraint_table] Prove that the plan respects all constraints, including investment caps, data maturity, and safety floors.",
+    "s10 [cost_table] Break down the $7.9M investment into specific workstreams to ensure transparency on funding allocation.",
+    "s11 [roadmap_table] Show the phased roadmap to delivery, highlighting the 4-month window to the first measurable benefit.",
+    "s12 [none] Request approval for Year 1 funding and the adoption of the realistic target set, with a firm Day 30 milestone for the board."
   ],
   "invest_total_usd_m": 7.92,
   "invest_cap_usd_m": 8.0,
@@ -67,16 +63,14 @@
     "otif": "stretch"
   },
   "mcp_calls": 10,
-  "seconds": 221,
+  "seconds": 207,
   "ui_model": "gemma4:12b",
-  "ui_seconds": 91,
+  "ui_seconds": 64,
   "ui_pdf": "deck_openui.pdf",
   "ui_sources": {
-    "fallback": 4,
-    "llm": 4,
+    "llm": 6,
     "llm+facts": 2,
-    "llm-retry1": 1,
-    "llm-retry1+facts": 1,
-    "llm-retry2+facts": 1
+    "llm-retry1": 3,
+    "llm-retry2": 1
   }
 }

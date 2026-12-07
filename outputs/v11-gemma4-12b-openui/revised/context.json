@@ -656,43 +656,43 @@
     {
       "scope_id": "S1",
       "questions": [
-        "What is the correlation coefficient between forecast error variance and specific SKU categories versus store locations?",
-        "What is the delta between current internal wastage rates and the verified industry benchmark for the specific grocery sub-sectors?"
+        "What is the correlation coefficient between forecast error (K6) and specific SKU categories to identify high-variance clusters?",
+        "What is the variance between current wastage (K3) and industry benchmarks for the specific perishable vs. non-perishable SKU mix?"
       ]
     },
     {
       "scope_id": "S2",
       "questions": [
-        "Which specific SKU clusters contribute to the highest percentage of the $30M lost sales due to stockouts?",
-        "What is the price elasticity of demand for the top 10% of high-volume SKUs compared to current promotional pricing?"
+        "Which specific SKU clusters contribute to the 30 $M lost sales (K4) due to stockouts versus those with low velocity?",
+        "What is the price elasticity of the top 10% of SKUs and how does it impact the target gross margin of 30% (K2)?"
       ]
     },
     {
       "scope_id": "S3",
       "questions": [
-        "What is the lead-time variance for the 450 suppliers and how does it correlate with the 78% on-time delivery rate?",
-        "What is the current safety stock level per SKU and how does it deviate from the required levels to achieve 97% on-shelf availability?"
+        "What is the lead-time variance for the 450 suppliers and how does it impact the 78% on-time delivery (K8)?",
+        "What is the current safety stock level per SKU and how does it contribute to the 65 $M average inventory (K5)?"
       ]
     },
     {
       "scope_id": "S4",
       "questions": [
-        "What is the ratio of waste caused by over-ordering (excessive stock) versus waste caused by poor shelf-life management (expiry)?",
-        "What is the specific shrinkage rate per store and how does it impact the current 25% gross margin?"
+        "What is the specific percentage of wastage (K3) attributed to overstocking of slow-moving SKUs versus expiry of high-turnover items?",
+        "What is the shrinkage rate per store and how does it deviate from the projected 7.5 $M wastage target?"
       ]
     },
     {
       "scope_id": "S5",
       "questions": [
-        "What is the current Mean Absolute Percentage Error (MAPE) across the 25,000 SKUs and which data sources are currently missing from the forecast model?",
-        "What is the latency between point-of-sale (POS) data capture and the replenishment trigger for the 4 DCs?"
+        "What is the current data latency between the 150 stores and the 4 DCs in the replenishment cycle?",
+        "What is the current MAPE (Mean Absolute Percentage Error) of the existing forecasting model compared to the 85% accuracy target (K6)?"
       ]
     },
     {
       "scope_id": "S6",
       "questions": [
-        "What is the projected ROI of reducing average inventory from $65M to $48.75M against the cost of implementing automated replenishment?",
-        "What is the estimated cost of the technology stack required to move forecast accuracy from 65% to 85%?"
+        "What is the projected ROI of reducing average inventory (K5) from 65 $M to 48.75 $M against the cost of implementing automated replenishment?",
+        "What is the estimated cost per unit of waste reduction to achieve the 7.5 $M wastage target (K3)?"
       ]
     }
   ],
@@ -705,7 +705,7 @@
         "BM-1"
       ],
       "confidence": "high",
-      "validate": "Compare current forecast error rates by category against the 85-92% benchmark for fresh items."
+      "validate": "Compare current forecast error rates by category against the 85-92% benchmark for fresh products."
     },
     {
       "area": "waste",
@@ -715,7 +715,7 @@
         "BM-2"
       ],
       "confidence": "high",
-      "validate": "Run a pilot comparing ML-driven markdown logic against current manual waste reduction workflows."
+      "validate": "Run a pilot comparing ML-driven markdown logic against current manual processes in a subset of stores."
     },
     {
       "area": "stockouts",
@@ -724,11 +724,11 @@
         "RFP-K4",
         "RFP-K7",
         "RFP-K8",
-        "BM-5",
+        "BM-3",
         "BM-6"
       ],
-      "confidence": "high",
-      "validate": "Correlate supplier late delivery timestamps with specific store-level stockout events."
+      "confidence": "medium",
+      "validate": "Correlate supplier delay timestamps with specific SKU stockout events to quantify lost revenue."
     },
     {
       "area": "inventory",
@@ -738,7 +738,7 @@
         "BM-4"
       ],
       "confidence": "medium",
-      "validate": "Analyze turnover rates of the bottom 20% of SKUs to identify slow-moving inventory."
+      "validate": "Analyze turnover rates of bottom 20% of SKUs to identify non-performing inventory."
     }
   ],
   "model": {
@@ -1498,10 +1498,8 @@
     "Benefits ramp 15% / 55% / full run-rate over Years 1-3",
     "10% execution haircut applied to all lever outputs",
     "Benchmarks are illustrative mock values pending verification",
-    "Hypothesis: The engagement lead's assessment of 'not realistic' is based on subjective qualitative criteria rather than a standardized quantitative feasibility framework.",
-    "Hypothesis: The 6 targets identified as unrealistic share a common systemic constraint, such as resource allocation or market volatility, rather than isolated flaws.",
-    "Hypothesis: The engagement lead's assessment of 'not realistic' is based on a subjective qualitative judgment rather than a standardized quantitative feasibility metric.",
-    "Hypothesis: The 6 targets identified as unrealistic are outliers caused by flawed baseline data rather than operational constraints."
+    "Hypothesis: The 'initial measurable benefits' are defined by a specific KPI threshold that has not been disclosed.",
+    "Hypothesis: The month 4 timeline assumes a linear progression of operational adoption without accounting for potential implementation friction."
   ],
   "data_gaps": [
     "No SKU-store level sales, stock and waste history provided",
@@ -1509,10 +1507,8 @@
     "Current markdown and promo rules unknown",
     "No evidence yet on these scope items: Expiry (Waste & margin); spoilage (Waste & margin); overstock (Waste & margin)",
     "Descoped items could be revisited if the envelope grows: Supplier collaboration portal and OTIF scorecards; Inventory and DC network optimisation; Pricing, promo and markdown analytics; Store execution tooling (handhelds, shelf-gap alerts)",
-    "Lack of specific KPIs or baseline metrics defining the threshold for 'realistic' versus 'unrealistic'.",
-    "Absence of a breakdown identifying which specific 6 targets are contested and the underlying reasons for the rejection.",
-    "Lack of specific criteria or KPIs used to define the threshold for 'realistic' vs 'unrealistic'.",
-    "Absence of a breakdown of the 2 targets deemed realistic to establish a performance benchmark."
+    "Lack of baseline metrics to measure against for the month 4 target.",
+    "Absence of a defined methodology for calculating 'measurable benefits'."
   ],
   "risks": [
     {
@@ -1583,7 +1579,7 @@
       "slides": [
         {
           "role": "summary",
-          "purpose": "Provide a one-page executive summary showing a $9.7M cumulative gain with a 2.1x ROI and payback within 15 months.",
+          "purpose": "Provide a one-page executive summary showing a $9.7M cumulative gain with a 15-month payback within the $5M cap.",
           "req_ids": [
             "S6",
             "C1",
@@ -1592,17 +1588,15 @@
           "facts": [
             "MODEL-GAIN",
             "MODEL-ASK",
-            "MODEL-FIRST",
-            "CON-C1",
-            "CON-C2"
+            "MODEL-FIRST"
           ],
           "visual": {
-            "type": "cumulative_position"
+            "type": "none"
           }
         },
         {
           "role": "analysis",
-          "purpose": "Validate the current state against industry benchmarks to identify the performance gap in forecasting and availability.",
+          "purpose": "Validate the current state against industry benchmarks to identify the specific performance gaps in forecasting and availability.",
           "req_ids": [
             "S1"
           ],
@@ -1620,49 +1614,49 @@
         },
         {
           "role": "analysis",
-          "purpose": "Prove that the RFP's aggressive targets are unrealistic and propose a data-backed 'realistic' target set for the board.",
+          "purpose": "Prove that current forecasting and wastage levels are the primary root causes of profit erosion.",
           "req_ids": [
-            "S1"
-          ],
-          "facts": [
-            "MODEL-REALISM",
-            "KPI-K1",
-            "KPI-K2",
-            "KPI-K3",
-            "KPI-K4",
-            "KPI-K5",
-            "KPI-K6",
-            "KPI-K7",
-            "KPI-K8"
-          ],
-          "visual": {
-            "type": "kpi_table"
-          }
-        },
-        {
-          "role": "analysis",
-          "purpose": "Identify the root causes of profit erosion by linking data gaps to performance lags in forecasting and stockouts.",
-          "req_ids": [
-            "S1"
+            "S4"
           ],
           "facts": [
             "RC-1",
             "RC-2",
-            "RC-3",
-            "RC-4",
-            "GAP-1",
+            "KPI-K3",
+            "KPI-K6",
             "GAP-4"
           ],
           "visual": {
-            "type": "none"
+            "type": "kpi_table",
+            "kpis": [
+              "K3",
+              "K6"
+            ]
           }
         },
         {
           "role": "analysis",
-          "purpose": "Detail the specific levers for waste reduction, lost-sales recovery, and assortment optimization to drive gross profit.",
+          "purpose": "Demonstrate how stockouts and poor supplier on-time delivery are currently driving lost sales.",
+          "req_ids": [
+            "S3"
+          ],
+          "facts": [
+            "RC-3",
+            "KPI-K4",
+            "KPI-K8"
+          ],
+          "visual": {
+            "type": "kpi_table",
+            "kpis": [
+              "K4",
+              "K8"
+            ]
+          }
+        },
+        {
+          "role": "analysis",
+          "purpose": "Show the specific funded levers that drive the $8.4M annual gross profit uplift.",
           "req_ids": [
             "S2",
-            "S3",
             "S4"
           ],
           "facts": [
@@ -1670,8 +1664,7 @@
             "LEVER-L2",
             "LEVER-L7",
             "LEVER-L8",
-            "BM-2",
-            "BM-3"
+            "MODEL-OVERLAP"
           ],
           "visual": {
             "type": "lever_value"
@@ -1679,15 +1672,14 @@
         },
         {
           "role": "analysis",
-          "purpose": "Address pricing, promo effectiveness, and the specific data gaps regarding expiry, spoilage, and overstock.",
+          "purpose": "Address the scope of pricing and promo effectiveness as part of the broader strategy.",
           "req_ids": [
-            "S2",
-            "S4"
+            "S2"
           ],
           "facts": [
             "LEVER-L5",
             "BM-7",
-            "GAP-4"
+            "COST-I5"
           ],
           "visual": {
             "type": "none"
@@ -1695,50 +1687,7 @@
         },
         {
           "role": "analysis",
-          "purpose": "Explain how the data and AI strategy solves the root causes without replacing existing ERP or POS systems.",
-          "req_ids": [
-            "S5",
-            "C3"
-          ],
-          "facts": [
-            "DP-1",
-            "DP-2",
-            "DP-3",
-            "DP-4",
-            "CON-C3"
-          ],
-          "visual": {
-            "type": "none"
-          }
-        },
-        {
-          "role": "analysis",
-          "purpose": "Demonstrate adherence to project governance and hard constraints, including investment caps, hardware limits, and safety floors.",
-          "req_ids": [
-            "C1",
-            "C2",
-            "C3",
-            "C4",
-            "C5",
-            "C6",
-            "C7"
-          ],
-          "facts": [
-            "CON-C1",
-            "CON-C2",
-            "CON-C3",
-            "CON-C4",
-            "CON-C5",
-            "CON-C6",
-            "CON-C7"
-          ],
-          "visual": {
-            "type": "constraint_table"
-          }
-        },
-        {
-          "role": "analysis",
-          "purpose": "Show the transparent breakdown of funded vs. descoped items to maintain cash discipline.",
+          "purpose": "Detail the investment breakdown and confirm that all high-impact items are funded within the $5M cap.",
           "req_ids": [
             "S6"
           ],
@@ -1758,7 +1707,59 @@
         },
         {
           "role": "analysis",
-          "purpose": "Outline the 3-year roadmap to move from data foundation to full-scale store rollout.",
+          "purpose": "Prove the financial feasibility and payback period to the board.",
+          "req_ids": [
+            "S6"
+          ],
+          "facts": [
+            "MODEL-GAIN",
+            "MODEL-UPLIFT",
+            "MODEL-REVENUE"
+          ],
+          "visual": {
+            "type": "cumulative_position"
+          }
+        },
+        {
+          "role": "analysis",
+          "purpose": "Address the specific constraints regarding data, hardware, and system integrity.",
+          "req_ids": [
+            "C3",
+            "C4",
+            "C5",
+            "C6",
+            "C7"
+          ],
+          "facts": [
+            "CON-C3",
+            "CON-C4",
+            "CON-C5",
+            "CON-C6",
+            "CON-C7"
+          ],
+          "visual": {
+            "type": "constraint_table"
+          }
+        },
+        {
+          "role": "analysis",
+          "purpose": "Outline the technical and operational governance to ensure model accuracy and data integrity.",
+          "req_ids": [
+            "S5"
+          ],
+          "facts": [
+            "DP-1",
+            "DP-2",
+            "DP-3",
+            "DP-4"
+          ],
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
+          "role": "analysis",
+          "purpose": "Present the 3-year roadmap showing the path from data foundation to full-scale rollout.",
           "req_ids": [
             "S6"
           ],
@@ -1774,7 +1775,7 @@
         },
         {
           "role": "analysis",
-          "purpose": "Address risks regarding data quality, store adoption, and supplier maturity with specific mitigation plans.",
+          "purpose": "Acknowledge risks and the specific mitigation strategies to protect availability and safety.",
           "req_ids": [
             "S6"
           ],
@@ -1790,8 +1791,40 @@
           }
         },
         {
+          "role": "analysis",
+          "purpose": "Show the current and target status for revenue and inventory levels.",
+          "req_ids": [
+            "K1",
+            "K5"
+          ],
+          "facts": [
+            "KPI-K1",
+            "KPI-K5"
+          ],
+          "visual": {
+            "type": "kpi_table",
+            "kpis": [
+              "K1",
+              "K5"
+            ]
+          }
+        },
+        {
+          "role": "analysis",
+          "purpose": "Show the realistic gross margin targets for the board.",
+          "req_ids": [
+            "K2"
+          ],
+          "facts": [
+            "KPI-K2"
+          ],
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
           "role": "decision",
-          "purpose": "Request approval for Year 1 funding and the adoption of the realistic target set.",
+          "purpose": "Secure approval for Year 1 funding and the realistic target set for the board.",
           "req_ids": [
             "S6"
           ],
@@ -1810,7 +1843,7 @@
     "plan": [
       {
         "role": "summary",
-        "purpose": "Provide a one-page executive summary showing a $9.7M cumulative gain with a 2.1x ROI and payback within 15 months.",
+        "purpose": "Provide a one-page executive summary showing a $9.7M cumulative gain with a 15-month payback within the $5M cap.",
         "req_ids": [
           "S6",
           "C1",
@@ -1819,17 +1852,15 @@
         "facts": [
           "MODEL-GAIN",
           "MODEL-ASK",
-          "MODEL-FIRST",
-          "CON-C1",
-          "CON-C2"
+          "MODEL-FIRST"
         ],
         "visual": {
-          "type": "cumulative_position"
+          "type": "none"
         }
       },
       {
         "role": "analysis",
-        "purpose": "Validate the current state against industry benchmarks to identify the performance gap in forecasting and availability.",
+        "purpose": "Validate the current state against industry benchmarks to identify the specific performance gaps in forecasting and availability.",
         "req_ids": [
           "S1",
           "K6",
@@ -1850,54 +1881,53 @@
       },
       {
         "role": "analysis",
-        "purpose": "Prove that the RFP's aggressive targets are unrealistic and propose a data-backed 'realistic' target set for the board.",
+        "purpose": "Prove that current forecasting and wastage levels are the primary root causes of profit erosion.",
         "req_ids": [
-          "S1",
-          "K1",
-          "K2",
+          "S4",
           "K3",
-          "K4",
-          "K5",
-          "K6",
-          "K7",
-          "K8"
-        ],
-        "facts": [
-          "MODEL-REALISM",
-          "KPI-K1",
-          "KPI-K2",
-          "KPI-K3",
-          "KPI-K4",
-          "KPI-K5"
-        ],
-        "visual": {
-          "type": "kpi_table"
-        }
-      },
-      {
-        "role": "analysis",
-        "purpose": "Identify the root causes of profit erosion by linking data gaps to performance lags in forecasting and stockouts.",
-        "req_ids": [
-          "S1"
+          "K6"
         ],
         "facts": [
           "RC-1",
           "RC-2",
-          "RC-3",
-          "RC-4",
-          "GAP-1",
+          "KPI-K3",
+          "KPI-K6",
           "GAP-4"
         ],
         "visual": {
-          "type": "none"
+          "type": "kpi_table",
+          "kpis": [
+            "K3",
+            "K6"
+          ]
         }
       },
       {
         "role": "analysis",
-        "purpose": "Detail the specific levers for waste reduction, lost-sales recovery, and assortment optimization to drive gross profit.",
+        "purpose": "Demonstrate how stockouts and poor supplier on-time delivery are currently driving lost sales.",
+        "req_ids": [
+          "S3",
+          "K4",
+          "K8"
+        ],
+        "facts": [
+          "RC-3",
+          "KPI-K4",
+          "KPI-K8"
+        ],
+        "visual": {
+          "type": "kpi_table",
+          "kpis": [
+            "K4",
+            "K8"
+          ]
+        }
+      },
+      {
+        "role": "analysis",
+        "purpose": "Show the specific funded levers that drive the $8.4M annual gross profit uplift.",
         "req_ids": [
           "S2",
-          "S3",
           "S4"
         ],
         "facts": [
@@ -1905,8 +1935,7 @@
           "LEVER-L2",
           "LEVER-L7",
           "LEVER-L8",
-          "BM-2",
-          "BM-3"
+          "MODEL-OVERLAP"
         ],
         "visual": {
           "type": "lever_value"
@@ -1914,15 +1943,15 @@
       },
       {
         "role": "analysis",
-        "purpose": "Address pricing, promo effectiveness, and the specific data gaps regarding expiry, spoilage, and overstock.",
+        "purpose": "Address the scope of pricing and promo effectiveness as part of the broader strategy.",
         "req_ids": [
           "S2",
-          "S4"
+          "S5"
         ],
         "facts": [
           "LEVER-L5",
           "BM-7",
-          "GAP-4"
+          "COST-I5"
         ],
         "visual": {
           "type": "none"
@@ -1930,49 +1959,7 @@
       },
       {
         "role": "analysis",
-        "purpose": "Explain how the data and AI strategy solves the root causes without replacing existing ERP or POS systems.",
-        "req_ids": [
-          "S5",
-          "C3"
-        ],
-        "facts": [
-          "DP-1",
-          "DP-2",
-          "DP-3",
-          "DP-4",
-          "CON-C3"
-        ],
-        "visual": {
-          "type": "none"
-        }
-      },
-      {
-        "role": "analysis",
-        "purpose": "Demonstrate adherence to project governance and hard constraints, including investment caps, hardware limits, and safety floors.",
-        "req_ids": [
-          "C1",
-          "C2",
-          "C3",
-          "C4",
-          "C5",
-          "C6",
-          "C7"
-        ],
-        "facts": [
-          "CON-C1",
-          "CON-C2",
-          "CON-C3",
-          "CON-C4",
-          "CON-C5",
-          "CON-C6"
-        ],
-        "visual": {
-          "type": "constraint_table"
-        }
-      },
-      {
-        "role": "analysis",
-        "purpose": "Show the transparent breakdown of funded vs. descoped items to maintain cash discipline.",
+        "purpose": "Detail the investment breakdown and confirm that all high-impact items are funded within the $5M cap.",
         "req_ids": [
           "S6",
           "S5",
@@ -1993,7 +1980,61 @@
       },
       {
         "role": "analysis",
-        "purpose": "Outline the 3-year roadmap to move from data foundation to full-scale store rollout.",
+        "purpose": "Prove the financial feasibility and payback period to the board.",
+        "req_ids": [
+          "S6"
+        ],
+        "facts": [
+          "MODEL-GAIN",
+          "MODEL-UPLIFT",
+          "MODEL-REVENUE"
+        ],
+        "visual": {
+          "type": "cumulative_position"
+        }
+      },
+      {
+        "role": "analysis",
+        "purpose": "Address the specific constraints regarding data, hardware, and system integrity.",
+        "req_ids": [
+          "C3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C1",
+          "C2"
+        ],
+        "facts": [
+          "CON-C3",
+          "CON-C4",
+          "CON-C5",
+          "CON-C6",
+          "CON-C7"
+        ],
+        "visual": {
+          "type": "constraint_table"
+        }
+      },
+      {
+        "role": "analysis",
+        "purpose": "Outline the technical and operational governance to ensure model accuracy and data integrity.",
+        "req_ids": [
+          "S5"
+        ],
+        "facts": [
+          "DP-1",
+          "DP-2",
+          "DP-3",
+          "DP-4"
+        ],
+        "visual": {
+          "type": "none"
+        }
+      },
+      {
+        "role": "analysis",
+        "purpose": "Present the 3-year roadmap showing the path from data foundation to full-scale rollout.",
         "req_ids": [
           "S6",
           "C2"
@@ -2010,7 +2051,7 @@
       },
       {
         "role": "analysis",
-        "purpose": "Address risks regarding data quality, store adoption, and supplier maturity with specific mitigation plans.",
+        "purpose": "Acknowledge risks and the specific mitigation strategies to protect availability and safety.",
         "req_ids": [
           "S6"
         ],
@@ -2026,8 +2067,40 @@
         }
       },
       {
+        "role": "analysis",
+        "purpose": "Show the current and target status for revenue and inventory levels.",
+        "req_ids": [
+          "K1",
+          "K5"
+        ],
+        "facts": [
+          "KPI-K1",
+          "KPI-K5"
+        ],
+        "visual": {
+          "type": "kpi_table",
+          "kpis": [
+            "K1",
+            "K5"
+          ]
+        }
+      },
+      {
+        "role": "analysis",
+        "purpose": "Show the realistic gross margin targets for the board.",
+        "req_ids": [
+          "K2"
+        ],
+        "facts": [
+          "KPI-K2"
+        ],
+        "visual": {
+          "type": "none"
+        }
+      },
+      {
         "role": "decision",
-        "purpose": "Request approval for Year 1 funding and the adoption of the realistic target set.",
+        "purpose": "Secure approval for Year 1 funding and the realistic target set for the board.",
         "req_ids": [
           "S6"
         ],
@@ -2045,38 +2118,49 @@
     "attempts": [
       {
         "attempt": 1,
-        "slides": 11,
+        "slides": 12,
         "problems": [
           "scope S2 asks for 'pricing' but no slide shows it: add LEVER-L5 or BM-7 or COST-I5 to a slide",
           "scope S2 asks for 'promos' but no slide shows it: add LEVER-L5 or BM-7 or COST-I5 to a slide",
           "scope S4 asks for 'Expiry' but no slide shows it: add GAP-4 to a slide",
           "scope S4 asks for 'spoilage' but no slide shows it: add GAP-4 to a slide",
-          "scope S4 asks for 'overstock' but no slide shows it: add GAP-4 to a slide"
+          "scope S4 asks for 'overstock' but no slide shows it: add GAP-4 to a slide",
+          "requirements not covered by any slide: ['K1', 'K5'] (K1: add K1 to a slide's req_ids and fact KPI-K1; K5: add K5 to a slide's req_ids and fact KPI-K5)"
         ],
         "notes": [
-          "slide 3: kept the first 6 of 9 facts",
-          "slide 7: kept the first 6 of 7 facts",
-          "slide 8: kept the first 6 of 8 facts"
+          "slide 3: kpi_gap mixed units ['$M', '%']; kept the $M KPIs",
+          "slide 3: kpi_gap needs 2-5 KPIs that share a unit; shown as kpi_table instead",
+          "slide 4: kpi_gap mixed units ['$M', '%']; kept the $M KPIs",
+          "slide 4: kpi_gap needs 2-5 KPIs that share a unit; shown as kpi_table instead",
+          "slide 6: kept the first 6 of 8 facts"
         ]
       },
       {
         "attempt": 2,
-        "slides": 12,
+        "slides": 13,
         "problems": [],
         "notes": [
-          "slide 3: kept the first 6 of 9 facts",
-          "slide 8: kept the first 6 of 7 facts",
-          "slide 9: kept the first 6 of 8 facts"
+          "slide 5: kept the first 6 of 7 facts",
+          "slide 6: kept the first 6 of 8 facts"
         ]
       },
       {
         "attempt": 1,
-        "slides": 12,
+        "slides": 14,
+        "problems": [
+          "scope S2 asks for 'pricing' but no slide shows it: add LEVER-L5 or BM-7 or COST-I5 to a slide",
+          "scope S2 asks for 'promos' but no slide shows it: add LEVER-L5 or BM-7 or COST-I5 to a slide"
+        ],
+        "notes": [
+          "slide 6: kept the first 6 of 8 facts"
+        ]
+      },
+      {
+        "attempt": 2,
+        "slides": 15,
         "problems": [],
         "notes": [
-          "slide 3: kept the first 6 of 9 facts",
-          "slide 8: kept the first 6 of 7 facts",
-          "slide 9: kept the first 6 of 8 facts"
+          "slide 7: kept the first 6 of 8 facts"
         ]
       }
     ],
@@ -2085,28 +2169,28 @@
         "approve": false,
         "issues": [
           {
-            "slide": 4,
+            "slide": 0,
             "severity": "major",
-            "problem": "Hidden assumptions: The slide relies on hypotheses ('likely lag', 'absence of ML') rather than proven root causes, which the board will pick apart.",
-            "fix": "Replace 'Hypothesis' with 'Root Cause Analysis' based on the data gaps identified in Slide 6 and the performance gaps in Slide 2."
+            "problem": "The summary slide contains three distinct messages: cumulative gain, payback period, and gross margin targets.",
+            "fix": "Split the summary into two slides or consolidate the gross margin target into the 'analysis' section to ensure one message per slide."
           },
           {
-            "slide": 6,
-            "severity": "minor",
-            "problem": "Slides with three messages: This slide mixes pricing/promo effectiveness, data gaps, and scope exclusions, diluting the focus.",
-            "fix": "Split into two slides or focus exclusively on 'Data Gaps and Scope Exclusions' to ensure one clear message."
-          },
-          {
-            "slide": 8,
+            "slide": 5,
             "severity": "major",
-            "problem": "Targets presented as plans: This slide lists 'Met' status for constraints that are actually project requirements/guardrails, not achieved targets.",
-            "fix": "Rename to 'Constraint Compliance' and frame as 'Adherence to Governance' rather than a list of met targets."
+            "problem": "The slide presents a list of levers as a plan/forecast rather than a single clear message, and includes 'Pricing and promo' which the facts state are not funded, creating a hidden assumption about the scope of the investment.",
+            "fix": "Focus the slide exclusively on the funded levers that drive the $8.4M uplift to maintain cash discipline and clarity on the $5M cap."
           },
           {
             "slide": 12,
             "severity": "minor",
-            "problem": "Vague next steps: 'Data access' and 'KPI baselines' are too high-level for a final decision slide.",
-            "fix": "Specify the exact stakeholders for data access and the specific date for the first pilot go-live."
+            "problem": "The slide shows 'Average inventory' staying flat at $65.0M (today vs realistic), which contradicts the 'Assortment optimisation' lever in slide 5 and creates a logical disconnect in the narrative.",
+            "fix": "Align the realistic inventory target with the expected reduction from the assortment optimization lever."
+          },
+          {
+            "slide": 13,
+            "severity": "major",
+            "problem": "The 'Next 30 days' and 'Next 90 days' are vague next steps that do not specify ownership or concrete milestones for the executive sponsor.",
+            "fix": "Replace vague timeframes with specific, accountable milestones (e.g., 'Complete Data Audit' or 'Finalize RFP for Vendor X')."
           }
         ],
         "error": null
@@ -2118,12 +2202,12 @@
       "id": "s1",
       "key": "summary",
       "role": "summary",
-      "purpose": "Provide a one-page executive summary showing a $9.7M cumulative gain with a 2.1x ROI and payback within 15 months.",
-      "title": "Project investment targets a $9.7M cumulative gain with a 2.1x ROI.",
+      "purpose": "Provide a one-page executive summary showing a $9.7M cumulative gain with a 15-month payback within the $5M cap.",
+      "title": "Approve $4.6M investment to target $9.7M cumulative gain and 15-month payback.",
       "left": [
-        "The initiative seeks approval for a $4.6M investment over 3 years to generate $9.7M in cumulative gains.",
-        "The project is expected to reach a payback point by month 15 with the first measurable benefit in month 4.",
-        "Total costs are expected to remain under the $5.0M cap, including a 10% contingency."
+        "The $4.6M investment includes a 10% contingency and remains under the $5.0M cap.",
+        "Projected benefits can reach $14.3M, yielding a $9.7M cumulative gain over 3 years.",
+        "Initial measurable benefits are expected to materialize by month 4 of the timeline."
       ],
       "right": [
         {
@@ -2149,51 +2233,17 @@
           ],
           "topics": "",
           "ref": "MODEL-FIRST"
-        },
-        {
-          "text": "Total investment <= $5M over three years: Met: $4.6M vs cap $5.0M",
-          "ev": [
-            "MODEL-COST",
-            "MODEL-ROI"
-          ],
-          "topics": "",
-          "ref": "CON-C1"
-        },
-        {
-          "text": "Measurable benefits within four months: Met: first measurable benefit month 4 (limit 4)",
-          "ev": [
-            "MODEL-COST",
-            "MODEL-ROI"
-          ],
-          "topics": "",
-          "ref": "CON-C2"
         }
       ],
       "table": null,
-      "chart": {
-        "type": "cumulative_position",
-        "categories": [
-          "Year 1",
-          "Year 2",
-          "Year 3"
-        ],
-        "series": {
-          "Cumulative benefit minus investment ($M)": [
-            -0.8,
-            2.2,
-            9.7
-          ]
-        }
-      },
+      "chart": null,
       "fact_refs": [
         "MODEL-GAIN",
         "MODEL-ASK",
-        "MODEL-FIRST",
-        "CON-C1",
-        "CON-C2"
+        "MODEL-FIRST"
       ],
       "visual": {
-        "type": "cumulative_position"
+        "type": "none"
       },
       "req_ids": [
         "S6",
@@ -2204,20 +2254,19 @@
         "MODEL-ROI",
         "MODEL-COST"
       ],
-      "feedback": [],
+      "feedback": [
+        "[partner] The proposal seeks approval for a $4.6M investment over 3 years Fix: The title says 'Approve $4.6M investment', but the evidence shows a $4.6M investment including a 10% contingency. The view should explicitly state the $4.6M includes the contingency to ensure the CEO understands the total spend vs the $5.0M cap."
+      ],
       "verifier_rejections": [],
       "left_facts": [
         [
-          1,
           2
         ],
         [
-          1,
-          3
+          1
         ],
         [
-          2,
-          4
+          3
         ]
       ],
       "generated_by": "llm"
@@ -2226,7 +2275,7 @@
       "id": "s2",
       "key": "analysis",
       "role": "analysis",
-      "purpose": "Validate the current state against industry benchmarks to identify the performance gap in forecasting and availability.",
+      "purpose": "Validate the current state against industry benchmarks to identify the specific performance gaps in forecasting and availability.",
       "title": "Horizon trails leaders on 3 of 3 operational benchmarks",
       "left": [
         "Forecast accuracy: 65% vs 85-92% for leaders, 20 pts behind the leader range",
@@ -2346,181 +2395,12 @@
       "id": "s3",
       "key": "analysis",
       "role": "analysis",
-      "purpose": "Prove that the RFP's aggressive targets are unrealistic and propose a data-backed 'realistic' target set for the board.",
-      "title": "6 of 8 targets are not realistic in 3 years; 2 are stretch",
+      "purpose": "Prove that current forecasting and wastage levels are the primary root causes of profit erosion.",
+      "title": "1 of 2 targets are not realistic in 3 years; 1 are stretch",
       "left": [
-        "Not realistic: Annual revenue, Gross margin, Product wastage, Lost sales (stockouts), Average inventory, Supplier on-time delivery",
-        "Stretch, at the top of the benchmark range: Forecast accuracy, On-shelf availability",
+        "Not realistic: Product wastage",
+        "Stretch, at the top of the benchmark range: Forecast accuracy",
         "We recommend the board commits to the realistic column and treats the RFP targets as upside"
-      ],
-      "right": [
-        {
-          "text": "Of 8 RFP targets: 0 achievable, 2 stretch, 6 not realistic in 3 years",
-          "ev": [
-            "MODEL-KPI"
-          ],
-          "topics": "",
-          "ref": "MODEL-REALISM"
-        },
-        {
-          "text": "Annual revenue: today $500.0M, target $575.0M, realistic about $517.5M (range $512.6M-$522.5M): unrealistic",
-          "ev": [
-            "RFP-K1",
-            "MODEL-KPI"
-          ],
-          "topics": "",
-          "ref": "KPI-K1"
-        },
-        {
-          "text": "Gross margin: today 25.0%, target 30.0%, realistic about 25.8% (range 25.5%-26.0%): unrealistic",
-          "ev": [
-            "RFP-K2",
-            "MODEL-KPI"
-          ],
-          "topics": "",
-          "ref": "KPI-K2"
-        },
-        {
-          "text": "Product wastage: today $15.0M, target $7.5M, realistic about $10.9M (range $9.6M-$12.3M): unrealistic",
-          "ev": [
-            "RFP-K3",
-            "MODEL-KPI"
-          ],
-          "topics": "",
-          "ref": "KPI-K3"
-        },
-        {
-          "text": "Lost sales (stockouts): today $30.0M, target $12.0M, realistic about $19.2M (range $16.5M-$21.9M): unrealistic",
-          "ev": [
-            "RFP-K4",
-            "MODEL-KPI"
-          ],
-          "topics": "",
-          "ref": "KPI-K4"
-        },
-        {
-          "text": "Average inventory: today $65.0M, target $48.8M, realistic about $65.0M (range $65.0M-$65.0M): unrealistic",
-          "ev": [
-            "RFP-K5",
-            "MODEL-KPI"
-          ],
-          "topics": "",
-          "ref": "KPI-K5"
-        }
-      ],
-      "table": [
-        [
-          "KPI",
-          "Today",
-          "Target",
-          "Realistic (range)",
-          "Verdict"
-        ],
-        [
-          "Annual revenue",
-          "$500.0M",
-          "$575.0M",
-          "$517.5M (512.6-522.5)",
-          "UNREALISTIC"
-        ],
-        [
-          "Gross margin",
-          "25.0%",
-          "30.0%",
-          "25.8% (25.5-26.0)",
-          "UNREALISTIC"
-        ],
-        [
-          "Product wastage",
-          "$15.0M",
-          "$7.5M",
-          "$10.9M (9.6-12.3)",
-          "UNREALISTIC"
-        ],
-        [
-          "Lost sales (stockouts)",
-          "$30.0M",
-          "$12.0M",
-          "$19.2M (16.5-21.9)",
-          "UNREALISTIC"
-        ],
-        [
-          "Average inventory",
-          "$65.0M",
-          "$48.8M",
-          "$65.0M (65.0-65.0)",
-          "UNREALISTIC"
-        ],
-        [
-          "Forecast accuracy",
-          "65.0%",
-          "85.0%",
-          "80.0% (75.0-85.0)",
-          "STRETCH"
-        ],
-        [
-          "On-shelf availability",
-          "88.0%",
-          "97.0%",
-          "94.0% (92.0-97.0)",
-          "STRETCH"
-        ],
-        [
-          "Supplier on-time delivery",
-          "78.0%",
-          "95.0%",
-          "78.0% (78.0-78.0)",
-          "UNREALISTIC"
-        ]
-      ],
-      "chart": null,
-      "fact_refs": [
-        "MODEL-REALISM",
-        "KPI-K1",
-        "KPI-K2",
-        "KPI-K3",
-        "KPI-K4",
-        "KPI-K5"
-      ],
-      "visual": {
-        "type": "kpi_table"
-      },
-      "req_ids": [
-        "S1",
-        "K1",
-        "K2",
-        "K3",
-        "K4",
-        "K5",
-        "K6",
-        "K7",
-        "K8"
-      ],
-      "ev_ids": [
-        "MODEL-KPI",
-        "RFP-K1",
-        "RFP-K2",
-        "RFP-K3",
-        "RFP-K4",
-        "RFP-K5",
-        "RFP-K6",
-        "RFP-K7",
-        "RFP-K8"
-      ],
-      "feedback": [],
-      "generated_by": "rule"
-    },
-    {
-      "id": "s4",
-      "key": "analysis",
-      "role": "analysis",
-      "purpose": "Identify the root causes of profit erosion by linking data gaps to performance lags in forecasting and stockouts.",
-      "title": "Data gaps in SKU-level history may hinder identifying root causes of profit erosion.",
-      "left": [
-        "Lagging forecasting methods and a lack of ML-driven strategies may contribute to high wastage levels.",
-        "Sub-optimal on-shelf availability and poor supplier delivery may be driving significant lost sales.",
-        "Inefficient inventory management may hold excess stock while failing to maintain optimal availability.",
-        "Analysis is currently limited by a lack of SKU-store level sales, stock, and waste history."
       ],
       "right": [
         {
@@ -2542,33 +2422,23 @@
           "ref": "RC-2"
         },
         {
-          "text": "Hypothesis [high]: Sub-optimal on-shelf availability and poor supplier on-time delivery may be driving significant lost sales.",
+          "text": "Product wastage: today $15.0M, target $7.5M, realistic about $10.9M (range $9.6M-$12.3M): unrealistic",
           "ev": [
-            "RFP-K4",
-            "RFP-K7",
-            "RFP-K8",
-            "BM-5",
-            "BM-6"
+            "RFP-K3",
+            "MODEL-KPI"
           ],
-          "topics": "root causes hypotheses",
-          "ref": "RC-3"
+          "topics": "",
+          "ref": "KPI-K3"
         },
         {
-          "text": "Hypothesis [medium]: Inefficient inventory management may be holding excess stock while failing to maintain optimal availability.",
+          "text": "Forecast accuracy: today 65.0%, target 85.0%, realistic about 80.0% (range 75.0%-85.0%): stretch",
           "ev": [
-            "RFP-K5",
-            "BM-4"
+            "RFP-K6",
+            "MODEL-KPI",
+            "BM-1"
           ],
-          "topics": "root causes hypotheses",
-          "ref": "RC-4"
-        },
-        {
-          "text": "Data gap: No SKU-store level sales, stock and waste history provided",
-          "ev": [
-            "MODEL-COST"
-          ],
-          "topics": "data gaps",
-          "ref": "GAP-1"
+          "topics": "",
+          "ref": "KPI-K6"
         },
         {
           "text": "Data gap: No evidence yet on these scope items: Expiry (Waste & margin); spoilage (Waste & margin); overstock (Waste & margin)",
@@ -2579,72 +2449,172 @@
           "ref": "GAP-4"
         },
         {
-          "text": "Data gap: Absence of a breakdown of the 2 targets deemed realistic to establish a performance benchmark.",
+          "text": "Data gap: Absence of a defined methodology for calculating 'measurable benefits'.",
           "ev": [
             "MODEL-COST"
           ],
           "topics": "data gaps",
-          "ref": "GAP-9"
+          "ref": "GAP-7"
         }
       ],
-      "table": null,
+      "table": [
+        [
+          "KPI",
+          "Today",
+          "Target",
+          "Realistic (range)",
+          "Verdict"
+        ],
+        [
+          "Product wastage",
+          "$15.0M",
+          "$7.5M",
+          "$10.9M (9.6-12.3)",
+          "UNREALISTIC"
+        ],
+        [
+          "Forecast accuracy",
+          "65.0%",
+          "85.0%",
+          "80.0% (75.0-85.0)",
+          "STRETCH"
+        ]
+      ],
       "chart": null,
       "fact_refs": [
         "RC-1",
         "RC-2",
-        "RC-3",
-        "RC-4",
-        "GAP-1",
+        "KPI-K3",
+        "KPI-K6",
         "GAP-4"
       ],
       "visual": {
-        "type": "none"
+        "type": "kpi_table",
+        "kpis": [
+          "K3",
+          "K6"
+        ]
       },
       "req_ids": [
-        "S1"
+        "S4",
+        "K3",
+        "K6"
       ],
       "ev_ids": [
         "RFP-K6",
         "BM-1",
         "RFP-K3",
         "BM-2",
-        "RFP-K4",
-        "RFP-K7",
-        "RFP-K8",
-        "BM-5",
-        "BM-6",
-        "RFP-K5",
-        "BM-4",
+        "MODEL-KPI",
         "MODEL-COST"
       ],
       "feedback": [],
-      "verifier_rejections": [],
-      "left_facts": [
+      "generated_by": "rule"
+    },
+    {
+      "id": "s4",
+      "key": "analysis",
+      "role": "analysis",
+      "purpose": "Demonstrate how stockouts and poor supplier on-time delivery are currently driving lost sales.",
+      "title": "2 of 2 targets are not realistic in 3 years; 0 are stretch",
+      "left": [
+        "Not realistic: Lost sales (stockouts), Supplier on-time delivery",
+        "We recommend the board commits to the realistic column and treats the RFP targets as upside"
+      ],
+      "right": [
+        {
+          "text": "Hypothesis [medium]: Sub-optimal on-shelf availability and poor supplier on-time delivery may be driving significant lost sales.",
+          "ev": [
+            "RFP-K4",
+            "RFP-K7",
+            "RFP-K8",
+            "BM-3",
+            "BM-6"
+          ],
+          "topics": "root causes hypotheses",
+          "ref": "RC-3"
+        },
+        {
+          "text": "Lost sales (stockouts): today $30.0M, target $12.0M, realistic about $19.2M (range $16.5M-$21.9M): unrealistic",
+          "ev": [
+            "RFP-K4",
+            "MODEL-KPI"
+          ],
+          "topics": "",
+          "ref": "KPI-K4"
+        },
+        {
+          "text": "Supplier on-time delivery: today 78.0%, target 95.0%, realistic about 78.0% (range 78.0%-78.0%): unrealistic",
+          "ev": [
+            "RFP-K8",
+            "MODEL-KPI",
+            "BM-6"
+          ],
+          "topics": "",
+          "ref": "KPI-K8"
+        }
+      ],
+      "table": [
         [
-          1,
-          2
+          "KPI",
+          "Today",
+          "Target",
+          "Realistic (range)",
+          "Verdict"
         ],
         [
-          3
+          "Lost sales (stockouts)",
+          "$30.0M",
+          "$12.0M",
+          "$19.2M (16.5-21.9)",
+          "UNREALISTIC"
         ],
         [
-          4
-        ],
-        [
-          5
+          "Supplier on-time delivery",
+          "78.0%",
+          "95.0%",
+          "78.0% (78.0-78.0)",
+          "UNREALISTIC"
         ]
       ],
-      "generated_by": "llm"
+      "chart": null,
+      "fact_refs": [
+        "RC-3",
+        "KPI-K4",
+        "KPI-K8"
+      ],
+      "visual": {
+        "type": "kpi_table",
+        "kpis": [
+          "K4",
+          "K8"
+        ]
+      },
+      "req_ids": [
+        "S3",
+        "K4",
+        "K8"
+      ],
+      "ev_ids": [
+        "RFP-K4",
+        "RFP-K7",
+        "RFP-K8",
+        "BM-3",
+        "BM-6",
+        "MODEL-KPI"
+      ],
+      "feedback": [],
+      "generated_by": "rule"
     },
     {
       "id": "s5",
       "key": "analysis",
       "role": "analysis",
-      "purpose": "Detail the specific levers for waste reduction, lost-sales recovery, and assortment optimization to drive gross profit.",
-      "title": "Strategic levers target significant annual gross profit growth by Year 3",
+      "purpose": "Show the specific funded levers that drive the $8.4M annual gross profit uplift.",
+      "title": "Four funded levers target an $8.4M annual gross profit uplift by Year 3",
       "left": [
-        "ML forecasting and dynamic markdowns can target $4.0M in annual gross profit by Year 3.",
-        "Availability programs can target $2.7M in annual gross profit by Year 3."
+        "Fresh waste reduction can contribute up to $5.4M annually by Year 3.",
+        "Shrink reduction provides a $0.7M contribution after deduplicating a $0.7M overlap."
       ],
       "right": [
         {
@@ -2685,20 +2655,12 @@
           "ref": "LEVER-L8"
         },
         {
-          "text": "ML fresh forecasting plus dynamic markdown cuts food waste by 20-40% (illustrative)",
+          "text": "Gross $9.1M less $0.7M overlap = $8.4M a year net; execution haircut already applied",
           "ev": [
-            "BM-2"
+            "MODEL-ROI"
           ],
           "topics": "",
-          "ref": "BM-2"
-        },
-        {
-          "text": "Availability programmes recover 30-50% of stockout lost sales (illustrative)",
-          "ev": [
-            "BM-3"
-          ],
-          "topics": "",
-          "ref": "BM-3"
+          "ref": "MODEL-OVERLAP"
         }
       ],
       "table": null,
@@ -2724,15 +2686,13 @@
         "LEVER-L2",
         "LEVER-L7",
         "LEVER-L8",
-        "BM-2",
-        "BM-3"
+        "MODEL-OVERLAP"
       ],
       "visual": {
         "type": "lever_value"
       },
       "req_ids": [
         "S2",
-        "S3",
         "S4"
       ],
       "ev_ids": [
@@ -2744,10 +2704,11 @@
         "MODEL-L7",
         "BM-12",
         "MODEL-L8",
-        "BM-9"
+        "BM-9",
+        "MODEL-ROI"
       ],
       "feedback": [
-        "[ungrounded_number] 3.0 not found in evidence or model"
+        "[ceo] Gross $9.1M less $0.7M overlap = $8.4M a year net Fix: The CFO will flag this. You must explicitly state that the $0.7M is a 'deduplicated overlap' to prevent double-counting of the waste/shrink benefit. Ensure the 'net' figure is clearly mapped to a single P&L line as per constraint C6."
       ],
       "left_facts": [
         [
@@ -2755,8 +2716,8 @@
           5
         ],
         [
-          2,
-          6
+          4,
+          5
         ]
       ],
       "generated_by": "llm-filtered"
@@ -2765,11 +2726,11 @@
       "id": "s6",
       "key": "analysis",
       "role": "analysis",
-      "purpose": "Address pricing, promo effectiveness, and the specific data gaps regarding expiry, spoilage, and overstock.",
-      "title": "Optimizing pricing and promo analytics can target a 0.3-0.7% gross profit increase.",
+      "purpose": "Address the scope of pricing and promo effectiveness as part of the broader strategy.",
+      "title": "Unfunded pricing analytics can capture up to 0.7% of revenue in gross profit.",
       "left": [
-        "Pricing and promo analytics can potentially add 0.3-0.7% to gross profit.",
-        "Data gaps exist regarding waste and margin impacts from expiry, spoilage, and overstock."
+        "Pricing and promo analytics can target a 0.3-0.7% revenue contribution to gross profit.",
+        "The $0.8M analytics initiative currently sits outside the existing investment envelope."
       ],
       "right": [
         {
@@ -2790,20 +2751,12 @@
           "ref": "BM-7"
         },
         {
-          "text": "Data gap: No evidence yet on these scope items: Expiry (Waste & margin); spoilage (Waste & margin); overstock (Waste & margin)",
+          "text": "Pricing, promo and markdown analytics: $0.8M, NOT funded (does not fit investment cap)",
           "ev": [
             "MODEL-COST"
           ],
-          "topics": "data gaps",
-          "ref": "GAP-4"
-        },
-        {
-          "text": "Data gap: Absence of a breakdown of the 2 targets deemed realistic to establish a performance benchmark.",
-          "ev": [
-            "MODEL-COST"
-          ],
-          "topics": "data gaps",
-          "ref": "GAP-9"
+          "topics": "costs",
+          "ref": "COST-I5"
         }
       ],
       "table": null,
@@ -2811,14 +2764,14 @@
       "fact_refs": [
         "LEVER-L5",
         "BM-7",
-        "GAP-4"
+        "COST-I5"
       ],
       "visual": {
         "type": "none"
       },
       "req_ids": [
         "S2",
-        "S4"
+        "S5"
       ],
       "ev_ids": [
         "MODEL-L5",
@@ -2831,6 +2784,7 @@
           2
         ],
         [
+          1,
           3
         ]
       ],
@@ -2840,242 +2794,11 @@
       "id": "s7",
       "key": "analysis",
       "role": "analysis",
-      "purpose": "Explain how the data and AI strategy solves the root causes without replacing existing ERP or POS systems.",
-      "title": "A shared data layer enables AI integration without replacing existing ERP or POS systems.",
+      "purpose": "Detail the investment breakdown and confirm that all high-impact items are funded within the $5M cap.",
+      "title": "Current investment plan secures high-impact priorities while remaining under the $5M cap.",
       "left": [
-        "The strategy utilizes a shared data layer to read from and write to existing systems without any rip-and-replace.",
-        "Data integrity is maintained through named owners, automated quality checks, and a monthly data council.",
-        "Model reliability is managed via change control, drift monitoring, and logged planner overrides."
-      ],
-      "right": [
-        {
-          "text": "Proposed approach: Data governance: a named owner for each data domain (sales, stock, waste, supplier), automated quality checks on every feed before a model uses it, and a data council that meets monthly",
-          "ev": [
-            "DP-1"
-          ],
-          "topics": "governance data governance data quality data ownership",
-          "ref": "DP-1"
-        },
-        {
-          "text": "Proposed approach: Model governance: forecasts and stock policies go through change control, are monitored for drift and bias, and planners can override them with the reason logged",
-          "ev": [
-            "DP-2"
-          ],
-          "topics": "governance models model risk monitoring",
-          "ref": "DP-2"
-        },
-        {
-          "text": "Proposed approach: Integration: models read from and write back to the existing ERP and replenishment systems through a shared data layer, with no rip-and-replace",
-          "ev": [
-            "DP-3"
-          ],
-          "topics": "integration systems architecture",
-          "ref": "DP-3"
-        },
-        {
-          "text": "Proposed approach: Programme governance: a monthly steering committee with the sponsor, CFO and supply-chain lead, and a stage gate before each roll-out wave",
-          "ev": [
-            "DP-4"
-          ],
-          "topics": "governance programme governance steering roadmap",
-          "ref": "DP-4"
-        },
-        {
-          "text": "No ERP or POS replacement: Met: integration layer reads from existing systems; nothing is replaced",
-          "ev": [
-            "MODEL-COST",
-            "MODEL-ROI"
-          ],
-          "topics": "",
-          "ref": "CON-C3"
-        }
-      ],
-      "table": null,
-      "chart": null,
-      "fact_refs": [
-        "DP-1",
-        "DP-2",
-        "DP-3",
-        "DP-4",
-        "CON-C3"
-      ],
-      "visual": {
-        "type": "none"
-      },
-      "req_ids": [
-        "S5",
-        "C3"
-      ],
-      "ev_ids": [
-        "DP-1",
-        "DP-2",
-        "DP-3",
-        "DP-4",
-        "MODEL-COST",
-        "MODEL-ROI"
-      ],
-      "feedback": [],
-      "verifier_rejections": [],
-      "left_facts": [
-        [
-          3,
-          5
-        ],
-        [
-          1
-        ],
-        [
-          2
-        ]
-      ],
-      "generated_by": "llm"
-    },
-    {
-      "id": "s8",
-      "key": "analysis",
-      "role": "analysis",
-      "purpose": "Demonstrate adherence to project governance and hard constraints, including investment caps, hardware limits, and safety floors.",
-      "title": "The plan meets all 7 hard constraints",
-      "left": [
-        "Removed to stay inside the envelope: Supplier collaboration portal and OTIF scorecards, Inventory and DC network optimisation, Pricing, promo and markdown analytics, Store execution tooling",
-        "An availability floor at today's level is a stop-the-line gate for any stock cut",
-        "Each benefit is counted on one P&L line; cash release is reported separately"
-      ],
-      "right": [
-        {
-          "text": "Total investment <= $5M over three years: Met: $4.6M vs cap $5.0M",
-          "ev": [
-            "MODEL-COST",
-            "MODEL-ROI"
-          ],
-          "topics": "",
-          "ref": "CON-C1"
-        },
-        {
-          "text": "Measurable benefits within four months: Met: first measurable benefit month 4 (limit 4)",
-          "ev": [
-            "MODEL-COST",
-            "MODEL-ROI"
-          ],
-          "topics": "",
-          "ref": "CON-C2"
-        },
-        {
-          "text": "No ERP or POS replacement: Met: integration layer reads from existing systems; nothing is replaced",
-          "ev": [
-            "MODEL-COST",
-            "MODEL-ROI"
-          ],
-          "topics": "",
-          "ref": "CON-C3"
-        },
-        {
-          "text": "Uneven data and supplier maturity: Addressed: start with the cleanest data and stores; segment suppliers by maturity",
-          "ev": [
-            "MODEL-COST",
-            "MODEL-ROI"
-          ],
-          "topics": "",
-          "ref": "CON-C4"
-        },
-        {
-          "text": "No harm to availability, food safety or service: Addressed: availability floor at today's level (88%) is a stop-the-line gate; safety rules stay in the logic",
-          "ev": [
-            "MODEL-COST",
-            "MODEL-ROI"
-          ],
-          "topics": "",
-          "ref": "CON-C5"
-        },
-        {
-          "text": "No double-counting of financial benefits: Met: one P&L line per lever, overlap $0.7M deducted, cash shown separately",
-          "ev": [
-            "MODEL-COST",
-            "MODEL-ROI"
-          ],
-          "topics": "",
-          "ref": "CON-C6"
-        }
-      ],
-      "table": [
-        [
-          "#",
-          "Constraint",
-          "Status"
-        ],
-        [
-          "C1",
-          "Total investment <= $5M over three years",
-          "Met: $4.6M vs cap $5.0M"
-        ],
-        [
-          "C2",
-          "Measurable benefits within four months",
-          "Met: first measurable benefit month 4 (limit 4)"
-        ],
-        [
-          "C3",
-          "No ERP or POS replacement",
-          "Met: integration layer reads from existing systems; nothing is replaced"
-        ],
-        [
-          "C4",
-          "Uneven data and supplier maturity",
-          "Addressed: start with the cleanest data and stores; segment suppliers by maturity"
-        ],
-        [
-          "C5",
-          "No harm to availability, food safety or service",
-          "Addressed: availability floor at today's level (88%) is a stop-the-line gate; safety rules stay in the logic"
-        ],
-        [
-          "C6",
-          "No double-counting of financial benefits",
-          "Met: one P&L line per lever, overlap $0.7M deducted, cash shown separately"
-        ],
-        [
-          "C7",
-          "No new in-store hardware",
-          "Met: no hardware funded"
-        ]
-      ],
-      "chart": null,
-      "fact_refs": [
-        "CON-C1",
-        "CON-C2",
-        "CON-C3",
-        "CON-C4",
-        "CON-C5",
-        "CON-C6"
-      ],
-      "visual": {
-        "type": "constraint_table"
-      },
-      "req_ids": [
-        "C1",
-        "C2",
-        "C3",
-        "C4",
-        "C5",
-        "C6",
-        "C7"
-      ],
-      "ev_ids": [
-        "MODEL-COST",
-        "MODEL-ROI"
-      ],
-      "feedback": [],
-      "generated_by": "rule"
-    },
-    {
-      "id": "s9",
-      "key": "analysis",
-      "role": "analysis",
-      "purpose": "Show the transparent breakdown of funded vs. descoped items to maintain cash discipline.",
-      "title": "Prioritizing core data and demand models maintains the $5.0 investment cap.",
-      "left": [
-        "Core infrastructure and demand models secure $4.2 of the primary investment.",
-        "The total $4.6 investment includes a 10% contingency to manage project risks."
+        "Core infrastructure and demand models are fully funded to establish the data foundation.",
+        "Operational workflows and change management are secured to ensure organizational adoption."
       ],
       "right": [
         {
@@ -3214,13 +2937,9 @@
       "left_facts": [
         [
           1,
-          2,
-          3,
-          4
+          2
         ],
         [
-          1,
-          2,
           3,
           4
         ]
@@ -3228,15 +2947,309 @@
       "generated_by": "llm-filtered"
     },
     {
+      "id": "s8",
+      "key": "analysis",
+      "role": "analysis",
+      "purpose": "Prove the financial feasibility and payback period to the board.",
+      "title": "Automated replenishment targets a 2.1x ROI with a 15-month payback period.",
+      "left": [
+        "The project can generate a $9.7M cumulative gain over 3 years after accounting for the $4.6M investment.",
+        "Risk-adjusted annual gross-profit uplift is expected to reach $8.4M by Year 3.",
+        "Programme-attributable revenue uplift targets $17.6M, with remaining targets subject to market and inflation."
+      ],
+      "right": [
+        {
+          "text": "Over 3 years (ramping up): benefits $14.3M minus investment $4.6M = $9.7M cumulative gain; ROI 2.1x, payback about month 15",
+          "ev": [
+            "MODEL-ROI"
+          ],
+          "topics": "benefits costs roi payback",
+          "ref": "MODEL-GAIN"
+        },
+        {
+          "text": "Annual gross-profit uplift reached in Year 3 (risk-adjusted): $8.4M a year (range $5.8M-$11.0M)",
+          "ev": [
+            "MODEL-ROI"
+          ],
+          "topics": "",
+          "ref": "MODEL-UPLIFT"
+        },
+        {
+          "text": "Programme-attributable revenue uplift $17.6M; the rest of any revenue target depends on market, inflation and footprint",
+          "ev": [
+            "MODEL-KPI"
+          ],
+          "topics": "",
+          "ref": "MODEL-REVENUE"
+        }
+      ],
+      "table": null,
+      "chart": {
+        "type": "cumulative_position",
+        "categories": [
+          "Year 1",
+          "Year 2",
+          "Year 3"
+        ],
+        "series": {
+          "Cumulative benefit minus investment ($M)": [
+            -0.8,
+            2.2,
+            9.7
+          ]
+        }
+      },
+      "fact_refs": [
+        "MODEL-GAIN",
+        "MODEL-UPLIFT",
+        "MODEL-REVENUE"
+      ],
+      "visual": {
+        "type": "cumulative_position"
+      },
+      "req_ids": [
+        "S6"
+      ],
+      "ev_ids": [
+        "MODEL-ROI",
+        "MODEL-KPI"
+      ],
+      "feedback": [],
+      "verifier_rejections": [],
+      "left_facts": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "generated_by": "llm"
+    },
+    {
+      "id": "s9",
+      "key": "analysis",
+      "role": "analysis",
+      "purpose": "Address the specific constraints regarding data, hardware, and system integrity.",
+      "title": "The plan meets all 7 hard constraints",
+      "left": [
+        "Removed to stay inside the envelope: Supplier collaboration portal and OTIF scorecards, Inventory and DC network optimisation, Pricing, promo and markdown analytics, Store execution tooling",
+        "An availability floor at today's level is a stop-the-line gate for any stock cut",
+        "Each benefit is counted on one P&L line; cash release is reported separately"
+      ],
+      "right": [
+        {
+          "text": "No ERP or POS replacement: Met: integration layer reads from existing systems; nothing is replaced",
+          "ev": [
+            "MODEL-COST",
+            "MODEL-ROI"
+          ],
+          "topics": "",
+          "ref": "CON-C3"
+        },
+        {
+          "text": "Uneven data and supplier maturity: Addressed: start with the cleanest data and stores; segment suppliers by maturity",
+          "ev": [
+            "MODEL-COST",
+            "MODEL-ROI"
+          ],
+          "topics": "",
+          "ref": "CON-C4"
+        },
+        {
+          "text": "No harm to availability, food safety or service: Addressed: availability floor at today's level (88%) is a stop-the-line gate; safety rules stay in the logic",
+          "ev": [
+            "MODEL-COST",
+            "MODEL-ROI"
+          ],
+          "topics": "",
+          "ref": "CON-C5"
+        },
+        {
+          "text": "No double-counting of financial benefits: Met: one P&L line per lever, overlap $0.7M deducted, cash shown separately",
+          "ev": [
+            "MODEL-COST",
+            "MODEL-ROI"
+          ],
+          "topics": "",
+          "ref": "CON-C6"
+        },
+        {
+          "text": "No new in-store hardware: Met: no hardware funded",
+          "ev": [
+            "MODEL-COST",
+            "MODEL-ROI"
+          ],
+          "topics": "",
+          "ref": "CON-C7"
+        }
+      ],
+      "table": [
+        [
+          "#",
+          "Constraint",
+          "Status"
+        ],
+        [
+          "C1",
+          "Total investment <= $5M over three years",
+          "Met: $4.6M vs cap $5.0M"
+        ],
+        [
+          "C2",
+          "Measurable benefits within four months",
+          "Met: first measurable benefit month 4 (limit 4)"
+        ],
+        [
+          "C3",
+          "No ERP or POS replacement",
+          "Met: integration layer reads from existing systems; nothing is replaced"
+        ],
+        [
+          "C4",
+          "Uneven data and supplier maturity",
+          "Addressed: start with the cleanest data and stores; segment suppliers by maturity"
+        ],
+        [
+          "C5",
+          "No harm to availability, food safety or service",
+          "Addressed: availability floor at today's level (88%) is a stop-the-line gate; safety rules stay in the logic"
+        ],
+        [
+          "C6",
+          "No double-counting of financial benefits",
+          "Met: one P&L line per lever, overlap $0.7M deducted, cash shown separately"
+        ],
+        [
+          "C7",
+          "No new in-store hardware",
+          "Met: no hardware funded"
+        ]
+      ],
+      "chart": null,
+      "fact_refs": [
+        "CON-C3",
+        "CON-C4",
+        "CON-C5",
+        "CON-C6",
+        "CON-C7"
+      ],
+      "visual": {
+        "type": "constraint_table"
+      },
+      "req_ids": [
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C1",
+        "C2"
+      ],
+      "ev_ids": [
+        "MODEL-COST",
+        "MODEL-ROI"
+      ],
+      "feedback": [],
+      "generated_by": "rule"
+    },
+    {
       "id": "s10",
       "key": "analysis",
       "role": "analysis",
-      "purpose": "Outline the 3-year roadmap to move from data foundation to full-scale store rollout.",
-      "title": "The three-year roadmap scales data foundations into a full-scale store rollout.",
+      "purpose": "Outline the technical and operational governance to ensure model accuracy and data integrity.",
+      "title": "Multi-layered governance ensures model integrity through automated checks and structured oversight.",
       "left": [
-        "Establish a data foundation and pilot waste, lost-sales, and shrink reduction by month 6.",
-        "Execute assortment optimization and monthly KPI tracking during the middle expansion phase.",
-        "Scale to 150 stores and 4 DCs before handing over to the run organization."
+        "Assigning domain owners and automated quality checks can safeguard data integrity before model consumption.",
+        "Change control and drift monitoring can maintain forecast accuracy while allowing logged planner overrides.",
+        "A shared data layer enables integration with existing ERP systems without requiring a rip-and-replace.",
+        "Monthly steering committees and stage gates can provide oversight before each roll-out wave."
+      ],
+      "right": [
+        {
+          "text": "Proposed approach: Data governance: a named owner for each data domain (sales, stock, waste, supplier), automated quality checks on every feed before a model uses it, and a data council that meets monthly",
+          "ev": [
+            "DP-1"
+          ],
+          "topics": "governance data governance data quality data ownership",
+          "ref": "DP-1"
+        },
+        {
+          "text": "Proposed approach: Model governance: forecasts and stock policies go through change control, are monitored for drift and bias, and planners can override them with the reason logged",
+          "ev": [
+            "DP-2"
+          ],
+          "topics": "governance models model risk monitoring",
+          "ref": "DP-2"
+        },
+        {
+          "text": "Proposed approach: Integration: models read from and write back to the existing ERP and replenishment systems through a shared data layer, with no rip-and-replace",
+          "ev": [
+            "DP-3"
+          ],
+          "topics": "integration systems architecture",
+          "ref": "DP-3"
+        },
+        {
+          "text": "Proposed approach: Programme governance: a monthly steering committee with the sponsor, CFO and supply-chain lead, and a stage gate before each roll-out wave",
+          "ev": [
+            "DP-4"
+          ],
+          "topics": "governance programme governance steering roadmap",
+          "ref": "DP-4"
+        }
+      ],
+      "table": null,
+      "chart": null,
+      "fact_refs": [
+        "DP-1",
+        "DP-2",
+        "DP-3",
+        "DP-4"
+      ],
+      "visual": {
+        "type": "none"
+      },
+      "req_ids": [
+        "S5"
+      ],
+      "ev_ids": [
+        "DP-1",
+        "DP-2",
+        "DP-3",
+        "DP-4"
+      ],
+      "feedback": [],
+      "verifier_rejections": [],
+      "left_facts": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "generated_by": "llm"
+    },
+    {
+      "id": "s11",
+      "key": "analysis",
+      "role": "analysis",
+      "purpose": "Present the 3-year roadmap showing the path from data foundation to full-scale rollout.",
+      "title": "A three-year roadmap scales data foundations into a full-scale operational rollout.",
+      "left": [
+        "Establish a data foundation and launch three pilots to capture initial benefits by month 4.",
+        "Expand to assortment optimization while establishing monthly KPI baselines during the middle phase.",
+        "Scale operations to 150 stores and 4 DCs before transitioning to the run organization."
       ],
       "right": [
         {
@@ -3315,7 +3328,8 @@
       "verifier_rejections": [],
       "left_facts": [
         [
-          1
+          1,
+          4
         ],
         [
           2
@@ -3327,16 +3341,16 @@
       "generated_by": "llm"
     },
     {
-      "id": "s11",
+      "id": "s12",
       "key": "analysis",
       "role": "analysis",
-      "purpose": "Address risks regarding data quality, store adoption, and supplier maturity with specific mitigation plans.",
-      "title": "Targeted risk mitigations protect model integrity and ensure smooth store adoption.",
+      "purpose": "Acknowledge risks and the specific mitigation strategies to protect availability and safety.",
+      "title": "Targeted risk mitigations protect inventory availability and ensure high-quality model outputs.",
       "left": [
-        "Prioritize high-quality data by focusing on top fresh SKUs and the cleanest 30 stores.",
-        "Protect product availability by enforcing an 88% baseline floor as a stop-the-line gate.",
+        "Prioritize high-quality data by starting with fresh SKUs and the cleanest 30 stores.",
+        "Maintain an 88% availability floor to prevent over-aggressive stock cuts from impacting sales.",
         "Accelerate OTIF gains by segmenting and collaborating with the top 50 suppliers by volume.",
-        "Drive store adoption through champions, weekly KPIs, and an exception-based user experience."
+        "Drive store adoption through champions, weekly KPIs, and simplified exception-based user experiences."
       ],
       "right": [
         {
@@ -3417,15 +3431,129 @@
       "generated_by": "llm"
     },
     {
-      "id": "s12",
+      "id": "s13",
+      "key": "analysis",
+      "role": "analysis",
+      "purpose": "Show the current and target status for revenue and inventory levels.",
+      "title": "2 of 2 targets are not realistic in 3 years; 0 are stretch",
+      "left": [
+        "Not realistic: Annual revenue, Average inventory",
+        "We recommend the board commits to the realistic column and treats the RFP targets as upside"
+      ],
+      "right": [
+        {
+          "text": "Annual revenue: today $500.0M, target $575.0M, realistic about $517.5M (range $512.6M-$522.5M): unrealistic",
+          "ev": [
+            "RFP-K1",
+            "MODEL-KPI"
+          ],
+          "topics": "",
+          "ref": "KPI-K1"
+        },
+        {
+          "text": "Average inventory: today $65.0M, target $48.8M, realistic about $65.0M (range $65.0M-$65.0M): unrealistic",
+          "ev": [
+            "RFP-K5",
+            "MODEL-KPI"
+          ],
+          "topics": "",
+          "ref": "KPI-K5"
+        }
+      ],
+      "table": [
+        [
+          "KPI",
+          "Today",
+          "Target",
+          "Realistic (range)",
+          "Verdict"
+        ],
+        [
+          "Annual revenue",
+          "$500.0M",
+          "$575.0M",
+          "$517.5M (512.6-522.5)",
+          "UNREALISTIC"
+        ],
+        [
+          "Average inventory",
+          "$65.0M",
+          "$48.8M",
+          "$65.0M (65.0-65.0)",
+          "UNREALISTIC"
+        ]
+      ],
+      "chart": null,
+      "fact_refs": [
+        "KPI-K1",
+        "KPI-K5"
+      ],
+      "visual": {
+        "type": "kpi_table",
+        "kpis": [
+          "K1",
+          "K5"
+        ]
+      },
+      "req_ids": [
+        "K1",
+        "K5"
+      ],
+      "ev_ids": [
+        "RFP-K1",
+        "MODEL-KPI",
+        "RFP-K5"
+      ],
+      "feedback": [],
+      "generated_by": "rule"
+    },
+    {
+      "id": "s14",
+      "key": "analysis",
+      "role": "analysis",
+      "purpose": "Show the realistic gross margin targets for the board.",
+      "title": "Realistic gross margin targets reflect current operational constraints",
+      "left": [
+        "Gross margin: today 25.0%, target 30.0%, realistic about 25.8% (range 25.5%-26.0%): unrealistic"
+      ],
+      "right": [
+        {
+          "text": "Gross margin: today 25.0%, target 30.0%, realistic about 25.8% (range 25.5%-26.0%): unrealistic",
+          "ev": [
+            "RFP-K2",
+            "MODEL-KPI"
+          ],
+          "topics": "",
+          "ref": "KPI-K2"
+        }
+      ],
+      "table": null,
+      "chart": null,
+      "fact_refs": [
+        "KPI-K2"
+      ],
+      "visual": {
+        "type": "none"
+      },
+      "req_ids": [
+        "K2"
+      ],
+      "ev_ids": [
+        "RFP-K2",
+        "MODEL-KPI"
+      ],
+      "feedback": [],
+      "generated_by": "fallback"
+    },
+    {
+      "id": "s15",
       "key": "decision",
       "role": "decision",
-      "purpose": "Request approval for Year 1 funding and the adoption of the realistic target set.",
-      "title": "Approve $2.1M in Year 1 funding to initiate pilot and target adoption",
+      "purpose": "Secure approval for Year 1 funding and the realistic target set for the board.",
+      "title": "Secure $2.1M funding and board commitment to initiate the pilot program.",
       "left": [
-        "Secure $2.1M in Year 1 funding and appoint an executive sponsor to drive momentum.",
-        "Establish the realistic target set as the board commitment while maintaining RFP targets as upside.",
-        "Launch the first pilot on the cleanest sites within the next 90 days."
+        "The board should adopt the realistic target set as the primary commitment.",
+        "The project will launch the first pilot on the cleanest sites within 90 days."
       ],
       "right": [
         {
@@ -3481,11 +3609,10 @@
         "MODEL-ROI"
       ],
       "feedback": [],
-      "verifier_rejections": [],
+      "verifier_rejections": [
+        "'Requesting $2.1M in Year 1 funding and t...' is unfaithful to the facts: The statement says 'Requesting', but the facts state the decision is already to 'approve' the funding."
+      ],
       "left_facts": [
-        [
-          1
-        ],
         [
           2
         ],
@@ -3493,7 +3620,7 @@
           4
         ]
       ],
-      "generated_by": "llm"
+      "generated_by": "llm-filtered"
     }
   ],
   "reviews": [
@@ -3504,46 +3631,55 @@
       "avg_score": 4.4,
       "min_score": 4,
       "ceo_would_sign": true,
-      "deterministic_violations": [
-        {
-          "rule": "ungrounded_number",
-          "severity": "major",
-          "slide": "s5",
-          "detail": "3.0 not found in evidence or model"
-        }
-      ],
+      "deterministic_violations": [],
       "llm_issues": [
         {
           "who": "partner",
-          "slide": "s3",
+          "slide": "s1",
           "severity": "major",
           "target": "strategy",
-          "problem": "6 of 8 targets are not realistic",
-          "fix": "The slide title and view state that 6 of 8 targets are not realistic, but the evidence/table shows only 6 are 'UNREALISTIC' and 2 are 'STRETCH'. This implies 0 are 'achievable'. The title should be updated to 'Only 2 of 8 targets are achievable in 3 years' to align with the evidence that 6 are unrea"
+          "problem": "The proposal seeks approval for a $4.6M investment",
+          "fix": "The executive summary (s1) must state the specific ask clearly. While the evidence mentions $4.6M, the VIEW section splits the message between investment and gain. Ensure the 'Ask' is the primary lead sentence."
         },
         {
           "who": "partner",
-          "slide": "s12",
+          "slide": "s10",
+          "severity": "minor",
+          "target": "research",
+          "problem": "planners can overri",
+          "fix": "The text in the EVIDENCE section for 'Model governance' is cut off ('overri'). Complete the sentence to 'override' to ensure professional polish."
+        },
+        {
+          "who": "partner",
+          "slide": "s11",
           "severity": "minor",
           "target": "strategy",
-          "problem": "Launch the first pilot on the cleanest sites within the next 90 days",
-          "fix": "The 'Next 30 days' evidence includes 'benchmark verification', but the 'Next 90 days' action does not specify who owns the pilot launch or the specific 'cleanest sites' selection process. Add an owner to the 90-day milestone."
+          "problem": "Scale operations to 150 stores and 4 DCs",
+          "fix": "The slide title says 'scales data foundations into a full-scale operational rollout', but the VIEW section lists three distinct phases. Ensure the 'so-what' remains the primary focus: the transition to a run organization."
         },
         {
           "who": "ceo",
-          "slide": "s3",
+          "slide": "s1",
           "severity": "major",
-          "target": "strategy",
-          "problem": "6 of 8 targets are not realistic",
-          "fix": "The slide correctly identifies that 6 targets are 'unrealistic' based on the evidence, but the CEO needs to know *why* they are unrealistic (e.g., 'due to current infrastructure/data gaps') to avoid the board thinking the team is simply being pessimistic. Ensure the 'Realistic' column is explicitly "
+          "target": "research",
+          "problem": "The proposal seeks approval for a $4.6M investment",
+          "fix": "The VIEW states a $4.6M investment, but the EVIDENCE shows a $4.6M investment including a 10% contingency. To ensure the board doesn't pick apart the numbers, explicitly state if the $4.6M is the 'Total including contingency' to avoid the appearance of a $5.0M spend."
         },
         {
           "who": "ceo",
           "slide": "s5",
-          "severity": "minor",
+          "severity": "major",
           "target": "research",
-          "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-          "fix": "The VIEW quotes a single point ($4.0M), but the EVIDENCE shows a range ($2.7M-$5.4M). To satisfy the CEO's distrust of round numbers, the VIEW should reflect the midpoint or the range to avoid being 'picked apart' by the board for over-promising."
+          "problem": "Fresh waste reduction can contribute up to $5.4M annually",
+          "fix": "The VIEW uses the upper bound of the range ($5.4M) while the EVIDENCE shows a range of $2.7M-$5.4M. To maintain cash discipline and avoid over-promising, the VIEW should state the expected range or the midpoint to ensure the board doesn't view the $5.4M as a guaranteed floor."
+        },
+        {
+          "who": "ceo",
+          "slide": "s13",
+          "severity": "minor",
+          "target": "strategy",
+          "problem": "Average inventory: today $65.0M, target $48.8M, realistic about $65.0M",
+          "fix": "The 'Realistic' value of $65.0M is identical to 'Today'. While honest, it implies zero progress. Ensure the narrative explains that this is due to the 'availability floor' constraint mentioned in s9/s12 to prevent the board from thinking the plan is stagnant."
         }
       ],
       "dismissed_issues": [],
@@ -3560,19 +3696,27 @@
         "issues": [
           {
             "who": "partner",
-            "slide": "s3",
+            "slide": "s1",
             "severity": "major",
             "target": "strategy",
-            "problem": "6 of 8 targets are not realistic",
-            "fix": "The slide title and view state that 6 of 8 targets are not realistic, but the evidence/table shows only 6 are 'UNREALISTIC' and 2 are 'STRETCH'. This implies 0 are 'achievable'. The title should be updated to 'Only 2 of 8 targets are achievable in 3 years' to align with the evidence that 6 are unrea"
+            "problem": "The proposal seeks approval for a $4.6M investment",
+            "fix": "The executive summary (s1) must state the specific ask clearly. While the evidence mentions $4.6M, the VIEW section splits the message between investment and gain. Ensure the 'Ask' is the primary lead sentence."
           },
           {
             "who": "partner",
-            "slide": "s12",
+            "slide": "s10",
+            "severity": "minor",
+            "target": "research",
+            "problem": "planners can overri",
+            "fix": "The text in the EVIDENCE section for 'Model governance' is cut off ('overri'). Complete the sentence to 'override' to ensure professional polish."
+          },
+          {
+            "who": "partner",
+            "slide": "s11",
             "severity": "minor",
             "target": "strategy",
-            "problem": "Launch the first pilot on the cleanest sites within the next 90 days",
-            "fix": "The 'Next 30 days' evidence includes 'benchmark verification', but the 'Next 90 days' action does not specify who owns the pilot launch or the specific 'cleanest sites' selection process. Add an owner to the 90-day milestone."
+            "problem": "Scale operations to 150 stores and 4 DCs",
+            "fix": "The slide title says 'scales data foundations into a full-scale operational rollout', but the VIEW section lists three distinct phases. Ensure the 'so-what' remains the primary focus: the transition to a run organization."
           }
         ],
         "error": null
@@ -3590,19 +3734,27 @@
         "issues": [
           {
             "who": "ceo",
-            "slide": "s3",
+            "slide": "s1",
             "severity": "major",
-            "target": "strategy",
-            "problem": "6 of 8 targets are not realistic",
-            "fix": "The slide correctly identifies that 6 targets are 'unrealistic' based on the evidence, but the CEO needs to know *why* they are unrealistic (e.g., 'due to current infrastructure/data gaps') to avoid the board thinking the team is simply being pessimistic. Ensure the 'Realistic' column is explicitly "
+            "target": "research",
+            "problem": "The proposal seeks approval for a $4.6M investment",
+            "fix": "The VIEW states a $4.6M investment, but the EVIDENCE shows a $4.6M investment including a 10% contingency. To ensure the board doesn't pick apart the numbers, explicitly state if the $4.6M is the 'Total including contingency' to avoid the appearance of a $5.0M spend."
           },
           {
             "who": "ceo",
             "slide": "s5",
-            "severity": "minor",
+            "severity": "major",
             "target": "research",
-            "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-            "fix": "The VIEW quotes a single point ($4.0M), but the EVIDENCE shows a range ($2.7M-$5.4M). To satisfy the CEO's distrust of round numbers, the VIEW should reflect the midpoint or the range to avoid being 'picked apart' by the board for over-promising."
+            "problem": "Fresh waste reduction can contribute up to $5.4M annually",
+            "fix": "The VIEW uses the upper bound of the range ($5.4M) while the EVIDENCE shows a range of $2.7M-$5.4M. To maintain cash discipline and avoid over-promising, the VIEW should state the expected range or the midpoint to ensure the board doesn't view the $5.4M as a guaranteed floor."
+          },
+          {
+            "who": "ceo",
+            "slide": "s13",
+            "severity": "minor",
+            "target": "strategy",
+            "problem": "Average inventory: today $65.0M, target $48.8M, realistic about $65.0M",
+            "fix": "The 'Realistic' value of $65.0M is identical to 'Today'. While honest, it implies zero progress. Ensure the narrative explains that this is due to the 'availability floor' constraint mentioned in s9/s12 to prevent the board from thinking the plan is stagnant."
           }
         ],
         "error": null
@@ -3615,46 +3767,55 @@
       "avg_score": 4.4,
       "min_score": 4,
       "ceo_would_sign": true,
-      "deterministic_violations": [
-        {
-          "rule": "ungrounded_number",
-          "severity": "major",
-          "slide": "s5",
-          "detail": "3.0 not found in evidence or model"
-        }
-      ],
+      "deterministic_violations": [],
       "llm_issues": [
         {
           "who": "partner",
-          "slide": "s3",
+          "slide": "s1",
           "severity": "major",
           "target": "strategy",
-          "problem": "6 of 8 targets are not realistic",
-          "fix": "The slide title and view state that 6 of 8 targets are 'not realistic', but the evidence table shows that 6 are 'UNREALISTIC' and 2 are 'STRETCH'. This is a 'three messages' slide (Not Realistic, Stretch, and Recommendation). Consolidate the 'Not Realistic' and 'Stretch' categories into a single 'RF"
+          "problem": "The proposal seeks approval for a $4.6M investment over 3 years",
+          "fix": "The title says 'Approve $4.6M investment', but the evidence shows a $4.6M investment including a 10% contingency. The view should explicitly state the $4.6M includes the contingency to ensure the CEO understands the total spend vs the $5.0M cap."
         },
         {
           "who": "partner",
-          "slide": "s12",
+          "slide": "s10",
           "severity": "minor",
           "target": "research",
-          "problem": "Next 30 days: data access, KPI baselines, benchmark verification",
-          "fix": "The 'Next 30 days' step is a vague next step. Specify the owner (e.g., 'Project Lead to secure data access') and the specific source for 'benchmark verification' to move from a plan to a concrete action."
+          "problem": "planners can overri",
+          "fix": "The evidence text for Model governance is cut off ('overri'). Complete the sentence to 'override' and ensure it doesn't imply a lack of control."
+        },
+        {
+          "who": "partner",
+          "slide": "s11",
+          "severity": "minor",
+          "target": "strategy",
+          "problem": "Scale operations to 150 stores and 4 DCs",
+          "fix": "The slide title says 'scales data foundations into a full-scale operational rollout', but the view/evidence doesn't state what we will NOT do (scope) or the risks of scaling to 150 stores (e.g., data latency or adoption friction)."
         },
         {
           "who": "ceo",
-          "slide": "s3",
+          "slide": "s1",
           "severity": "major",
-          "target": "strategy",
-          "problem": "6 of 8 targets are not realistic",
-          "fix": "The slide correctly identifies that 6 targets are 'unrealistic' based on the evidence, but the VIEW fails to explain *why* they are unrealistic (e.g., lack of infrastructure, data gaps, or market limits). To satisfy the CEO, explicitly state that these are 'RFP-driven targets' that exceed current ca"
+          "target": "research",
+          "problem": "Initial measurable benefits are expected to materialize starting in month 4",
+          "fix": "The evidence shows 'first signal month 4' for specific levers, but 'first measurable benefit' is a broader claim. Ensure 'measurable' is defined as a specific KPI (e.g., waste reduction %) to avoid board pushback on 'materializing' a $9.7M gain in 4 months."
         },
         {
           "who": "ceo",
           "slide": "s5",
+          "severity": "major",
+          "target": "strategy",
+          "problem": "Gross $9.1M less $0.7M overlap = $8.4M a year net",
+          "fix": "The CFO will flag this. You must explicitly state that the $0.7M is a 'deduplicated overlap' to prevent double-counting of the waste/shrink benefit. Ensure the 'net' figure is clearly mapped to a single P&L line as per constraint C6."
+        },
+        {
+          "who": "ceo",
+          "slide": "s8",
           "severity": "minor",
           "target": "research",
-          "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-          "fix": "The VIEW presents a single point figure ($4.0M) while the EVIDENCE provides a range ($2.7M-$5.4M). To avoid 'round number' distrust, the VIEW should reflect the midpoint or the conservative end of the range ($3.5M or $2.7M) to ensure the board isn't surprised by the lower bound."
+          "problem": "Programme-attributable revenue uplift targets $17.6M",
+          "fix": "The evidence states 'the rest of any revenue target depends on market, inflation and footprint'. This is a 'round' number without a clear source for the $17.6M. Add a footnote or source for the $17.6M calculation to prevent the board from picking it apart."
         }
       ],
       "dismissed_issues": [],
@@ -3671,19 +3832,27 @@
         "issues": [
           {
             "who": "partner",
-            "slide": "s3",
+            "slide": "s1",
             "severity": "major",
             "target": "strategy",
-            "problem": "6 of 8 targets are not realistic",
-            "fix": "The slide title and view state that 6 of 8 targets are 'not realistic', but the evidence table shows that 6 are 'UNREALISTIC' and 2 are 'STRETCH'. This is a 'three messages' slide (Not Realistic, Stretch, and Recommendation). Consolidate the 'Not Realistic' and 'Stretch' categories into a single 'RF"
+            "problem": "The proposal seeks approval for a $4.6M investment over 3 years",
+            "fix": "The title says 'Approve $4.6M investment', but the evidence shows a $4.6M investment including a 10% contingency. The view should explicitly state the $4.6M includes the contingency to ensure the CEO understands the total spend vs the $5.0M cap."
           },
           {
             "who": "partner",
-            "slide": "s12",
+            "slide": "s10",
             "severity": "minor",
             "target": "research",
-            "problem": "Next 30 days: data access, KPI baselines, benchmark verification",
-            "fix": "The 'Next 30 days' step is a vague next step. Specify the owner (e.g., 'Project Lead to secure data access') and the specific source for 'benchmark verification' to move from a plan to a concrete action."
+            "problem": "planners can overri",
+            "fix": "The evidence text for Model governance is cut off ('overri'). Complete the sentence to 'override' and ensure it doesn't imply a lack of control."
+          },
+          {
+            "who": "partner",
+            "slide": "s11",
+            "severity": "minor",
+            "target": "strategy",
+            "problem": "Scale operations to 150 stores and 4 DCs",
+            "fix": "The slide title says 'scales data foundations into a full-scale operational rollout', but the view/evidence doesn't state what we will NOT do (scope) or the risks of scaling to 150 stores (e.g., data latency or adoption friction)."
           }
         ],
         "error": null
@@ -3701,19 +3870,27 @@
         "issues": [
           {
             "who": "ceo",
-            "slide": "s3",
+            "slide": "s1",
             "severity": "major",
-            "target": "strategy",
-            "problem": "6 of 8 targets are not realistic",
-            "fix": "The slide correctly identifies that 6 targets are 'unrealistic' based on the evidence, but the VIEW fails to explain *why* they are unrealistic (e.g., lack of infrastructure, data gaps, or market limits). To satisfy the CEO, explicitly state that these are 'RFP-driven targets' that exceed current ca"
+            "target": "research",
+            "problem": "Initial measurable benefits are expected to materialize starting in month 4",
+            "fix": "The evidence shows 'first signal month 4' for specific levers, but 'first measurable benefit' is a broader claim. Ensure 'measurable' is defined as a specific KPI (e.g., waste reduction %) to avoid board pushback on 'materializing' a $9.7M gain in 4 months."
           },
           {
             "who": "ceo",
             "slide": "s5",
+            "severity": "major",
+            "target": "strategy",
+            "problem": "Gross $9.1M less $0.7M overlap = $8.4M a year net",
+            "fix": "The CFO will flag this. You must explicitly state that the $0.7M is a 'deduplicated overlap' to prevent double-counting of the waste/shrink benefit. Ensure the 'net' figure is clearly mapped to a single P&L line as per constraint C6."
+          },
+          {
+            "who": "ceo",
+            "slide": "s8",
             "severity": "minor",
             "target": "research",
-            "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-            "fix": "The VIEW presents a single point figure ($4.0M) while the EVIDENCE provides a range ($2.7M-$5.4M). To avoid 'round number' distrust, the VIEW should reflect the midpoint or the conservative end of the range ($3.5M or $2.7M) to ensure the board isn't surprised by the lower bound."
+            "problem": "Programme-attributable revenue uplift targets $17.6M",
+            "fix": "The evidence states 'the rest of any revenue target depends on market, inflation and footprint'. This is a 'round' number without a clear source for the $17.6M. Add a footnote or source for the $17.6M calculation to prevent the board from picking it apart."
           }
         ],
         "error": null
@@ -3726,46 +3903,55 @@
       "avg_score": 4.4,
       "min_score": 4,
       "ceo_would_sign": true,
-      "deterministic_violations": [
-        {
-          "rule": "ungrounded_number",
-          "severity": "major",
-          "slide": "s5",
-          "detail": "3.0 not found in evidence or model"
-        }
-      ],
+      "deterministic_violations": [],
       "llm_issues": [
         {
           "who": "partner",
-          "slide": "s3",
+          "slide": "s1",
           "severity": "major",
-          "target": "strategy",
-          "problem": "6 of 8 targets are not realistic",
-          "fix": "The slide title and view state that 6 of 8 targets are not realistic, but the evidence/table shows only 6 are 'UNREALISTIC' and 2 are 'STRETCH'. This equals 8 targets. However, the slide title implies a binary (Realistic vs Not Realistic), while the content introduces a third category (Stretch). Ali"
+          "target": "research",
+          "problem": "Projected benefits can reach $14.3M",
+          "fix": "Specify if $14.3M is a 'gross' or 'net' figure to ensure consistency with the $9.7M cumulative gain calculation (which subtracts the $4.6M investment)."
         },
         {
           "who": "partner",
           "slide": "s5",
-          "severity": "minor",
+          "severity": "major",
           "target": "research",
-          "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-          "fix": "The VIEW states a target of $4.0M, but the EVIDENCE shows a range of $2.7M-$5.4M. To comply with the rule 'Never call a target achievable without benchmark or client-data support', the VIEW should state the range or explicitly cite the $4.0M as the midpoint of the illustrative range to avoid present"
+          "problem": "Shrink reduction provides a $0.7M contribution",
+          "fix": "The evidence shows a range of $0.5M-$0.9M. The slide must state the specific source or logic for selecting the $0.7M midpoint to avoid presenting a range as a fixed fact."
+        },
+        {
+          "who": "partner",
+          "slide": "s15",
+          "severity": "minor",
+          "target": "strategy",
+          "problem": "Secure $2.1M funding",
+          "fix": "The ask in the executive summary (s1) is $4.6M. The ask in the final slide (s15) is $2.1M. Align the funding request to be consistent across the deck."
         },
         {
           "who": "ceo",
-          "slide": "s3",
+          "slide": "s1",
           "severity": "major",
-          "target": "strategy",
-          "problem": "6 of 8 targets are not realistic",
-          "fix": "The slide correctly identifies the targets as 'unrealistic' based on evidence, but the CEO needs a clear 'Why' for the board. Explicitly state that the RFP targets were over-ambitious and the 'Realistic' column represents the achievable baseline to protect the 24-month payback and availability floor"
+          "target": "research",
+          "problem": "Projected benefits can reach $14.3M",
+          "fix": "The VIEW uses a 'reach' figure ($14.3M) which implies a best-case scenario, but the EVIDENCE shows this is the base figure used to calculate the $9.7M gain. To avoid board pushback on 'round' or 'optimistic' numbers, clarify if $14.3M is the conservative base or the ceiling."
         },
         {
           "who": "ceo",
           "slide": "s5",
-          "severity": "minor",
+          "severity": "major",
           "target": "research",
-          "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-          "fix": "The evidence shows a range of $2.7M-$5.4M. To avoid 'round number' distrust, the VIEW should state 'target up to $4.0M' or use the midpoint to ensure the board doesn't see a flat $4.0M without context of the variance."
+          "problem": "Gross $9.1M less $0.7M overlap = $8.4M a year net",
+          "fix": "CFO concern: The VIEW claims an '$8.4M annual gross profit uplift'. The EVIDENCE shows this is a 'net' figure after deduplication. The VIEW must explicitly state this is the 'deduplicated' or 'net' uplift to ensure the $0.7M isn't double-counted in the P&L benefit."
+        },
+        {
+          "who": "ceo",
+          "slide": "s13",
+          "severity": "minor",
+          "target": "strategy",
+          "problem": "Average inventory: today $65.0M, target $48.8M, realistic about $65.0M",
+          "fix": "The 'realistic' value of $65.0M is identical to 'today'. While honest, it suggests zero progress. Ensure the narrative explains that the 'realistic' stance is a deliberate choice to protect availability (Constraint C5) rather than a lack of ambition."
         }
       ],
       "dismissed_issues": [],
@@ -3782,19 +3968,27 @@
         "issues": [
           {
             "who": "partner",
-            "slide": "s3",
+            "slide": "s1",
             "severity": "major",
-            "target": "strategy",
-            "problem": "6 of 8 targets are not realistic",
-            "fix": "The slide title and view state that 6 of 8 targets are not realistic, but the evidence/table shows only 6 are 'UNREALISTIC' and 2 are 'STRETCH'. This equals 8 targets. However, the slide title implies a binary (Realistic vs Not Realistic), while the content introduces a third category (Stretch). Ali"
+            "target": "research",
+            "problem": "Projected benefits can reach $14.3M",
+            "fix": "Specify if $14.3M is a 'gross' or 'net' figure to ensure consistency with the $9.7M cumulative gain calculation (which subtracts the $4.6M investment)."
           },
           {
             "who": "partner",
             "slide": "s5",
-            "severity": "minor",
+            "severity": "major",
             "target": "research",
-            "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-            "fix": "The VIEW states a target of $4.0M, but the EVIDENCE shows a range of $2.7M-$5.4M. To comply with the rule 'Never call a target achievable without benchmark or client-data support', the VIEW should state the range or explicitly cite the $4.0M as the midpoint of the illustrative range to avoid present"
+            "problem": "Shrink reduction provides a $0.7M contribution",
+            "fix": "The evidence shows a range of $0.5M-$0.9M. The slide must state the specific source or logic for selecting the $0.7M midpoint to avoid presenting a range as a fixed fact."
+          },
+          {
+            "who": "partner",
+            "slide": "s15",
+            "severity": "minor",
+            "target": "strategy",
+            "problem": "Secure $2.1M funding",
+            "fix": "The ask in the executive summary (s1) is $4.6M. The ask in the final slide (s15) is $2.1M. Align the funding request to be consistent across the deck."
           }
         ],
         "error": null
@@ -3812,19 +4006,27 @@
         "issues": [
           {
             "who": "ceo",
-            "slide": "s3",
+            "slide": "s1",
             "severity": "major",
-            "target": "strategy",
-            "problem": "6 of 8 targets are not realistic",
-            "fix": "The slide correctly identifies the targets as 'unrealistic' based on evidence, but the CEO needs a clear 'Why' for the board. Explicitly state that the RFP targets were over-ambitious and the 'Realistic' column represents the achievable baseline to protect the 24-month payback and availability floor"
+            "target": "research",
+            "problem": "Projected benefits can reach $14.3M",
+            "fix": "The VIEW uses a 'reach' figure ($14.3M) which implies a best-case scenario, but the EVIDENCE shows this is the base figure used to calculate the $9.7M gain. To avoid board pushback on 'round' or 'optimistic' numbers, clarify if $14.3M is the conservative base or the ceiling."
           },
           {
             "who": "ceo",
             "slide": "s5",
-            "severity": "minor",
+            "severity": "major",
             "target": "research",
-            "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-            "fix": "The evidence shows a range of $2.7M-$5.4M. To avoid 'round number' distrust, the VIEW should state 'target up to $4.0M' or use the midpoint to ensure the board doesn't see a flat $4.0M without context of the variance."
+            "problem": "Gross $9.1M less $0.7M overlap = $8.4M a year net",
+            "fix": "CFO concern: The VIEW claims an '$8.4M annual gross profit uplift'. The EVIDENCE shows this is a 'net' figure after deduplication. The VIEW must explicitly state this is the 'deduplicated' or 'net' uplift to ensure the $0.7M isn't double-counted in the P&L benefit."
+          },
+          {
+            "who": "ceo",
+            "slide": "s13",
+            "severity": "minor",
+            "target": "strategy",
+            "problem": "Average inventory: today $65.0M, target $48.8M, realistic about $65.0M",
+            "fix": "The 'realistic' value of $65.0M is identical to 'today'. While honest, it suggests zero progress. Ensure the narrative explains that the 'realistic' stance is a deliberate choice to protect availability (Constraint C5) rather than a lack of ambition."
           }
         ],
         "error": null
@@ -3851,35 +4053,35 @@
       "from": "strategy",
       "to": "lead",
       "type": "storyline_plan",
-      "summary": "12 slides planned by the model (attempt 2)"
+      "summary": "13 slides planned by the model (attempt 2)"
     },
     {
       "round": 0,
       "from": "lead",
       "to": "strategy",
       "type": "storyline_critique",
-      "summary": "2 major issue(s) on the 12-slide plan"
+      "summary": "3 major issue(s) on the 13-slide plan"
     },
     {
       "round": 0,
       "from": "strategy",
       "to": "lead",
       "type": "storyline_plan",
-      "summary": "12 slides planned by the model (attempt 1)"
+      "summary": "15 slides planned by the model (attempt 2)"
     },
     {
       "round": 0,
       "from": "strategy",
       "to": "lead",
       "type": "storyline",
-      "summary": "12 slides drafted (6 clean LLM drafts)"
+      "summary": "15 slides drafted (5 clean LLM drafts)"
     },
     {
       "round": 1,
       "from": "lead",
       "to": "strategy",
       "type": "critique",
-      "summary": "round 1: passed=False, avg=4.40, det_blockers/majors=1, llm_blockers=0"
+      "summary": "round 1: passed=False, avg=4.40, det_blockers/majors=0, llm_blockers=0"
     },
     {
       "round": 1,
@@ -3893,49 +4095,49 @@
       "from": "lead",
       "to": "strategy",
       "type": "revision_request",
-      "summary": "slides ['s5']"
+      "summary": "slides ['s1']"
     },
     {
       "round": 1,
       "from": "strategy",
       "to": "lead",
       "type": "revised_storyline",
-      "summary": "revised ['s5']"
+      "summary": "revised ['s1']"
     },
     {
       "round": 2,
       "from": "lead",
       "to": "strategy",
       "type": "critique",
-      "summary": "round 2: passed=False, avg=4.40, det_blockers/majors=1, llm_blockers=0"
+      "summary": "round 2: passed=False, avg=4.40, det_blockers/majors=0, llm_blockers=0"
     },
     {
       "round": 2,
       "from": "lead",
       "to": "research",
       "type": "challenge",
-      "summary": "2 evidence challenge(s)"
+      "summary": "1 evidence challenge(s)"
     },
     {
       "round": 2,
       "from": "lead",
       "to": "strategy",
       "type": "revision_request",
-      "summary": "slides ['s5']"
+      "summary": "slides ['s1', 's5']"
     },
     {
       "round": 2,
       "from": "strategy",
       "to": "lead",
       "type": "revised_storyline",
-      "summary": "revised ['s5']"
+      "summary": "revised ['s1', 's5']"
     },
     {
       "round": 3,
       "from": "lead",
       "to": "strategy",
       "type": "critique",
-      "summary": "round 3: passed=False, avg=4.40, det_blockers/majors=1, llm_blockers=0"
+      "summary": "round 3: passed=False, avg=4.40, det_blockers/majors=0, llm_blockers=0"
     }
   ],
   "mcp_context": {
@@ -4039,46 +4241,55 @@
     "avg_score": 4.4,
     "min_score": 4,
     "ceo_would_sign": true,
-    "deterministic_violations": [
-      {
-        "rule": "ungrounded_number",
-        "severity": "major",
-        "slide": "s5",
-        "detail": "3.0 not found in evidence or model"
-      }
-    ],
+    "deterministic_violations": [],
     "llm_issues": [
       {
         "who": "partner",
-        "slide": "s3",
+        "slide": "s1",
         "severity": "major",
-        "target": "strategy",
-        "problem": "6 of 8 targets are not realistic",
-        "fix": "The slide title and view state that 6 of 8 targets are not realistic, but the evidence/table shows only 6 are 'UNREALISTIC' and 2 are 'STRETCH'. This equals 8 targets. However, the slide title implies a binary (Realistic vs Not Realistic), while the content introduces a third category (Stretch). Ali"
+        "target": "research",
+        "problem": "Projected benefits can reach $14.3M",
+        "fix": "Specify if $14.3M is a 'gross' or 'net' figure to ensure consistency with the $9.7M cumulative gain calculation (which subtracts the $4.6M investment)."
       },
       {
         "who": "partner",
         "slide": "s5",
-        "severity": "minor",
+        "severity": "major",
         "target": "research",
-        "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-        "fix": "The VIEW states a target of $4.0M, but the EVIDENCE shows a range of $2.7M-$5.4M. To comply with the rule 'Never call a target achievable without benchmark or client-data support', the VIEW should state the range or explicitly cite the $4.0M as the midpoint of the illustrative range to avoid present"
+        "problem": "Shrink reduction provides a $0.7M contribution",
+        "fix": "The evidence shows a range of $0.5M-$0.9M. The slide must state the specific source or logic for selecting the $0.7M midpoint to avoid presenting a range as a fixed fact."
+      },
+      {
+        "who": "partner",
+        "slide": "s15",
+        "severity": "minor",
+        "target": "strategy",
+        "problem": "Secure $2.1M funding",
+        "fix": "The ask in the executive summary (s1) is $4.6M. The ask in the final slide (s15) is $2.1M. Align the funding request to be consistent across the deck."
       },
       {
         "who": "ceo",
-        "slide": "s3",
+        "slide": "s1",
         "severity": "major",
-        "target": "strategy",
-        "problem": "6 of 8 targets are not realistic",
-        "fix": "The slide correctly identifies the targets as 'unrealistic' based on evidence, but the CEO needs a clear 'Why' for the board. Explicitly state that the RFP targets were over-ambitious and the 'Realistic' column represents the achievable baseline to protect the 24-month payback and availability floor"
+        "target": "research",
+        "problem": "Projected benefits can reach $14.3M",
+        "fix": "The VIEW uses a 'reach' figure ($14.3M) which implies a best-case scenario, but the EVIDENCE shows this is the base figure used to calculate the $9.7M gain. To avoid board pushback on 'round' or 'optimistic' numbers, clarify if $14.3M is the conservative base or the ceiling."
       },
       {
         "who": "ceo",
         "slide": "s5",
-        "severity": "minor",
+        "severity": "major",
         "target": "research",
-        "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-        "fix": "The evidence shows a range of $2.7M-$5.4M. To avoid 'round number' distrust, the VIEW should state 'target up to $4.0M' or use the midpoint to ensure the board doesn't see a flat $4.0M without context of the variance."
+        "problem": "Gross $9.1M less $0.7M overlap = $8.4M a year net",
+        "fix": "CFO concern: The VIEW claims an '$8.4M annual gross profit uplift'. The EVIDENCE shows this is a 'net' figure after deduplication. The VIEW must explicitly state this is the 'deduplicated' or 'net' uplift to ensure the $0.7M isn't double-counted in the P&L benefit."
+      },
+      {
+        "who": "ceo",
+        "slide": "s13",
+        "severity": "minor",
+        "target": "strategy",
+        "problem": "Average inventory: today $65.0M, target $48.8M, realistic about $65.0M",
+        "fix": "The 'realistic' value of $65.0M is identical to 'today'. While honest, it suggests zero progress. Ensure the narrative explains that the 'realistic' stance is a deliberate choice to protect availability (Constraint C5) rather than a lack of ambition."
       }
     ],
     "dismissed_issues": [],
@@ -4095,19 +4306,27 @@
       "issues": [
         {
           "who": "partner",
-          "slide": "s3",
+          "slide": "s1",
           "severity": "major",
-          "target": "strategy",
-          "problem": "6 of 8 targets are not realistic",
-          "fix": "The slide title and view state that 6 of 8 targets are not realistic, but the evidence/table shows only 6 are 'UNREALISTIC' and 2 are 'STRETCH'. This equals 8 targets. However, the slide title implies a binary (Realistic vs Not Realistic), while the content introduces a third category (Stretch). Ali"
+          "target": "research",
+          "problem": "Projected benefits can reach $14.3M",
+          "fix": "Specify if $14.3M is a 'gross' or 'net' figure to ensure consistency with the $9.7M cumulative gain calculation (which subtracts the $4.6M investment)."
         },
         {
           "who": "partner",
           "slide": "s5",
-          "severity": "minor",
+          "severity": "major",
           "target": "research",
-          "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-          "fix": "The VIEW states a target of $4.0M, but the EVIDENCE shows a range of $2.7M-$5.4M. To comply with the rule 'Never call a target achievable without benchmark or client-data support', the VIEW should state the range or explicitly cite the $4.0M as the midpoint of the illustrative range to avoid present"
+          "problem": "Shrink reduction provides a $0.7M contribution",
+          "fix": "The evidence shows a range of $0.5M-$0.9M. The slide must state the specific source or logic for selecting the $0.7M midpoint to avoid presenting a range as a fixed fact."
+        },
+        {
+          "who": "partner",
+          "slide": "s15",
+          "severity": "minor",
+          "target": "strategy",
+          "problem": "Secure $2.1M funding",
+          "fix": "The ask in the executive summary (s1) is $4.6M. The ask in the final slide (s15) is $2.1M. Align the funding request to be consistent across the deck."
         }
       ],
       "error": null
@@ -4125,19 +4344,27 @@
       "issues": [
         {
           "who": "ceo",
-          "slide": "s3",
+          "slide": "s1",
           "severity": "major",
-          "target": "strategy",
-          "problem": "6 of 8 targets are not realistic",
-          "fix": "The slide correctly identifies the targets as 'unrealistic' based on evidence, but the CEO needs a clear 'Why' for the board. Explicitly state that the RFP targets were over-ambitious and the 'Realistic' column represents the achievable baseline to protect the 24-month payback and availability floor"
+          "target": "research",
+          "problem": "Projected benefits can reach $14.3M",
+          "fix": "The VIEW uses a 'reach' figure ($14.3M) which implies a best-case scenario, but the EVIDENCE shows this is the base figure used to calculate the $9.7M gain. To avoid board pushback on 'round' or 'optimistic' numbers, clarify if $14.3M is the conservative base or the ceiling."
         },
         {
           "who": "ceo",
           "slide": "s5",
-          "severity": "minor",
+          "severity": "major",
           "target": "research",
-          "problem": "ML forecasting and dynamic markdowns can target $4.0M",
-          "fix": "The evidence shows a range of $2.7M-$5.4M. To avoid 'round number' distrust, the VIEW should state 'target up to $4.0M' or use the midpoint to ensure the board doesn't see a flat $4.0M without context of the variance."
+          "problem": "Gross $9.1M less $0.7M overlap = $8.4M a year net",
+          "fix": "CFO concern: The VIEW claims an '$8.4M annual gross profit uplift'. The EVIDENCE shows this is a 'net' figure after deduplication. The VIEW must explicitly state this is the 'deduplicated' or 'net' uplift to ensure the $0.7M isn't double-counted in the P&L benefit."
+        },
+        {
+          "who": "ceo",
+          "slide": "s13",
+          "severity": "minor",
+          "target": "strategy",
+          "problem": "Average inventory: today $65.0M, target $48.8M, realistic about $65.0M",
+          "fix": "The 'realistic' value of $65.0M is identical to 'today'. While honest, it suggests zero progress. Ensure the narrative explains that the 'realistic' stance is a deliberate choice to protect availability (Constraint C5) rather than a lack of ambition."
         }
       ],
       "error": null

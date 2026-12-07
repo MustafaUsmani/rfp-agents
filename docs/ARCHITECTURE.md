@@ -99,6 +99,9 @@ Hand-off types in `handoffs.json`, in pipeline order:
   retried with back-off or `retry-after`; daily-quota errors fail fast instead of waiting.
 - Every prompt and raw reply is appended to `llm_trace.jsonl`.
 
+`OLLAMA_JSON_FORMAT=0` asks for JSON in the prompt instead of Ollama's grammar-constrained JSON mode, which hangs some
+models (gemma4); `OLLAMA_NUM_PREDICT` caps the reply length so a runaway generation cannot stall a run.
+
 ### 1.6 MCP layer (`mcp_templates/`)
 Three servers expose tools over mock JSON data (`data/*.json`); each record names a `suggested_source` for the real system.
 

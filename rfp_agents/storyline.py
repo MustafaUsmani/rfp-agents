@@ -331,11 +331,17 @@ def validate(ctx, raw):
         vk = [k for k in (v.get("kpis") or []) if k in kpi_ids]
         if v.get("kpis") and len(vk) != len(v["kpis"]):
             problems.append(f"slide {i}: visual kpis must be KPI ids from {sorted(kpi_ids)}")
-        if vt == "kpi_gap":
-            if not 2 <= len(vk) <= 5:
-                problems.append(f"slide {i}: kpi_gap needs 2-5 KPI ids")
-            elif len({kpi_ids[k]["unit"] for k in vk}) > 1:
-                problems.append(f"slide {i}: kpi_gap mixes units {sorted({kpi_ids[k]['unit'] for k in vk})}; pick KPIs with one unit")
+        if vt == "kpi_gap":                # small fixes the code can make itself: one unit per chart, 2-5 bars
+            units = {kpi_ids[k]["unit"] for k in vk}
+            if len(units) > 1:
+                keep = max(sorted(units), key=lambda u: sum(kpi_ids[k]["unit"] == u for k in vk))
+                notes.append(f"slide {i}: kpi_gap mixed units {sorted(units)}; kept the {keep} KPIs")
+                vk = [k for k in vk if kpi_ids[k]["unit"] == keep]
+            if len(vk) > 5:
+                notes.append(f"slide {i}: kpi_gap kept the first 5 KPIs"); vk = vk[:5]
+            if len(vk) < 2:
+                notes.append(f"slide {i}: kpi_gap needs 2-5 KPIs that share a unit; shown as kpi_table instead")
+                v["type"] = vt = "kpi_table"
         if vt == "benchmark_table" and not any(kpi_benchmarks(ctx, kpi_ids[k]["key"]) for k in (vk or kpi_ids)):
             problems.append(f"slide {i}: none of the chosen KPIs has a benchmark")
         v = {"type": v.get("type", "none")} | ({"kpis": vk} if vk else {})

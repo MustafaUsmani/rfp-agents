@@ -10,8 +10,12 @@ SYSTEM = ("You are a demanding reviewer. Judge ONLY what is written. Be concrete
           "Reply with ONE JSON object.")
 
 
-MATH_CLAIM = re.compile(r"(sum|sums|summing|adds? up|add up|subtotal|totals?|arithmetic|math|calculation)[^.]*\d"
-                        r"|\d[\d.]*\s*(?:\+\s*\d[\d.]*\s*){2,}|is \$?\d[\d.,]*\w*,? not \$?\d", re.I)
+MATH_CLAIM = re.compile(r"\b(sum|sums|summing|adds? up|add up|subtotal|totals?|arithmetic|math|calculation)\b[^.]*\d"
+                        r"|\d[\d.]*\s*(?:\+\s*\d[\d.]*\s*){2,}|\bis \$?\d[\d.,]*\w*,? not \$?\d", re.I)
+
+
+def _flat(t):
+    return re.sub(r"\s+", " ", str(t).lower()).strip()
 
 
 class LeadAgent:
@@ -114,9 +118,12 @@ JSON: {{"approve":true,"issues":[{{"slide":2,"severity":"major","problem":"...",
         partner, ceo = self._persona(ctx, "partner"), self._persona(ctx, "ceo")
         llm_issues = partner["issues"] + ceo["issues"]
         # code owns arithmetic: a critic's "does not add up" on a slide whose sums the code verified is dismissed, not gated
-        bad_math = {v["slide"] for v in det if v["rule"].startswith("arithmetic")}
-        dismissed = [] if None in bad_math else [i for i in llm_issues if MATH_CLAIM.search(i["problem"] + " " + i["fix"])
-                                                 and i["slide"] not in bad_math]
+        bad_math = {v["slide"] for v in det if v["rule"].startswith("arithmetic") and v["severity"] in ("blocker", "major")}
+        # only about text code wrote (table rows, facts); a claim about the model's own title or bullets stays open
+        model_text = {s["id"]: _flat(" ".join([s.get("title", "")] + s.get("left", []))) for s in ctx.slides}
+        dismissed = [] if None in bad_math else [
+            i for i in llm_issues if MATH_CLAIM.search(i["problem"] + " " + i["fix"]) and i["slide"] not in bad_math
+            and _flat(i["problem"])[:40] not in model_text.get(i["slide"], "")]
         llm_issues = [i for i in llm_issues if i not in dismissed]
         all_scores = [v for p in (partner, ceo) for v in p["scores"].values()]
         avg, lo = mean(all_scores), min(all_scores)

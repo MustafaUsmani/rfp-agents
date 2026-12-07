@@ -1,0 +1,117 @@
+{
+  "rfp": "inputs/rfp_revised.json",
+  "models": {
+    "research": "gemma4:12b",
+    "strategy": "gemma4:12b",
+    "lead": "gemma4:12b"
+  },
+  "provider": "ollama",
+  "gate_passed": false,
+  "rounds": 3,
+  "avg_score": 4.4,
+  "open_violations": [],
+  "open_llm_issues": [
+    {
+      "who": "partner",
+      "slide": "s1",
+      "severity": "major",
+      "target": "research",
+      "problem": "Projected benefits can reach $14.3M",
+      "fix": "Specify if $14.3M is a 'gross' or 'net' figure to ensure consistency with the $9.7M cumulative gain calculation (which subtracts the $4.6M investment)."
+    },
+    {
+      "who": "partner",
+      "slide": "s5",
+      "severity": "major",
+      "target": "research",
+      "problem": "Shrink reduction provides a $0.7M contribution",
+      "fix": "The evidence shows a range of $0.5M-$0.9M. The slide must state the specific source or logic for selecting the $0.7M midpoint to avoid presenting a range as a fixed fact."
+    },
+    {
+      "who": "partner",
+      "slide": "s15",
+      "severity": "minor",
+      "target": "strategy",
+      "problem": "Secure $2.1M funding",
+      "fix": "The ask in the executive summary (s1) is $4.6M. The ask in the final slide (s15) is $2.1M. Align the funding request to be consistent across the deck."
+    },
+    {
+      "who": "ceo",
+      "slide": "s1",
+      "severity": "major",
+      "target": "research",
+      "problem": "Projected benefits can reach $14.3M",
+      "fix": "The VIEW uses a 'reach' figure ($14.3M) which implies a best-case scenario, but the EVIDENCE shows this is the base figure used to calculate the $9.7M gain. To avoid board pushback on 'round' or 'optimistic' numbers, clarify if $14.3M is the conservative base or the ceiling."
+    },
+    {
+      "who": "ceo",
+      "slide": "s5",
+      "severity": "major",
+      "target": "research",
+      "problem": "Gross $9.1M less $0.7M overlap = $8.4M a year net",
+      "fix": "CFO concern: The VIEW claims an '$8.4M annual gross profit uplift'. The EVIDENCE shows this is a 'net' figure after deduplication. The VIEW must explicitly state this is the 'deduplicated' or 'net' uplift to ensure the $0.7M isn't double-counted in the P&L benefit."
+    },
+    {
+      "who": "ceo",
+      "slide": "s13",
+      "severity": "minor",
+      "target": "strategy",
+      "problem": "Average inventory: today $65.0M, target $48.8M, realistic about $65.0M",
+      "fix": "The 'realistic' value of $65.0M is identical to 'today'. While honest, it suggests zero progress. Ensure the narrative explains that the 'realistic' stance is a deliberate choice to protect availability (Constraint C5) rather than a lack of ambition."
+    }
+  ],
+  "escalated_to_human": [],
+  "slides": 15,
+  "storyline_source": "llm-revised",
+  "storyline": [
+    "s1 [none] Provide a one-page executive summary showing a $9.7M cumulative gain with a 15-month payback within the $5M cap.",
+    "s2 [benchmark_table] Validate the current state against industry benchmarks to identify the specific performance gaps in forecasting and availability.",
+    "s3 [kpi_table] Prove that current forecasting and wastage levels are the primary root causes of profit erosion.",
+    "s4 [kpi_table] Demonstrate how stockouts and poor supplier on-time delivery are currently driving lost sales.",
+    "s5 [lever_value] Show the specific funded levers that drive the $8.4M annual gross profit uplift.",
+    "s6 [none] Address the scope of pricing and promo effectiveness as part of the broader strategy.",
+    "s7 [cost_table] Detail the investment breakdown and confirm that all high-impact items are funded within the $5M cap.",
+    "s8 [cumulative_position] Prove the financial feasibility and payback period to the board.",
+    "s9 [constraint_table] Address the specific constraints regarding data, hardware, and system integrity.",
+    "s10 [none] Outline the technical and operational governance to ensure model accuracy and data integrity.",
+    "s11 [roadmap_table] Present the 3-year roadmap showing the path from data foundation to full-scale rollout.",
+    "s12 [none] Acknowledge risks and the specific mitigation strategies to protect availability and safety.",
+    "s13 [kpi_table] Show the current and target status for revenue and inventory levels.",
+    "s14 [none] Show the realistic gross margin targets for the board.",
+    "s15 [none] Secure approval for Year 1 funding and the realistic target set for the board."
+  ],
+  "invest_total_usd_m": 4.62,
+  "invest_cap_usd_m": 5.0,
+  "run_rate_net_gp_usd_m": 8.44,
+  "roi_x": 2.1,
+  "payback_month": 15,
+  "first_benefit_month": 4,
+  "descoped": [
+    "I4",
+    "I3",
+    "I5",
+    "I6"
+  ],
+  "kpi_verdicts": {
+    "revenue": "unrealistic",
+    "gross_margin": "unrealistic",
+    "wastage": "unrealistic",
+    "lost_sales": "unrealistic",
+    "inventory": "unrealistic",
+    "forecast_accuracy": "stretch",
+    "osa": "stretch",
+    "otif": "unrealistic"
+  },
+  "mcp_calls": 10,
+  "seconds": 245,
+  "ui_model": "gemma4:12b",
+  "ui_seconds": 79,
+  "ui_pdf": "deck_openui.pdf",
+  "ui_sources": {
+    "fallback": 1,
+    "llm": 5,
+    "llm+facts": 4,
+    "llm-retry1": 4,
+    "llm-retry2": 1
+  }
+}

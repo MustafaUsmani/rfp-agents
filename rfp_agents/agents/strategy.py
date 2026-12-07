@@ -55,7 +55,9 @@ def _rule_benchmarks(ctx, s):
 def _rule_realism(ctx, s):
     ks = _vis_kpis(ctx, s)
     by = {st: [k["name"] for k in ks if k["status"] == st] for st in ("achievable", "stretch", "unrealistic")}
-    title = f"{len(by['unrealistic'])} of {len(ks)} targets are not realistic in 3 years; {len(by['stretch'])} are stretch"
+    nu, ns = len(by["unrealistic"]), len(by["stretch"])
+    title = (f"{nu} of {len(ks)} targets {'is' if nu == 1 else 'are'} not realistic in 3 years; "
+             f"{ns} {'is' if ns == 1 else 'are'} stretch")
     left = []
     if by["unrealistic"]: left.append("Not realistic: " + ", ".join(by["unrealistic"]))
     if by["stretch"]: left.append("Stretch, at the top of the benchmark range: " + ", ".join(by["stretch"]))
