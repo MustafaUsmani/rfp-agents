@@ -1,0 +1,310 @@
+{
+  "_note": "MOCK lever and cost assumptions. pct = [low, p50, high]. Replace with figures from the client data diagnostic. \"scope\" names the RFP scope item (by key) a lever or cost item serves; the storyline planner uses it.",
+  "contingency_pct": 0.1,
+  "ramp": [
+    0.15,
+    0.55,
+    1.0
+  ],
+  "cost_phasing": [
+    0.45,
+    0.35,
+    0.2
+  ],
+  "overlap_waste_availability": 0.1,
+  "execution_haircut": 0.1,
+  "assumed_shrink_pct_of_revenue": 0.01,
+  "levers": [
+    {
+      "id": "L1",
+      "name": "Fresh waste reduction (ML forecast + dynamic markdown)",
+      "pnl_line": "waste_cost",
+      "kind": "cost_saving",
+      "basis": "wastage",
+      "pct": [
+        0.2,
+        0.3,
+        0.4
+      ],
+      "requires": [
+        "I2",
+        "I7"
+      ],
+      "ttfb_months": 4,
+      "benchmark_ids": [
+        "BM-2",
+        "BM-11"
+      ],
+      "scope": "waste_margin"
+    },
+    {
+      "id": "L2",
+      "name": "Lost-sales recovery (availability)",
+      "pnl_line": "gp_availability",
+      "kind": "revenue_gp",
+      "basis": "lost_sales",
+      "pct": [
+        0.3,
+        0.4,
+        0.5
+      ],
+      "requires": [
+        "I2"
+      ],
+      "ttfb_months": 6,
+      "benchmark_ids": [
+        "BM-3"
+      ],
+      "scope": "sales_growth"
+    },
+    {
+      "id": "L3",
+      "name": "Inventory reduction (cash release, not P&L)",
+      "pnl_line": "working_capital",
+      "kind": "cash",
+      "basis": "inventory",
+      "pct": [
+        0.1,
+        0.15,
+        0.2
+      ],
+      "requires": [
+        "I3"
+      ],
+      "ttfb_months": 9,
+      "benchmark_ids": [
+        "BM-4"
+      ],
+      "scope": "supply_demand"
+    },
+    {
+      "id": "L4",
+      "name": "Supplier on-time delivery (enabler, no $ attributed)",
+      "pnl_line": "enabler",
+      "kind": "enabler",
+      "basis": null,
+      "pct": [
+        0,
+        0,
+        0
+      ],
+      "requires": [
+        "I4"
+      ],
+      "ttfb_months": 12,
+      "benchmark_ids": [
+        "BM-6"
+      ],
+      "scope": "supply_demand"
+    },
+    {
+      "id": "L5",
+      "name": "Pricing and promo effectiveness",
+      "pnl_line": "gp_price_promo",
+      "kind": "gp",
+      "basis": "revenue",
+      "pct": [
+        0.003,
+        0.005,
+        0.007
+      ],
+      "requires": [
+        "I5"
+      ],
+      "ttfb_months": 9,
+      "benchmark_ids": [
+        "BM-7"
+      ],
+      "scope": "sales_growth"
+    },
+    {
+      "id": "L6",
+      "name": "Supplier terms and funding",
+      "pnl_line": "cogs_terms",
+      "kind": "cost_saving",
+      "basis": "cogs",
+      "pct": [
+        0.003,
+        0.0045,
+        0.006
+      ],
+      "requires": [
+        "I4"
+      ],
+      "ttfb_months": 12,
+      "benchmark_ids": [
+        "BM-8"
+      ],
+      "scope": "supply_demand"
+    },
+    {
+      "id": "L7",
+      "name": "Assortment optimisation",
+      "pnl_line": "gp_assortment",
+      "kind": "revenue_gp",
+      "basis": "revenue",
+      "pct": [
+        0.01,
+        0.015,
+        0.02
+      ],
+      "requires": [
+        "I1"
+      ],
+      "ttfb_months": 12,
+      "benchmark_ids": [
+        "BM-12"
+      ],
+      "scope": "sales_growth"
+    },
+    {
+      "id": "L8",
+      "name": "Shrink reduction",
+      "pnl_line": "shrink_cost",
+      "kind": "cost_saving",
+      "basis": "shrink",
+      "pct": [
+        0.1,
+        0.15,
+        0.2
+      ],
+      "requires": [
+        "I7"
+      ],
+      "ttfb_months": 5,
+      "benchmark_ids": [
+        "BM-9"
+      ],
+      "scope": "waste_margin"
+    }
+  ],
+  "kpi_pts": {
+    "forecast_accuracy": {
+      "pts": [
+        10,
+        15,
+        20
+      ],
+      "requires": [
+        "I2"
+      ],
+      "benchmark_ids": [
+        "BM-1"
+      ]
+    },
+    "osa": {
+      "pts": [
+        4,
+        6,
+        9
+      ],
+      "requires": [
+        "I2"
+      ],
+      "benchmark_ids": [
+        "BM-5"
+      ]
+    },
+    "otif": {
+      "pts": [
+        8,
+        12,
+        17
+      ],
+      "requires": [
+        "I4"
+      ],
+      "benchmark_ids": [
+        "BM-6"
+      ]
+    }
+  },
+  "costs": [
+    {
+      "id": "I1",
+      "name": "Data foundation and integration layer (reads from ERP/POS, no replacement)",
+      "usd_m": 1.5,
+      "priority": 1,
+      "hardware": false,
+      "scope": "data_ai"
+    },
+    {
+      "id": "I2",
+      "name": "Demand forecasting and replenishment models (fresh first)",
+      "usd_m": 1.4,
+      "priority": 1,
+      "hardware": false,
+      "scope": "data_ai"
+    },
+    {
+      "id": "I8",
+      "name": "Change management, training and PMO",
+      "usd_m": 0.9,
+      "priority": 1,
+      "hardware": false,
+      "scope": "business_case"
+    },
+    {
+      "id": "I7",
+      "name": "Waste and shrink analytics, store workflows",
+      "usd_m": 0.4,
+      "priority": 2,
+      "hardware": false,
+      "scope": "data_ai"
+    },
+    {
+      "id": "I3",
+      "name": "Inventory and DC network optimisation",
+      "usd_m": 0.9,
+      "priority": 3,
+      "hardware": false,
+      "scope": "supply_demand"
+    },
+    {
+      "id": "I4",
+      "name": "Supplier collaboration portal and OTIF scorecards",
+      "usd_m": 0.7,
+      "priority": 3,
+      "hardware": false,
+      "scope": "supply_demand"
+    },
+    {
+      "id": "I5",
+      "name": "Pricing, promo and markdown analytics",
+      "usd_m": 0.8,
+      "priority": 4,
+      "hardware": false,
+      "scope": "data_ai"
+    },
+    {
+      "id": "I6",
+      "name": "Store execution tooling (handhelds, shelf-gap alerts)",
+      "usd_m": 0.6,
+      "priority": 5,
+      "hardware": true,
+      "scope": "sales_growth"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Poor master and stock-record accuracy limits model quality",
+      "mitigation": "Start with top fresh SKUs and cleanest 30 stores; add data-quality scorecard"
+    },
+    {
+      "risk": "Over-aggressive stock cuts hurt availability",
+      "mitigation": "Availability floor at 88% baseline as a stop-the-line gate"
+    },
+    {
+      "risk": "Supplier maturity is uneven, so OTIF gains stall",
+      "mitigation": "Segment suppliers; collaborate with top 50 by volume first"
+    },
+    {
+      "risk": "Store adoption of new replenishment and markdown workflows is slow",
+      "mitigation": "Store champions, weekly adoption KPI, simple exception-based UX"
+    },
+    {
+      "risk": "Benchmarks are illustrative until verified",
+      "mitigation": "Verify against cited sources and client data in the first 6 weeks"
+    }
+  ]
+}

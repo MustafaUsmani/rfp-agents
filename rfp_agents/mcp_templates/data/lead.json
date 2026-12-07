@@ -1,0 +1,20 @@
+{
+  "_note": "MOCK lead / client-profile data. Real source: CRM account record, discovery notes, annual report, stakeholder map.",
+  "suggested_source": "CRM account record (Salesforce/HubSpot), discovery interview notes, annual report and investor deck",
+  "client_profile": {
+    "ceo_priorities": ["Protect availability and customer service", "Cash discipline: payback inside 24 months", "Numbers the board will not be able to pick apart"],
+    "ceo_red_lines": ["No big-bang IT programme", "No ERP or POS replacement", "No unqualified benchmark claims"],
+    "ceo_style": "Wants a one-page answer first, then detail; distrusts round numbers without a source",
+    "risk_appetite": "Low on availability and food safety, moderate on analytics pilots"
+  },
+  "stakeholders": [
+    {"role": "CFO", "cares_about": "No double counting; cash release shown separately from P&L benefit"},
+    {"role": "COO / Supply chain director", "cares_about": "Store and DC workload, supplier readiness"},
+    {"role": "Head of Fresh", "cares_about": "Waste vs availability trade-off, markdown rules"},
+    {"role": "CIO", "cares_about": "No replacement of ERP/POS; integration approach and data governance"}
+  ],
+  "partner_profile": {
+    "pet_peeves": ["Slides with three messages", "Targets presented as plans", "Hidden assumptions", "Vague next steps"],
+    "asks": ["What would make you wrong?", "Where is the data gap?", "Which target do we tell the CEO is not realistic?"]
+  }
+}

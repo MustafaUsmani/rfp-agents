@@ -1,0 +1,84 @@
+{
+  "rfp": "inputs/rfp.json",
+  "models": {
+    "research": "openai/gpt-oss-120b",
+    "strategy": "openai/gpt-oss-120b",
+    "lead": "openai/gpt-oss-120b"
+  },
+  "provider": "groq",
+  "gate_passed": false,
+  "rounds": 3,
+  "avg_score": 3.8,
+  "open_violations": [],
+  "open_llm_issues": [
+    {
+      "who": "partner",
+      "slide": "s12",
+      "severity": "major",
+      "target": "research",
+      "problem": "Assumption: Shrink assumed at 1% of revenue (not given in RFP)",
+      "fix": "Mark this as a data\u2011gap or provide a verifiable source; do not present as fact."
+    },
+    {
+      "who": "partner",
+      "slide": "s7",
+      "severity": "minor",
+      "target": "strategy",
+      "problem": "Quantify current ROI by comparing $1.4M forecasting investment to lost\u2011sales and waste impact",
+      "fix": "Add concrete next\u2011step owners, decision points and a timeline for ROI validation to make the slide actionable."
+    },
+    {
+      "who": "partner",
+      "slide": "s1",
+      "severity": "minor",
+      "target": "strategy",
+      "problem": "Slide contains three distinct messages (investment ask, ROI projection, and RFP\u2011target decision)",
+      "fix": "Consolidate to a single clear recommendation (e.g., approve $7.9M) and move ROI details and RFP\u2011target rationale to supporting slides."
+    },
+    {
+      "who": "ceo",
+      "slide": "s3",
+      "severity": "major",
+      "target": "strategy",
+      "problem": "Forecast accuracy: 65% vs 85-92% for leaders",
+      "fix": "Add disclaimer that benchmark figures are illustrative and not verified, or remove direct leader comparison."
+    },
+    {
+      "who": "ceo",
+      "slide": "s12",
+      "severity": "minor",
+      "target": "research",
+      "problem": "Assume shrink at 1% of revenue",
+      "fix": "Provide source for shrink rate or model it as a sensitivity scenario with justification."
+    },
+    {
+      "who": "ceo",
+      "slide": "s1",
+      "severity": "minor",
+      "target": "research",
+      "problem": "Target net benefit $12.8M vs $12.2M gross\u2011profit uplift",
+      "fix": "Reconcile net benefit with gross\u2011profit uplift and cash release, showing clear calculation."
+    }
+  ],
+  "escalated_to_human": [],
+  "slides": 13,
+  "invest_total_usd_m": 7.92,
+  "invest_cap_usd_m": 8.0,
+  "run_rate_net_gp_usd_m": 12.21,
+  "roi_x": 1.62,
+  "payback_month": 17,
+  "first_benefit_month": 4,
+  "descoped": [],
+  "kpi_verdicts": {
+    "revenue": "unrealistic",
+    "gross_margin": "unrealistic",
+    "wastage": "unrealistic",
+    "lost_sales": "unrealistic",
+    "inventory": "unrealistic",
+    "forecast_accuracy": "stretch",
+    "osa": "stretch",
+    "otif": "stretch"
+  },
+  "mcp_calls": 9,
+  "seconds": 786
+}

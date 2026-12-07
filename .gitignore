@@ -1,0 +1,24 @@
+.env
+__pycache__/
+*.pyc
+# Generated runs: keep versioned submissions (outputs/vN-model/), ignore scratch runs, logs and raw LLM traces
+outputs/*
+!outputs/.gitkeep
+!outputs/v*/
+outputs/**/*.log
+outputs/**/llm_trace.jsonl
+
+# Tooling and caches
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+.claude/
+.vscode/
+.idea/
+
+# OS and Office lock files (PowerPoint creates ~$deck.pptx while a deck is open)
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

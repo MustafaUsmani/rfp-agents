@@ -1,0 +1,93 @@
+{
+  "rfp": "inputs/rfp_revised.json",
+  "models": {
+    "research": "openai/gpt-oss-120b",
+    "strategy": "openai/gpt-oss-120b",
+    "lead": "openai/gpt-oss-120b"
+  },
+  "provider": "groq",
+  "gate_passed": false,
+  "rounds": 1,
+  "avg_score": 3.7,
+  "open_violations": [],
+  "open_llm_issues": [
+    {
+      "who": "partner",
+      "slide": "s2",
+      "severity": "blocker",
+      "target": "research",
+      "problem": "\"$8.44M versus $0.92M investment\" presented as a verified profit uplift",
+      "fix": "Flag the $8.4M uplift as an illustrative benchmark and add a source tag indicating it is mock data; do not present it as a confirmed ROI."
+    },
+    {
+      "who": "ceo",
+      "slide": "s2",
+      "severity": "major",
+      "target": "research",
+      "problem": "\"annual profit uplift $8.4M\"",
+      "fix": "Clarify that the $8.4M figure is a gross\u2011profit uplift range and show how the net benefit ($8.44M\u2011$0.92M) is derived; flag the range as illustrative and cite source."
+    },
+    {
+      "who": "ceo",
+      "slide": "s6",
+      "severity": "major",
+      "target": "research",
+      "problem": "\"Horizon trails leaders on 3 of 3 operational benchmarks\"",
+      "fix": "Add a disclaimer that the leader benchmarks are illustrative mock values and not verified; avoid presenting the gap as a proven fact."
+    },
+    {
+      "who": "ceo",
+      "slide": "s11",
+      "severity": "minor",
+      "target": "research",
+      "problem": "\"availability floor at today's level is a stop\u2011the\u2011line gate\"",
+      "fix": "Provide evidence (e.g., internal policy or pilot result) that the floor will be enforced; otherwise qualify the statement as an assumption."
+    }
+  ],
+  "escalated_to_human": [
+    "s2: \"$8.44M versus $0.92M investment\" presented as a verified profit uplift",
+    "s2: \"annual profit uplift $8.4M\"",
+    "s6: \"Horizon trails leaders on 3 of 3 operational benchmarks\""
+  ],
+  "slides": 13,
+  "storyline_source": "llm-revised",
+  "storyline": [
+    "s1 [none] Request $4.6M investment over 3 years (cap $5M)",
+    "s2 [benefit_vs_investment] Show projected gross\u2011profit uplift vs investment to prove >2\u00d7 ROI",
+    "s3 [cumulative_position] Demonstrate payback by month\u202f15 with first measurable benefit in month\u202f4",
+    "s4 [kpi_gap] Highlight forecast\u2011accuracy and on\u2011shelf\u2011availability gaps versus realistic targets",
+    "s5 [kpi_table] Present full KPI baseline, targets, realistic ranges and feasibility verdicts",
+    "s6 [benchmark_table] Benchmark Horizon\u2019s forecast accuracy and availability against best\u2011in\u2011class peers",
+    "s7 [none] Diagnose root causes of weak forecasts, excess waste and stockouts",
+    "s8 [lever_value] Quantify Year\u20113 gross\u2011profit impact of funded levers L1, L2, L7 and L8",
+    "s9 [none] Map scope to sales\u2011growth, supply\u2011demand, waste\u2011margin, data\u2011AI and business\u2011case levers",
+    "s10 [cost_table] Detail funded cost items and confirm total spend stays within $5M cap",
+    "s11 [constraint_table] Validate that every hard constraint is satisfied under the proposed plan",
+    "s12 [roadmap_table] Lay out phased roadmap, milestones and first measurable\u2011benefit timing",
+    "s13 [none] Obtain approval for Year\u20111 funding and executive sponsorship; adopt realistic targets"
+  ],
+  "invest_total_usd_m": 4.62,
+  "invest_cap_usd_m": 5.0,
+  "run_rate_net_gp_usd_m": 8.44,
+  "roi_x": 2.1,
+  "payback_month": 15,
+  "first_benefit_month": 4,
+  "descoped": [
+    "I4",
+    "I3",
+    "I5",
+    "I6"
+  ],
+  "kpi_verdicts": {
+    "revenue": "unrealistic",
+    "gross_margin": "unrealistic",
+    "wastage": "unrealistic",
+    "lost_sales": "unrealistic",
+    "inventory": "unrealistic",
+    "forecast_accuracy": "stretch",
+    "osa": "stretch",
+    "otif": "unrealistic"
+  },
+  "mcp_calls": 9,
+  "seconds": 394
+}

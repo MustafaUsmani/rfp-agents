@@ -1,0 +1,86 @@
+[
+  {
+    "round": 0,
+    "from": "lead",
+    "to": "research+strategy",
+    "type": "brief",
+    "summary": "house rules (6), red lines, CEO profile and gate policy loaded via MCP"
+  },
+  {
+    "round": 0,
+    "from": "research",
+    "to": "strategy",
+    "type": "evidence_pack",
+    "summary": "21 requirements, 31 evidence items, 3 root-cause hypotheses, value model (invest 4.62M)"
+  },
+  {
+    "round": 0,
+    "from": "strategy",
+    "to": "lead",
+    "type": "storyline",
+    "summary": "13 slides drafted (9 clean LLM drafts)"
+  },
+  {
+    "round": 1,
+    "from": "lead",
+    "to": "strategy",
+    "type": "critique",
+    "summary": "round 1: passed=False, avg=3.60, det_blockers/majors=0, llm_blockers=1"
+  },
+  {
+    "round": 1,
+    "from": "lead",
+    "to": "research",
+    "type": "challenge",
+    "summary": "1 evidence challenge(s)"
+  },
+  {
+    "round": 1,
+    "from": "lead",
+    "to": "strategy",
+    "type": "revision_request",
+    "summary": "slides ['s1', 's6']"
+  },
+  {
+    "round": 1,
+    "from": "strategy",
+    "to": "lead",
+    "type": "revised_storyline",
+    "summary": "revised ['s1', 's6']"
+  },
+  {
+    "round": 2,
+    "from": "lead",
+    "to": "strategy",
+    "type": "critique",
+    "summary": "round 2: passed=False, avg=3.70, det_blockers/majors=0, llm_blockers=3"
+  },
+  {
+    "round": 2,
+    "from": "lead",
+    "to": "research",
+    "type": "challenge",
+    "summary": "4 evidence challenge(s)"
+  },
+  {
+    "round": 2,
+    "from": "lead",
+    "to": "strategy",
+    "type": "revision_request",
+    "summary": "slides ['s6']"
+  },
+  {
+    "round": 2,
+    "from": "strategy",
+    "to": "lead",
+    "type": "revised_storyline",
+    "summary": "revised ['s6']"
+  },
+  {
+    "round": 3,
+    "from": "lead",
+    "to": "strategy",
+    "type": "critique",
+    "summary": "round 3: passed=False, avg=3.60, det_blockers/majors=0, llm_blockers=1"
+  }
+]

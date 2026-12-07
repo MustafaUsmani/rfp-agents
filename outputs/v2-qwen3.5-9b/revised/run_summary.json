@@ -1,0 +1,51 @@
+{
+  "rfp": "inputs/rfp_revised.json",
+  "models": {
+    "research": "qwen3.5:9b",
+    "strategy": "qwen3.5:9b",
+    "lead": "qwen3.5:9b"
+  },
+  "provider": "ollama",
+  "gate_passed": false,
+  "rounds": 1,
+  "avg_score": 4.5,
+  "open_violations": [],
+  "open_llm_issues": [
+    {
+      "who": "ceo",
+      "slide": "s3",
+      "severity": "major",
+      "target": "strategy",
+      "problem": "Slide presents '85-92%' forecast accuracy and '96-98%' availability as verified leader benchmarks without explicitly flagging them as illustrative mock values in the main text, violating the red line against unqualified benchmark claims.",
+      "fix": "Add explicit text to the VIEW or table header stating: 'Benchmark ranges are illustrative mock values pending verification; do not treat as Horizon results.'"
+    }
+  ],
+  "escalated_to_human": [
+    "s3: Slide presents '85-92%' forecast accuracy and '96-98%' availability as verified leader benchmarks without explicitly flagging them as illustrative mock values in the main text, violating the red line against unqualified benchmark claims."
+  ],
+  "slides": 13,
+  "invest_total_usd_m": 4.62,
+  "invest_cap_usd_m": 5.0,
+  "run_rate_net_gp_usd_m": 8.44,
+  "roi_x": 2.1,
+  "payback_month": 15,
+  "first_benefit_month": 4,
+  "descoped": [
+    "I4",
+    "I3",
+    "I5",
+    "I6"
+  ],
+  "kpi_verdicts": {
+    "revenue": "unrealistic",
+    "gross_margin": "unrealistic",
+    "wastage": "unrealistic",
+    "lost_sales": "unrealistic",
+    "inventory": "unrealistic",
+    "forecast_accuracy": "stretch",
+    "osa": "stretch",
+    "otif": "unrealistic"
+  },
+  "mcp_calls": 9,
+  "seconds": 206
+}

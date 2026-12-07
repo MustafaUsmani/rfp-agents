@@ -1,0 +1,2657 @@
+{
+  "rfp": {
+    "client": "Horizon Retail Group (fictional)",
+    "summary": "Grocery retailer, 150 stores, 4 DCs, 25,000 SKUs, 450 suppliers. Weak forecasts, stockouts and waste are eroding profit.",
+    "profile": {
+      "stores": 150,
+      "dcs": 4,
+      "skus": 25000,
+      "suppliers": 450
+    },
+    "horizon_years": 3,
+    "kpis": [
+      {
+        "id": "K1",
+        "key": "revenue",
+        "name": "Annual revenue",
+        "unit": "$M",
+        "today": 500,
+        "target": 575,
+        "lower_is_better": false
+      },
+      {
+        "id": "K2",
+        "key": "gross_margin",
+        "name": "Gross margin",
+        "unit": "%",
+        "today": 25,
+        "target": 30,
+        "lower_is_better": false
+      },
+      {
+        "id": "K3",
+        "key": "wastage",
+        "name": "Product wastage",
+        "unit": "$M",
+        "today": 15,
+        "target": 7.5,
+        "lower_is_better": true
+      },
+      {
+        "id": "K4",
+        "key": "lost_sales",
+        "name": "Lost sales (stockouts)",
+        "unit": "$M",
+        "today": 30,
+        "target": 12,
+        "lower_is_better": true
+      },
+      {
+        "id": "K5",
+        "key": "inventory",
+        "name": "Average inventory",
+        "unit": "$M",
+        "today": 65,
+        "target": 48.75,
+        "lower_is_better": true
+      },
+      {
+        "id": "K6",
+        "key": "forecast_accuracy",
+        "name": "Forecast accuracy",
+        "unit": "%",
+        "today": 65,
+        "target": 85,
+        "lower_is_better": false
+      },
+      {
+        "id": "K7",
+        "key": "osa",
+        "name": "On-shelf availability",
+        "unit": "%",
+        "today": 88,
+        "target": 97,
+        "lower_is_better": false
+      },
+      {
+        "id": "K8",
+        "key": "otif",
+        "name": "Supplier on-time delivery",
+        "unit": "%",
+        "today": 78,
+        "target": 95,
+        "lower_is_better": false
+      }
+    ],
+    "scope": [
+      {
+        "id": "S1",
+        "key": "diagnostic",
+        "name": "Diagnostic",
+        "text": "Root causes, verified global benchmarks"
+      },
+      {
+        "id": "S2",
+        "key": "sales_growth",
+        "name": "Sales growth",
+        "text": "Availability, assortment, pricing, promos"
+      },
+      {
+        "id": "S3",
+        "key": "supply_demand",
+        "name": "Supply & demand",
+        "text": "Forecasting, replenishment, suppliers"
+      },
+      {
+        "id": "S4",
+        "key": "waste_margin",
+        "name": "Waste & margin",
+        "text": "Expiry, spoilage, overstock, shrinkage"
+      },
+      {
+        "id": "S5",
+        "key": "data_ai",
+        "name": "Data & AI",
+        "text": "Models, optimisation, integration, governance"
+      },
+      {
+        "id": "S6",
+        "key": "business_case",
+        "name": "Business case",
+        "text": "Benefits, costs, ROI, risks, roadmap"
+      }
+    ],
+    "constraints": [
+      {
+        "id": "C1",
+        "check": "max_investment",
+        "text": "Total investment <= $8M over three years",
+        "max_investment_usd_m": 8.0
+      },
+      {
+        "id": "C2",
+        "check": "benefit_window",
+        "text": "Measurable benefits within six months",
+        "benefits_within_months": 6
+      },
+      {
+        "id": "C3",
+        "check": "no_replacement",
+        "text": "No ERP or POS replacement"
+      },
+      {
+        "id": "C4",
+        "check": "data_maturity",
+        "text": "Uneven data and supplier maturity"
+      },
+      {
+        "id": "C5",
+        "check": "no_harm",
+        "text": "No harm to availability, food safety or service"
+      },
+      {
+        "id": "C6",
+        "check": "no_double_count",
+        "text": "No double-counting of financial benefits"
+      }
+    ],
+    "deliverable": {
+      "min_slides": 10,
+      "max_slides": 15,
+      "aspect": "16:9",
+      "columns": 2
+    }
+  },
+  "requirements": [
+    {
+      "id": "K1",
+      "type": "kpi",
+      "text": "Annual revenue: 500$M to 575$M"
+    },
+    {
+      "id": "K2",
+      "type": "kpi",
+      "text": "Gross margin: 25% to 30%"
+    },
+    {
+      "id": "K3",
+      "type": "kpi",
+      "text": "Product wastage: 15$M to 7.5$M"
+    },
+    {
+      "id": "K4",
+      "type": "kpi",
+      "text": "Lost sales (stockouts): 30$M to 12$M"
+    },
+    {
+      "id": "K5",
+      "type": "kpi",
+      "text": "Average inventory: 65$M to 48.75$M"
+    },
+    {
+      "id": "K6",
+      "type": "kpi",
+      "text": "Forecast accuracy: 65% to 85%"
+    },
+    {
+      "id": "K7",
+      "type": "kpi",
+      "text": "On-shelf availability: 88% to 97%"
+    },
+    {
+      "id": "K8",
+      "type": "kpi",
+      "text": "Supplier on-time delivery: 78% to 95%"
+    },
+    {
+      "id": "S1",
+      "type": "scope",
+      "text": "Diagnostic: Root causes, verified global benchmarks"
+    },
+    {
+      "id": "S2",
+      "type": "scope",
+      "text": "Sales growth: Availability, assortment, pricing, promos"
+    },
+    {
+      "id": "S3",
+      "type": "scope",
+      "text": "Supply & demand: Forecasting, replenishment, suppliers"
+    },
+    {
+      "id": "S4",
+      "type": "scope",
+      "text": "Waste & margin: Expiry, spoilage, overstock, shrinkage"
+    },
+    {
+      "id": "S5",
+      "type": "scope",
+      "text": "Data & AI: Models, optimisation, integration, governance"
+    },
+    {
+      "id": "S6",
+      "type": "scope",
+      "text": "Business case: Benefits, costs, ROI, risks, roadmap"
+    },
+    {
+      "id": "C1",
+      "type": "constraint",
+      "text": "Total investment <= $8M over three years"
+    },
+    {
+      "id": "C2",
+      "type": "constraint",
+      "text": "Measurable benefits within six months"
+    },
+    {
+      "id": "C3",
+      "type": "constraint",
+      "text": "No ERP or POS replacement"
+    },
+    {
+      "id": "C4",
+      "type": "constraint",
+      "text": "Uneven data and supplier maturity"
+    },
+    {
+      "id": "C5",
+      "type": "constraint",
+      "text": "No harm to availability, food safety or service"
+    },
+    {
+      "id": "C6",
+      "type": "constraint",
+      "text": "No double-counting of financial benefits"
+    }
+  ],
+  "evidence": {
+    "RFP-K1": {
+      "id": "RFP-K1",
+      "claim": "Annual revenue today 500$M, target 575$M",
+      "source": "Client RFP",
+      "verified": true,
+      "mock": false,
+      "kind": "client_data",
+      "suggested_source": ""
+    },
+    "RFP-K2": {
+      "id": "RFP-K2",
+      "claim": "Gross margin today 25%, target 30%",
+      "source": "Client RFP",
+      "verified": true,
+      "mock": false,
+      "kind": "client_data",
+      "suggested_source": ""
+    },
+    "RFP-K3": {
+      "id": "RFP-K3",
+      "claim": "Product wastage today 15$M, target 7.5$M",
+      "source": "Client RFP",
+      "verified": true,
+      "mock": false,
+      "kind": "client_data",
+      "suggested_source": ""
+    },
+    "RFP-K4": {
+      "id": "RFP-K4",
+      "claim": "Lost sales (stockouts) today 30$M, target 12$M",
+      "source": "Client RFP",
+      "verified": true,
+      "mock": false,
+      "kind": "client_data",
+      "suggested_source": ""
+    },
+    "RFP-K5": {
+      "id": "RFP-K5",
+      "claim": "Average inventory today 65$M, target 48.75$M",
+      "source": "Client RFP",
+      "verified": true,
+      "mock": false,
+      "kind": "client_data",
+      "suggested_source": ""
+    },
+    "RFP-K6": {
+      "id": "RFP-K6",
+      "claim": "Forecast accuracy today 65%, target 85%",
+      "source": "Client RFP",
+      "verified": true,
+      "mock": false,
+      "kind": "client_data",
+      "suggested_source": ""
+    },
+    "RFP-K7": {
+      "id": "RFP-K7",
+      "claim": "On-shelf availability today 88%, target 97%",
+      "source": "Client RFP",
+      "verified": true,
+      "mock": false,
+      "kind": "client_data",
+      "suggested_source": ""
+    },
+    "RFP-K8": {
+      "id": "RFP-K8",
+      "claim": "Supplier on-time delivery today 78%, target 95%",
+      "source": "Client RFP",
+      "verified": true,
+      "mock": false,
+      "kind": "client_data",
+      "suggested_source": ""
+    },
+    "BM-1": {
+      "id": "BM-1",
+      "claim": "Grocery leaders reach 85-92% forecast accuracy on fresh vs ~65-75% for laggards",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "Analyst studies (Gartner/IHL), retailer investor decks, academic M5-style forecasting benchmarks",
+      "metric": "forecast_accuracy",
+      "low": 85,
+      "high": 92,
+      "unit": "%"
+    },
+    "BM-2": {
+      "id": "BM-2",
+      "claim": "ML fresh forecasting plus dynamic markdown cuts food waste by 20-40%",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "WRAP / Champions 12.3 food-waste reports, retailer sustainability reports",
+      "metric": "waste_reduction",
+      "low": 20,
+      "high": 40,
+      "unit": "%"
+    },
+    "BM-3": {
+      "id": "BM-3",
+      "claim": "Availability programmes recover 30-50% of stockout lost sales",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "ECR out-of-stock studies, IHL Group retail out-of-stock research",
+      "metric": "lost_sales_recovery",
+      "low": 30,
+      "high": 50,
+      "unit": "%"
+    },
+    "BM-4": {
+      "id": "BM-4",
+      "claim": "Inventory optimisation releases 10-20% of stock while holding availability",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "APQC / Gartner supply chain benchmarks",
+      "metric": "inventory_reduction",
+      "low": 10,
+      "high": 20,
+      "unit": "%"
+    },
+    "BM-5": {
+      "id": "BM-5",
+      "claim": "Best-in-class grocers sustain 96-98% on-shelf availability; typical gains from a programme are 4-9 pts",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "ECR OSA research, retailer annual reports",
+      "metric": "on_shelf_availability",
+      "low": 96,
+      "high": 98,
+      "unit": "%"
+    },
+    "BM-6": {
+      "id": "BM-6",
+      "claim": "Best-in-class supplier on-time delivery is 92-96%; programmes typically add 8-17 pts from low-80s",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "GS1 / supplier scorecard benchmarks, ECR collaboration studies",
+      "metric": "supplier_otif",
+      "low": 92,
+      "high": 96,
+      "unit": "%"
+    },
+    "BM-7": {
+      "id": "BM-7",
+      "claim": "Pricing and promo analytics add 0.3-0.7% of revenue in gross profit",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "Consulting practice benchmarks, vendor case studies (treat as vendor-biased)",
+      "metric": "pricing_promo_uplift",
+      "low": 0.3,
+      "high": 0.7,
+      "unit": "% of revenue"
+    },
+    "BM-8": {
+      "id": "BM-8",
+      "claim": "Fact-based supplier negotiation and funding adds 0.3-0.6% of COGS",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "Procurement benchmarking firms, internal contract analytics",
+      "metric": "supplier_terms",
+      "low": 0.3,
+      "high": 0.6,
+      "unit": "% of COGS"
+    },
+    "BM-9": {
+      "id": "BM-9",
+      "claim": "Shrink analytics and store workflows cut shrink by 10-20%",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "ECR Retail Loss Group, NRF security survey",
+      "metric": "shrink_reduction",
+      "low": 10,
+      "high": 20,
+      "unit": "%"
+    },
+    "BM-10": {
+      "id": "BM-10",
+      "claim": "Analytics-led grocery programmes deliver +1.0 to +2.5 pts gross margin over three years",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "Published retailer case studies, consulting practice benchmarks",
+      "metric": "gross_margin_gain",
+      "low": 1.0,
+      "high": 2.5,
+      "unit": "pts"
+    },
+    "BM-11": {
+      "id": "BM-11",
+      "claim": "Fresh-waste and markdown pilots show measurable benefit in 3-5 months",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "Pilot reports from comparable grocers, vendor reference calls",
+      "metric": "time_to_first_benefit",
+      "low": 3,
+      "high": 5,
+      "unit": "months"
+    },
+    "BM-12": {
+      "id": "BM-12",
+      "claim": "Availability and assortment programmes typically explain 2-6% revenue uplift; the rest of growth is market, inflation and footprint",
+      "source": "mock:benchmarks MCP",
+      "verified": false,
+      "mock": true,
+      "kind": "benchmark",
+      "suggested_source": "Retailer like-for-like disclosures, market data (Kantar/NielsenIQ)",
+      "metric": "revenue_attributable",
+      "low": 2,
+      "high": 6,
+      "unit": "%"
+    },
+    "MODEL-L1": {
+      "id": "MODEL-L1",
+      "claim": "Fresh waste reduction (ML forecast + dynamic markdown) (funded=True)",
+      "source": "value_model (benchmark x client baseline)",
+      "verified": false,
+      "mock": false,
+      "kind": "model",
+      "suggested_source": ""
+    },
+    "MODEL-L2": {
+      "id": "MODEL-L2",
+      "claim": "Lost-sales recovery (availability) (funded=True)",
+      "source": "value_model (benchmark x client baseline)",
+      "verified": false,
+      "mock": false,
+      "kind": "model",
+      "suggested_source": ""
+    },
+    "MODEL-L3": {
+      "id": "MODEL-L3",
+      "claim": "Inventory reduction (cash release, not P&L) (funded=True)",
+      "source": "value_model (benchmark x client baseline)",
+      "verified": false,
+      "mock": false,
+      "kind": "model",
+      "suggested_source": ""
+    },
+    "MODEL-L4": {
+      "id": "MODEL-L4",
+      "claim": "Supplier on-time delivery (enabler, no $ attributed) (funded=True)",
+      "source": "value_model (benchmark x client baseline)",
+      "verified": false,
+      "mock": false,
+      "kind": "model",
+      "suggested_source": ""
+    },
+    "MODEL-L5": {
+      "id": "MODEL-L5",
+      "claim": "Pricing and promo effectiveness (funded=True)",
+      "source": "value_model (benchmark x client baseline)",
+      "verified": false,
+      "mock": false,
+      "kind": "model",
+      "suggested_source": ""
+    },
+    "MODEL-L6": {
+      "id": "MODEL-L6",
+      "claim": "Supplier terms and funding (funded=True)",
+      "source": "value_model (benchmark x client baseline)",
+      "verified": false,
+      "mock": false,
+      "kind": "model",
+      "suggested_source": ""
+    },
+    "MODEL-L7": {
+      "id": "MODEL-L7",
+      "claim": "Assortment optimisation (funded=True)",
+      "source": "value_model (benchmark x client baseline)",
+      "verified": false,
+      "mock": false,
+      "kind": "model",
+      "suggested_source": ""
+    },
+    "MODEL-L8": {
+      "id": "MODEL-L8",
+      "claim": "Shrink reduction (funded=True)",
+      "source": "value_model (benchmark x client baseline)",
+      "verified": false,
+      "mock": false,
+      "kind": "model",
+      "suggested_source": ""
+    },
+    "MODEL-COST": {
+      "id": "MODEL-COST",
+      "claim": "Investment scoping, ramp and phasing",
+      "source": "value_model",
+      "verified": false,
+      "mock": false,
+      "kind": "model",
+      "suggested_source": ""
+    },
+    "MODEL-ROI": {
+      "id": "MODEL-ROI",
+      "claim": "Benefit, overlap and ROI calculation",
+      "source": "value_model",
+      "verified": false,
+      "mock": false,
+      "kind": "model",
+      "suggested_source": ""
+    },
+    "MODEL-KPI": {
+      "id": "MODEL-KPI",
+      "claim": "Realistic KPI outcomes vs RFP targets",
+      "source": "value_model",
+      "verified": false,
+      "mock": false,
+      "kind": "model",
+      "suggested_source": ""
+    }
+  },
+  "issue_tree": [
+    {
+      "scope_id": "S1",
+      "questions": [
+        "What is the current correlation between forecast error variance (derived from K6=65%) and specific SKU-level stockout frequency across the 150 stores, and does this exceed the global benchmark threshold for acceptable service levels?",
+        "Is the discrepancy between supplier on-time delivery (K8=78%) and internal inventory availability (K7=88%) caused by DC-level receiving bottlenecks or upstream supply chain volatility, verified against the 4 DC throughput data?"
+      ]
+    },
+    {
+      "scope_id": "S2",
+      "questions": [
+        "What is the marginal revenue lift per percentage point increase in on-shelf availability (K7) for the top 25% SKUs driving K1 revenue growth, excluding promotional periods?",
+        "Does the current assortment mix at the store level align with local demand elasticity curves, or is the gap between K1 target (575M) and current revenue driven by systematic under-supply of high-margin items rather than pricing strategy?"
+      ]
+    },
+    {
+      "scope_id": "S3",
+      "questions": [
+        "What is the specific forecast bias (over/under-forecast) for seasonal vs. non-seasonal SKUs that contributes to the 20% gap between K6 current (65%) and target (85%) accuracy?",
+        "Does the current replenishment logic utilize real-time sales velocity data from all 150 stores, or is it relying on static safety stock parameters that fail to account for the volatility required to achieve K4 reduction (30M->12M)?"
+      ]
+    },
+    {
+      "scope_id": "S4",
+      "questions": [
+        "What percentage of the current 15M product wastage (K3) is attributable to overstocking due to poor forecast accuracy versus shelf-life expiration, and which SKU categories drive this cost?",
+        "Is the reduction in average inventory (K5: 65->48.75M) achievable without triggering a cascade of stockouts that would negate the gross margin improvement (K2: 25->30%)?"
+      ]
+    },
+    {
+      "scope_id": "S5",
+      "questions": [
+        "What is the data latency between point-of-sale transactions and DC replenishment orders, and does this lag prevent the integration of AI models required to close the gap between K6 current and target?",
+        "Does the existing data governance framework support the granularity needed to isolate root causes of supplier on-time delivery failures (K8) at the individual supplier level across the 450 suppliers?"
+      ]
+    },
+    {
+      "scope_id": "S6",
+      "questions": [
+        "What is the total cost of ownership for implementing advanced forecasting and replenishment systems versus the projected savings from reducing K3 (waste) and K4 (lost sales), calculated over a 3-year horizon?",
+        "Does the proposed roadmap to achieve K7=97% availability introduce operational risks that could increase shrinkage or labor costs beyond the margin gains captured in K2?"
+      ]
+    }
+  ],
+  "root_causes": [
+    {
+      "area": "forecasting",
+      "cause": "Current forecasting models fail to capture fresh product volatility, resulting in accuracy significantly below industry leaders.",
+      "evidence_ids": [
+        "RFP-K6",
+        "BM-1"
+      ],
+      "confidence": "high",
+      "validate": "Compare current 65% accuracy against the 85-92% benchmark for leaders using fresh-specific ML models."
+    },
+    {
+      "area": "inventory_management",
+      "cause": "Static inventory policies hold excessive stock (65M) while failing to prevent stockouts, indicating poor demand-supply alignment.",
+      "evidence_ids": [
+        "RFP-K4",
+        "RFP-K5",
+        "BM-4"
+      ],
+      "confidence": "high",
+      "validate": "Run inventory optimization simulations to quantify the 10-20% stock release potential without dropping availability."
+    },
+    {
+      "area": "supply_chain_coordination",
+      "cause": "Supplier on-time delivery (78%) is insufficient to support current sales velocity, causing preventable lost sales.",
+      "evidence_ids": [
+        "RFP-K4",
+        "RFP-K8",
+        "BM-6"
+      ],
+      "confidence": "high",
+      "validate": "Model the impact of improving supplier OTD from 78% to the 92-96% best-in-class range on stockout reduction."
+    },
+    {
+      "area": "waste_reduction_strategy",
+      "cause": "Absence of dynamic markdown strategies allows fresh waste to remain at 15M instead of targeting 7.5M.",
+      "evidence_ids": [
+        "RFP-K3",
+        "BM-2"
+      ],
+      "confidence": "medium",
+      "validate": "Pilot ML-driven markdowns on a subset of SKUs to verify if waste reduction aligns with the 20-40% benchmark."
+    }
+  ],
+  "model": {
+    "levers": [
+      {
+        "id": "L1",
+        "name": "Fresh waste reduction (ML forecast + dynamic markdown)",
+        "pnl_line": "waste_cost",
+        "kind": "cost_saving",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 4.05,
+        "cash": 0.0,
+        "phys": 4.05,
+        "ttfb_months": 4,
+        "benchmark_ids": [
+          "BM-2",
+          "BM-11"
+        ],
+        "requires": [
+          "I2",
+          "I7"
+        ]
+      },
+      {
+        "id": "L2",
+        "name": "Lost-sales recovery (availability)",
+        "pnl_line": "gp_availability",
+        "kind": "revenue_gp",
+        "funded": true,
+        "revenue": 10.8,
+        "gp": 2.7,
+        "cash": 0.0,
+        "phys": 10.8,
+        "ttfb_months": 6,
+        "benchmark_ids": [
+          "BM-3"
+        ],
+        "requires": [
+          "I2"
+        ]
+      },
+      {
+        "id": "L3",
+        "name": "Inventory reduction (cash release, not P&L)",
+        "pnl_line": "working_capital",
+        "kind": "cash",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 0.0,
+        "cash": 8.775,
+        "phys": 8.775,
+        "ttfb_months": 9,
+        "benchmark_ids": [
+          "BM-4"
+        ],
+        "requires": [
+          "I3"
+        ]
+      },
+      {
+        "id": "L4",
+        "name": "Supplier on-time delivery (enabler, no $ attributed)",
+        "pnl_line": "enabler",
+        "kind": "enabler",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 0.0,
+        "cash": 0.0,
+        "phys": 0.0,
+        "ttfb_months": 12,
+        "benchmark_ids": [
+          "BM-6"
+        ],
+        "requires": [
+          "I4"
+        ]
+      },
+      {
+        "id": "L5",
+        "name": "Pricing and promo effectiveness",
+        "pnl_line": "gp_price_promo",
+        "kind": "gp",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 2.25,
+        "cash": 0.0,
+        "phys": 0.0,
+        "ttfb_months": 9,
+        "benchmark_ids": [
+          "BM-7"
+        ],
+        "requires": [
+          "I5"
+        ]
+      },
+      {
+        "id": "L6",
+        "name": "Supplier terms and funding",
+        "pnl_line": "cogs_terms",
+        "kind": "cost_saving",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 1.5187499999999998,
+        "cash": 0.0,
+        "phys": 1.5187499999999998,
+        "ttfb_months": 12,
+        "benchmark_ids": [
+          "BM-8"
+        ],
+        "requires": [
+          "I4"
+        ]
+      },
+      {
+        "id": "L7",
+        "name": "Assortment optimisation",
+        "pnl_line": "gp_assortment",
+        "kind": "revenue_gp",
+        "funded": true,
+        "revenue": 6.75,
+        "gp": 1.6875,
+        "cash": 0.0,
+        "phys": 6.75,
+        "ttfb_months": 12,
+        "benchmark_ids": [
+          "BM-12"
+        ],
+        "requires": [
+          "I1"
+        ]
+      },
+      {
+        "id": "L8",
+        "name": "Shrink reduction",
+        "pnl_line": "shrink_cost",
+        "kind": "cost_saving",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 0.675,
+        "cash": 0.0,
+        "phys": 0.675,
+        "ttfb_months": 5,
+        "benchmark_ids": [
+          "BM-9"
+        ],
+        "requires": [
+          "I7"
+        ]
+      }
+    ],
+    "levers_low": [
+      {
+        "id": "L1",
+        "name": "Fresh waste reduction (ML forecast + dynamic markdown)",
+        "pnl_line": "waste_cost",
+        "kind": "cost_saving",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 2.7,
+        "cash": 0.0,
+        "phys": 2.7,
+        "ttfb_months": 4,
+        "benchmark_ids": [
+          "BM-2",
+          "BM-11"
+        ],
+        "requires": [
+          "I2",
+          "I7"
+        ]
+      },
+      {
+        "id": "L2",
+        "name": "Lost-sales recovery (availability)",
+        "pnl_line": "gp_availability",
+        "kind": "revenue_gp",
+        "funded": true,
+        "revenue": 8.1,
+        "gp": 2.025,
+        "cash": 0.0,
+        "phys": 8.1,
+        "ttfb_months": 6,
+        "benchmark_ids": [
+          "BM-3"
+        ],
+        "requires": [
+          "I2"
+        ]
+      },
+      {
+        "id": "L3",
+        "name": "Inventory reduction (cash release, not P&L)",
+        "pnl_line": "working_capital",
+        "kind": "cash",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 0.0,
+        "cash": 5.8500000000000005,
+        "phys": 5.8500000000000005,
+        "ttfb_months": 9,
+        "benchmark_ids": [
+          "BM-4"
+        ],
+        "requires": [
+          "I3"
+        ]
+      },
+      {
+        "id": "L4",
+        "name": "Supplier on-time delivery (enabler, no $ attributed)",
+        "pnl_line": "enabler",
+        "kind": "enabler",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 0.0,
+        "cash": 0.0,
+        "phys": 0.0,
+        "ttfb_months": 12,
+        "benchmark_ids": [
+          "BM-6"
+        ],
+        "requires": [
+          "I4"
+        ]
+      },
+      {
+        "id": "L5",
+        "name": "Pricing and promo effectiveness",
+        "pnl_line": "gp_price_promo",
+        "kind": "gp",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 1.35,
+        "cash": 0.0,
+        "phys": 0.0,
+        "ttfb_months": 9,
+        "benchmark_ids": [
+          "BM-7"
+        ],
+        "requires": [
+          "I5"
+        ]
+      },
+      {
+        "id": "L6",
+        "name": "Supplier terms and funding",
+        "pnl_line": "cogs_terms",
+        "kind": "cost_saving",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 1.0125,
+        "cash": 0.0,
+        "phys": 1.0125,
+        "ttfb_months": 12,
+        "benchmark_ids": [
+          "BM-8"
+        ],
+        "requires": [
+          "I4"
+        ]
+      },
+      {
+        "id": "L7",
+        "name": "Assortment optimisation",
+        "pnl_line": "gp_assortment",
+        "kind": "revenue_gp",
+        "funded": true,
+        "revenue": 4.5,
+        "gp": 1.125,
+        "cash": 0.0,
+        "phys": 4.5,
+        "ttfb_months": 12,
+        "benchmark_ids": [
+          "BM-12"
+        ],
+        "requires": [
+          "I1"
+        ]
+      },
+      {
+        "id": "L8",
+        "name": "Shrink reduction",
+        "pnl_line": "shrink_cost",
+        "kind": "cost_saving",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 0.45,
+        "cash": 0.0,
+        "phys": 0.45,
+        "ttfb_months": 5,
+        "benchmark_ids": [
+          "BM-9"
+        ],
+        "requires": [
+          "I7"
+        ]
+      }
+    ],
+    "levers_high": [
+      {
+        "id": "L1",
+        "name": "Fresh waste reduction (ML forecast + dynamic markdown)",
+        "pnl_line": "waste_cost",
+        "kind": "cost_saving",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 5.4,
+        "cash": 0.0,
+        "phys": 5.4,
+        "ttfb_months": 4,
+        "benchmark_ids": [
+          "BM-2",
+          "BM-11"
+        ],
+        "requires": [
+          "I2",
+          "I7"
+        ]
+      },
+      {
+        "id": "L2",
+        "name": "Lost-sales recovery (availability)",
+        "pnl_line": "gp_availability",
+        "kind": "revenue_gp",
+        "funded": true,
+        "revenue": 13.5,
+        "gp": 3.375,
+        "cash": 0.0,
+        "phys": 13.5,
+        "ttfb_months": 6,
+        "benchmark_ids": [
+          "BM-3"
+        ],
+        "requires": [
+          "I2"
+        ]
+      },
+      {
+        "id": "L3",
+        "name": "Inventory reduction (cash release, not P&L)",
+        "pnl_line": "working_capital",
+        "kind": "cash",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 0.0,
+        "cash": 11.700000000000001,
+        "phys": 11.700000000000001,
+        "ttfb_months": 9,
+        "benchmark_ids": [
+          "BM-4"
+        ],
+        "requires": [
+          "I3"
+        ]
+      },
+      {
+        "id": "L4",
+        "name": "Supplier on-time delivery (enabler, no $ attributed)",
+        "pnl_line": "enabler",
+        "kind": "enabler",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 0.0,
+        "cash": 0.0,
+        "phys": 0.0,
+        "ttfb_months": 12,
+        "benchmark_ids": [
+          "BM-6"
+        ],
+        "requires": [
+          "I4"
+        ]
+      },
+      {
+        "id": "L5",
+        "name": "Pricing and promo effectiveness",
+        "pnl_line": "gp_price_promo",
+        "kind": "gp",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 3.15,
+        "cash": 0.0,
+        "phys": 0.0,
+        "ttfb_months": 9,
+        "benchmark_ids": [
+          "BM-7"
+        ],
+        "requires": [
+          "I5"
+        ]
+      },
+      {
+        "id": "L6",
+        "name": "Supplier terms and funding",
+        "pnl_line": "cogs_terms",
+        "kind": "cost_saving",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 2.025,
+        "cash": 0.0,
+        "phys": 2.025,
+        "ttfb_months": 12,
+        "benchmark_ids": [
+          "BM-8"
+        ],
+        "requires": [
+          "I4"
+        ]
+      },
+      {
+        "id": "L7",
+        "name": "Assortment optimisation",
+        "pnl_line": "gp_assortment",
+        "kind": "revenue_gp",
+        "funded": true,
+        "revenue": 9.0,
+        "gp": 2.25,
+        "cash": 0.0,
+        "phys": 9.0,
+        "ttfb_months": 12,
+        "benchmark_ids": [
+          "BM-12"
+        ],
+        "requires": [
+          "I1"
+        ]
+      },
+      {
+        "id": "L8",
+        "name": "Shrink reduction",
+        "pnl_line": "shrink_cost",
+        "kind": "cost_saving",
+        "funded": true,
+        "revenue": 0.0,
+        "gp": 0.9,
+        "cash": 0.0,
+        "phys": 0.9,
+        "ttfb_months": 5,
+        "benchmark_ids": [
+          "BM-9"
+        ],
+        "requires": [
+          "I7"
+        ]
+      }
+    ],
+    "kpis": [
+      {
+        "id": "K1",
+        "key": "revenue",
+        "name": "Annual revenue",
+        "unit": "$M",
+        "today": 500,
+        "target": 575,
+        "lower_is_better": false,
+        "low": 512.6,
+        "p50": 517.55,
+        "high": 522.5,
+        "range": [
+          512.6,
+          522.5
+        ],
+        "status": "unrealistic"
+      },
+      {
+        "id": "K2",
+        "key": "gross_margin",
+        "name": "Gross margin",
+        "unit": "%",
+        "today": 25,
+        "target": 30,
+        "lower_is_better": false,
+        "low": 25.983222785797892,
+        "p50": 26.51072360158439,
+        "high": 27.02822966507177,
+        "range": [
+          25.983222785797892,
+          27.02822966507177
+        ],
+        "status": "unrealistic"
+      },
+      {
+        "id": "K3",
+        "key": "wastage",
+        "name": "Product wastage",
+        "unit": "$M",
+        "today": 15,
+        "target": 7.5,
+        "lower_is_better": true,
+        "low": 12.3,
+        "p50": 10.95,
+        "high": 9.6,
+        "range": [
+          9.6,
+          12.3
+        ],
+        "status": "unrealistic"
+      },
+      {
+        "id": "K4",
+        "key": "lost_sales",
+        "name": "Lost sales (stockouts)",
+        "unit": "$M",
+        "today": 30,
+        "target": 12,
+        "lower_is_better": true,
+        "low": 21.9,
+        "p50": 19.2,
+        "high": 16.5,
+        "range": [
+          16.5,
+          21.9
+        ],
+        "status": "unrealistic"
+      },
+      {
+        "id": "K5",
+        "key": "inventory",
+        "name": "Average inventory",
+        "unit": "$M",
+        "today": 65,
+        "target": 48.75,
+        "lower_is_better": true,
+        "low": 59.15,
+        "p50": 56.225,
+        "high": 53.3,
+        "range": [
+          53.3,
+          59.15
+        ],
+        "status": "unrealistic"
+      },
+      {
+        "id": "K6",
+        "key": "forecast_accuracy",
+        "name": "Forecast accuracy",
+        "unit": "%",
+        "today": 65,
+        "target": 85,
+        "lower_is_better": false,
+        "low": 75,
+        "p50": 80,
+        "high": 85,
+        "range": [
+          75,
+          85
+        ],
+        "status": "stretch"
+      },
+      {
+        "id": "K7",
+        "key": "osa",
+        "name": "On-shelf availability",
+        "unit": "%",
+        "today": 88,
+        "target": 97,
+        "lower_is_better": false,
+        "low": 92,
+        "p50": 94,
+        "high": 97,
+        "range": [
+          92,
+          97
+        ],
+        "status": "stretch"
+      },
+      {
+        "id": "K8",
+        "key": "otif",
+        "name": "Supplier on-time delivery",
+        "unit": "%",
+        "today": 78,
+        "target": 95,
+        "lower_is_better": false,
+        "low": 86,
+        "p50": 90,
+        "high": 95,
+        "range": [
+          86,
+          95
+        ],
+        "status": "stretch"
+      }
+    ],
+    "costs_funded": [
+      {
+        "id": "I8",
+        "name": "Change management, training and PMO",
+        "usd_m": 0.9,
+        "priority": 1,
+        "hardware": false
+      },
+      {
+        "id": "I2",
+        "name": "Demand forecasting and replenishment models (fresh first)",
+        "usd_m": 1.4,
+        "priority": 1,
+        "hardware": false
+      },
+      {
+        "id": "I1",
+        "name": "Data foundation and integration layer (reads from ERP/POS, no replacement)",
+        "usd_m": 1.5,
+        "priority": 1,
+        "hardware": false
+      },
+      {
+        "id": "I7",
+        "name": "Waste and shrink analytics, store workflows",
+        "usd_m": 0.4,
+        "priority": 2,
+        "hardware": false
+      },
+      {
+        "id": "I4",
+        "name": "Supplier collaboration portal and OTIF scorecards",
+        "usd_m": 0.7,
+        "priority": 3,
+        "hardware": false
+      },
+      {
+        "id": "I3",
+        "name": "Inventory and DC network optimisation",
+        "usd_m": 0.9,
+        "priority": 3,
+        "hardware": false
+      },
+      {
+        "id": "I5",
+        "name": "Pricing, promo and markdown analytics",
+        "usd_m": 0.8,
+        "priority": 4,
+        "hardware": false
+      },
+      {
+        "id": "I6",
+        "name": "Store execution tooling (handhelds, shelf-gap alerts)",
+        "usd_m": 0.6,
+        "priority": 5,
+        "hardware": true
+      }
+    ],
+    "costs_dropped": [],
+    "invest_base": 7.2,
+    "invest_total": 7.920000000000001,
+    "invest_cap": 8.0,
+    "contingency_pct": 0.1,
+    "run_rate_gross_gp": 12.881250000000001,
+    "overlap_deduction": 0.675,
+    "run_rate_net_gp": 12.20625,
+    "revenue_uplift": 17.55,
+    "cash_release": 8.775,
+    "benefits_by_year": [
+      1.8309375,
+      6.713437500000001,
+      12.20625
+    ],
+    "costs_by_year": [
+      3.5640000000000005,
+      2.7720000000000002,
+      1.5840000000000003
+    ],
+    "cum_net_by_year": [
+      -1.7330625000000004,
+      2.2083750000000006,
+      12.830625000000001
+    ],
+    "cum_benefit": 20.750625000000003,
+    "net_3yr": 12.830625000000001,
+    "roi_x": 1.6200284090909092,
+    "payback_month": 17,
+    "first_benefit_month": 4,
+    "net_gp_range": [
+      8.189999999999998,
+      16.2225
+    ]
+  },
+  "assumptions": [
+    "Shrink assumed at 1% of revenue (not given in RFP)",
+    "Benefits ramp 15% / 55% / full run-rate over Years 1-3",
+    "10% execution haircut applied to all lever outputs",
+    "Benchmarks are illustrative mock values pending verification",
+    "The contradiction between the VIEW's explicit disclaimer and the EVIDENCE section's presentation of ranges is assumed to be unintentional formatting inconsistency rather than a deliberate strategic choice to present mock data as hard targets."
+  ],
+  "data_gaps": [
+    "No SKU-store level sales, stock and waste history provided",
+    "No supplier-level delivery data to segment by maturity",
+    "Current markdown and promo rules unknown",
+    "Absence of raw dataset metadata defining the sample size, industry sector, or time period from which the 'illustrative' ranges were derived.",
+    "Lack of explicit documentation clarifying the methodology used to transition these values from 'mock' status to their current presentation as 'verified leader benchmarks'."
+  ],
+  "risks": [
+    {
+      "risk": "Poor master and stock-record accuracy limits model quality",
+      "mitigation": "Start with top fresh SKUs and cleanest 30 stores; add data-quality scorecard"
+    },
+    {
+      "risk": "Over-aggressive stock cuts hurt availability",
+      "mitigation": "Availability floor at 88% baseline as a stop-the-line gate"
+    },
+    {
+      "risk": "Supplier maturity is uneven, so OTIF gains stall",
+      "mitigation": "Segment suppliers; collaborate with top 50 by volume first"
+    },
+    {
+      "risk": "Store adoption of new replenishment and markdown workflows is slow",
+      "mitigation": "Store champions, weekly adoption KPI, simple exception-based UX"
+    },
+    {
+      "risk": "Benchmarks are illustrative until verified",
+      "mitigation": "Verify against cited sources and client data in the first 6 weeks"
+    }
+  ],
+  "slides": [
+    {
+      "id": "s1",
+      "key": "exec",
+      "purpose": "Executive summary: the recommendation, the ask and what is realistic",
+      "title": "Approve $7.9M investment to target $12.2M Year 3 gross-profit uplift.",
+      "left": [
+        "Request $7.9M over 3 years with 10% contingency for $8.0M cap.",
+        "Expect ROI of 1.6x and payback by month 17 starting month 4.",
+        "Note gross margin realistic at 26.5% versus 30% target goal."
+      ],
+      "right": [
+        {
+          "text": "Ask: approve $7.9M over 3 years (cap $8.0M), incl. 10% contingency",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Risk-adjusted run-rate gross-profit uplift by Year 3: $12.2M (range $8.2M-$16.2M)",
+          "ev": [
+            "MODEL-ROI"
+          ]
+        },
+        {
+          "text": "3-year net benefit $12.8M, ROI 1.6x, payback about month 17; first measurable benefit month 4",
+          "ev": [
+            "MODEL-ROI"
+          ]
+        },
+        {
+          "text": "Of 8 RFP targets: 0 achievable, 3 stretch, 5 not realistic in 3 years",
+          "ev": [
+            "MODEL-KPI"
+          ]
+        },
+        {
+          "text": "Gross margin realistic at 26.5% vs 30% target; cash release $8.8M reported separately",
+          "ev": [
+            "MODEL-KPI",
+            "BM-10"
+          ]
+        }
+      ],
+      "table": null,
+      "chart": null,
+      "req_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "C1"
+      ],
+      "ev_ids": [],
+      "feedback": [],
+      "verifier_rejections": [],
+      "left_facts": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ]
+      ],
+      "generated_by": "llm"
+    },
+    {
+      "id": "s2",
+      "key": "diagnostic",
+      "purpose": "Diagnostic: where Horizon loses money and the likely root causes",
+      "title": "Fix forecast volatility and inventory alignment to stop lost sales.",
+      "left": [
+        "Improve forecasting models for fresh products to address the 6% revenue loss from $30.0M missed sales.",
+        "Adjust static inventory policies holding 65M stock to prevent stockouts while reducing wastage of $15.0M.",
+        "Enhance supplier on-time delivery from 78% to support sales velocity and reduce preventable lost sales."
+      ],
+      "right": [
+        {
+          "text": "Lost sales $30.0M = 6% of revenue; wastage $15.0M = 3%",
+          "ev": [
+            "RFP-K3",
+            "RFP-K4"
+          ]
+        },
+        {
+          "text": "Forecast accuracy 65%, on-shelf availability 88%, supplier on-time 78%",
+          "ev": [
+            "RFP-K6",
+            "RFP-K7",
+            "RFP-K8"
+          ]
+        },
+        {
+          "text": "Hypothesis [high]: Current forecasting models fail to capture fresh product volatility, resulting in accuracy significantly below industry leaders.",
+          "ev": [
+            "RFP-K6",
+            "BM-1"
+          ]
+        },
+        {
+          "text": "Hypothesis [high]: Static inventory policies hold excessive stock (65M) while failing to prevent stockouts, indicating poor demand-supply alignment.",
+          "ev": [
+            "RFP-K4",
+            "RFP-K5",
+            "BM-4"
+          ]
+        },
+        {
+          "text": "Hypothesis [high]: Supplier on-time delivery (78%) is insufficient to support current sales velocity, causing preventable lost sales.",
+          "ev": [
+            "RFP-K4",
+            "RFP-K8",
+            "BM-6"
+          ]
+        },
+        {
+          "text": "Hypothesis [medium]: Absence of dynamic markdown strategies allows fresh waste to remain at 15M instead of targeting 7.5M.",
+          "ev": [
+            "RFP-K3",
+            "BM-2"
+          ]
+        }
+      ],
+      "table": null,
+      "chart": null,
+      "req_ids": [
+        "S1"
+      ],
+      "ev_ids": [
+        "RFP-K3",
+        "RFP-K4",
+        "RFP-K6",
+        "RFP-K7",
+        "RFP-K8",
+        "BM-1",
+        "RFP-K5",
+        "BM-4",
+        "BM-6",
+        "BM-2"
+      ],
+      "feedback": [],
+      "verifier_rejections": [],
+      "left_facts": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          5
+        ]
+      ],
+      "generated_by": "llm"
+    },
+    {
+      "id": "s3",
+      "key": "benchmarks",
+      "purpose": "How Horizon compares with global grocery benchmarks (flag they are illustrative)",
+      "title": "Horizon trails grocery leaders on 3 of 3 operational benchmarks",
+      "left": [
+        "Forecast accuracy: 65% vs 85-92% for leaders, 20 pts behind the bottom of the leader range",
+        "On-shelf availability: 88% vs 96-98% for leaders, 8 pts behind the bottom of the leader range",
+        "Supplier on-time delivery: 78% vs 92-96% for leaders, 14 pts behind the bottom of the leader range",
+        "These gaps are the shared root of waste and stockouts; benchmarks are illustrative until verified"
+      ],
+      "right": [
+        {
+          "text": "Grocery leaders reach 85-92% forecast accuracy on fresh vs ~65-75% for laggards (illustrative)",
+          "ev": [
+            "BM-1"
+          ]
+        },
+        {
+          "text": "ML fresh forecasting plus dynamic markdown cuts food waste by 20-40% (illustrative)",
+          "ev": [
+            "BM-2"
+          ]
+        },
+        {
+          "text": "Availability programmes recover 30-50% of stockout lost sales (illustrative)",
+          "ev": [
+            "BM-3"
+          ]
+        },
+        {
+          "text": "Inventory optimisation releases 10-20% of stock while holding availability (illustrative)",
+          "ev": [
+            "BM-4"
+          ]
+        }
+      ],
+      "table": [
+        [
+          "Metric",
+          "Horizon today",
+          "Benchmark"
+        ],
+        [
+          "Forecast accuracy",
+          "65%",
+          "85-92% leaders"
+        ],
+        [
+          "On-shelf availability",
+          "88%",
+          "96-98% best in class"
+        ],
+        [
+          "Supplier on-time",
+          "78%",
+          "92-96% best in class"
+        ]
+      ],
+      "chart": null,
+      "req_ids": [
+        "S1",
+        "K6",
+        "K7",
+        "K8"
+      ],
+      "ev_ids": [
+        "BM-1",
+        "BM-2",
+        "BM-3",
+        "BM-4"
+      ],
+      "feedback": [],
+      "generated_by": "rule"
+    },
+    {
+      "id": "s4",
+      "key": "sales_growth",
+      "purpose": "Sales growth levers: availability, assortment, pricing, promos",
+      "title": "Prioritize availability recovery to unlock $2.7M gross profit by Year 3.",
+      "left": [
+        "Target $2.7M run-rate gross profit from availability, expecting first signal in month 6.",
+        "Assortment optimization targets $1.7M run-rate gross profit by Year 3 with a month 12 signal.",
+        "Pricing and promos can deliver $2.2M run-rate gross profit by Year 3, signaling in month 9."
+      ],
+      "right": [
+        {
+          "text": "Availability / lost-sales recovery: $2.7M run-rate gross profit by Year 3 (range $2.0M-$3.4M), first signal month 6",
+          "ev": [
+            "MODEL-L2",
+            "BM-3"
+          ]
+        },
+        {
+          "text": "Assortment: $1.7M run-rate gross profit by Year 3 (range $1.1M-$2.2M), first signal month 12",
+          "ev": [
+            "MODEL-L7",
+            "BM-12"
+          ]
+        },
+        {
+          "text": "Pricing and promo: $2.2M run-rate gross profit by Year 3 (range $1.4M-$3.1M), first signal month 9",
+          "ev": [
+            "MODEL-L5",
+            "BM-7"
+          ]
+        },
+        {
+          "text": "Programme-attributable revenue uplift $17.6M vs +$75M target; the rest depends on market, inflation and footprint",
+          "ev": [
+            "MODEL-KPI",
+            "BM-12"
+          ]
+        }
+      ],
+      "table": null,
+      "chart": null,
+      "req_ids": [
+        "S2",
+        "K1",
+        "K4",
+        "K7"
+      ],
+      "ev_ids": [
+        "MODEL-L2",
+        "BM-3",
+        "MODEL-L7",
+        "BM-12",
+        "MODEL-L5",
+        "BM-7",
+        "MODEL-KPI"
+      ],
+      "feedback": [],
+      "verifier_rejections": [
+        "'Target $2.7M run-rate gross profit from ...' is unfaithful to the facts: Statement 1 incorrectly states 'within six months'. Fact F1 specifies a 'run-rate' by Year 3 with the 'first signal mont"
+      ],
+      "left_facts": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "generated_by": "llm"
+    },
+    {
+      "id": "s5",
+      "key": "supply_demand",
+      "purpose": "Supply and demand: forecasting, replenishment, inventory, suppliers",
+      "title": "Shift from static safety stock to real-time velocity for seasonal SKUs.",
+      "left": [
+        "Current 65% accuracy limits cash release potential versus the 80-85% range needed.",
+        "Replenishment logic must handle volatility to unlock $5.9M-$11.7M run-rate by Year 3.",
+        "Supplier terms can generate $1.0M-$2.0M gross profit by Year 3 if on-time improves from 78% to 90%."
+      ],
+      "right": [
+        {
+          "text": "Forecast accuracy 65% to about 80% (target 85% is a stretch)",
+          "ev": [
+            "RFP-K6",
+            "BM-1"
+          ]
+        },
+        {
+          "text": "Inventory: $8.8M run-rate cash release (one-off, not P&L) by Year 3 (range $5.9M-$11.7M), first signal month 9",
+          "ev": [
+            "MODEL-L3",
+            "BM-4"
+          ]
+        },
+        {
+          "text": "Supplier terms: $1.5M run-rate gross profit by Year 3 (range $1.0M-$2.0M), first signal month 12",
+          "ev": [
+            "MODEL-L6",
+            "BM-8"
+          ]
+        },
+        {
+          "text": "Supplier on-time 78% to about 90%; a performance enabler, no $ attributed to avoid double counting",
+          "ev": [
+            "RFP-K8",
+            "BM-6",
+            "MODEL-L4"
+          ]
+        }
+      ],
+      "table": null,
+      "chart": null,
+      "req_ids": [
+        "S3",
+        "K5",
+        "K6",
+        "K8"
+      ],
+      "ev_ids": [
+        "RFP-K6",
+        "BM-1",
+        "MODEL-L3",
+        "BM-4",
+        "MODEL-L6",
+        "BM-8",
+        "RFP-K8",
+        "BM-6",
+        "MODEL-L4"
+      ],
+      "feedback": [],
+      "left_facts": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "generated_by": "llm",
+      "verifier_rejections": []
+    },
+    {
+      "id": "s6",
+      "key": "waste_margin",
+      "purpose": "Waste and margin: expiry, spoilage, overstock, shrink",
+      "title": "Fix forecasts to cut wastage and shrink while avoiding stockouts.",
+      "left": [
+        "Target $4.0M gross profit from waste reduction by Year 3, ranging $2.7M-$5.4M.",
+        "Reduce shrink to generate $0.7M gross profit by Year 3, ranging $0.5M-$0.9M.",
+        "Lower wastage from $15.0M toward $10.9M, exceeding the $7.5M benchmark."
+      ],
+      "right": [
+        {
+          "text": "Waste reduction: $4.0M run-rate gross profit by Year 3 (range $2.7M-$5.4M), first signal month 4",
+          "ev": [
+            "MODEL-L1",
+            "BM-2",
+            "BM-11"
+          ]
+        },
+        {
+          "text": "Shrink reduction: $0.7M run-rate gross profit by Year 3 (range $0.5M-$0.9M), first signal month 5",
+          "ev": [
+            "MODEL-L8",
+            "BM-9"
+          ]
+        },
+        {
+          "text": "Wastage $15.0M to about $10.9M vs target $7.5M; target exceeds the 20-40% benchmark",
+          "ev": [
+            "RFP-K3",
+            "BM-2"
+          ]
+        },
+        {
+          "text": "Overlap with availability gains deducted once: $0.7M",
+          "ev": [
+            "MODEL-ROI"
+          ]
+        }
+      ],
+      "table": null,
+      "chart": null,
+      "req_ids": [
+        "S4",
+        "K3",
+        "K2"
+      ],
+      "ev_ids": [
+        "MODEL-L1",
+        "BM-2",
+        "BM-11",
+        "MODEL-L8",
+        "BM-9",
+        "RFP-K3",
+        "MODEL-ROI"
+      ],
+      "feedback": [],
+      "verifier_rejections": [],
+      "left_facts": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "generated_by": "llm"
+    },
+    {
+      "id": "s7",
+      "key": "data_ai",
+      "purpose": "Data and AI: models, integration without replacing ERP/POS, governance",
+      "title": "Integrate AI models with ERP/POS to forecast fresh demand and reduce waste.",
+      "left": [
+        "Deploy demand forecasting for fresh first using $1.4M, while integrating the data foundation layer at $1.5M without replacing ERP/POS.",
+        "Apply waste and shrink analytics at $0.4M alongside pricing and promo analytics at $0.8M to optimize store workflows.",
+        "Implement governance with a data-quality scorecard and human override on every replenishment rule to ensure model monitoring."
+      ],
+      "right": [
+        {
+          "text": "Demand forecasting and replenishment models (fresh first): $1.4M",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Data foundation and integration layer (reads from ERP/POS, no replacement): $1.5M",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Waste and shrink analytics, store workflows: $0.4M",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Pricing, promo and markdown analytics: $0.8M",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Governance: data-quality scorecard, model monitoring, human override on every replenishment and markdown rule",
+          "ev": [
+            "MODEL-COST"
+          ]
+        }
+      ],
+      "table": null,
+      "chart": null,
+      "req_ids": [
+        "S5",
+        "K6"
+      ],
+      "ev_ids": [
+        "MODEL-COST"
+      ],
+      "feedback": [],
+      "verifier_rejections": [],
+      "left_facts": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        []
+      ],
+      "generated_by": "llm"
+    },
+    {
+      "id": "s8",
+      "key": "realism",
+      "purpose": "Honest view: which of the 8 targets are realistic",
+      "title": "5 of 8 targets are not realistic in 3 years; 3 are stretch",
+      "left": [
+        "Not realistic: Annual revenue, Gross margin, Product wastage, Lost sales (stockouts), Average inventory",
+        "Stretch, at the top of the benchmark range: Forecast accuracy, On-shelf availability, Supplier on-time delivery",
+        "We recommend the board commits to the realistic column and treats the RFP targets as upside"
+      ],
+      "right": [
+        {
+          "text": "5 of 8 targets exceed the benchmark ceiling for a 3-year, $7.9M programme",
+          "ev": [
+            "MODEL-KPI"
+          ]
+        }
+      ],
+      "table": [
+        [
+          "KPI",
+          "Today",
+          "Target",
+          "Realistic (range)",
+          "Verdict"
+        ],
+        [
+          "Annual revenue",
+          "$500.0M",
+          "$575.0M",
+          "$517.5M (512.6-522.5)",
+          "UNREALISTIC"
+        ],
+        [
+          "Gross margin",
+          "25.0%",
+          "30.0%",
+          "26.5% (26.0-27.0)",
+          "UNREALISTIC"
+        ],
+        [
+          "Product wastage",
+          "$15.0M",
+          "$7.5M",
+          "$10.9M (9.6-12.3)",
+          "UNREALISTIC"
+        ],
+        [
+          "Lost sales (stockouts)",
+          "$30.0M",
+          "$12.0M",
+          "$19.2M (16.5-21.9)",
+          "UNREALISTIC"
+        ],
+        [
+          "Average inventory",
+          "$65.0M",
+          "$48.8M",
+          "$56.2M (53.3-59.1)",
+          "UNREALISTIC"
+        ],
+        [
+          "Forecast accuracy",
+          "65.0%",
+          "85.0%",
+          "80.0% (75.0-85.0)",
+          "STRETCH"
+        ],
+        [
+          "On-shelf availability",
+          "88.0%",
+          "97.0%",
+          "94.0% (92.0-97.0)",
+          "STRETCH"
+        ],
+        [
+          "Supplier on-time delivery",
+          "78.0%",
+          "95.0%",
+          "90.0% (86.0-95.0)",
+          "STRETCH"
+        ]
+      ],
+      "chart": null,
+      "req_ids": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6",
+        "K7",
+        "K8"
+      ],
+      "ev_ids": [
+        "MODEL-KPI",
+        "RFP-K1",
+        "RFP-K2",
+        "RFP-K3",
+        "RFP-K4",
+        "RFP-K5",
+        "RFP-K6",
+        "RFP-K7",
+        "RFP-K8"
+      ],
+      "feedback": [],
+      "generated_by": "rule"
+    },
+    {
+      "id": "s9",
+      "key": "business_case",
+      "purpose": "Business case: costs, benefits, ROI and payback",
+      "title": "Approve $7.9M investment targeting $12.8M net benefits by Year 3.",
+      "left": [
+        "Invest $7.9M capital to unlock $12.2M run-rate net benefit by Year 3.",
+        "Achieve 1.6x ROI with payback around month 17 over three years.",
+        "Exclude one-off $8.8M working-capital release from the calculated ROI metrics."
+      ],
+      "right": [
+        {
+          "text": "Investment $7.9M (cap $8.0M); run-rate net benefit $12.2M by Year 3",
+          "ev": [
+            "MODEL-COST",
+            "MODEL-ROI"
+          ]
+        },
+        {
+          "text": "3-year benefits $20.8M, net $12.8M, ROI 1.6x, payback about month 17",
+          "ev": [
+            "MODEL-ROI"
+          ]
+        },
+        {
+          "text": "Working-capital release $8.8M is one-off cash, excluded from ROI",
+          "ev": [
+            "MODEL-L3"
+          ]
+        },
+        {
+          "text": "Gross $12.9M less $0.7M overlap; 10% execution haircut already applied",
+          "ev": [
+            "MODEL-ROI"
+          ]
+        }
+      ],
+      "table": null,
+      "chart": {
+        "categories": [
+          "Year 1",
+          "Year 2",
+          "Year 3"
+        ],
+        "series": {
+          "Benefit after overlap and haircut ($M)": [
+            1.83,
+            6.71,
+            12.21
+          ],
+          "Investment ($M)": [
+            3.56,
+            2.77,
+            1.58
+          ]
+        }
+      },
+      "req_ids": [
+        "S6",
+        "C1",
+        "C6"
+      ],
+      "ev_ids": [
+        "MODEL-COST",
+        "MODEL-ROI",
+        "MODEL-L3"
+      ],
+      "feedback": [],
+      "verifier_rejections": [],
+      "left_facts": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "generated_by": "llm"
+    },
+    {
+      "id": "s10",
+      "key": "constraints",
+      "purpose": "How the plan respects every hard constraint",
+      "title": "The plan meets all 6 hard constraints",
+      "left": [
+        "Every investment item fits inside the cap; nothing was removed",
+        "An availability floor at today's level is a stop-the-line gate for any stock cut",
+        "Each benefit is counted on one P&L line; cash release is reported separately"
+      ],
+      "right": [
+        {
+          "text": "All 8 investment items fit inside the cap; nothing had to be descoped",
+          "ev": [
+            "MODEL-COST"
+          ]
+        }
+      ],
+      "table": [
+        [
+          "#",
+          "Constraint",
+          "Status"
+        ],
+        [
+          "C1",
+          "Total investment <= $8M over three years",
+          "Met: $7.9M vs cap $8.0M"
+        ],
+        [
+          "C2",
+          "Measurable benefits within six months",
+          "Met: first measurable benefit month 4 (limit 6)"
+        ],
+        [
+          "C3",
+          "No ERP or POS replacement",
+          "Met: integration layer reads from existing ERP/POS"
+        ],
+        [
+          "C4",
+          "Uneven data and supplier maturity",
+          "Addressed: start with top fresh SKUs and cleanest stores; segment suppliers"
+        ],
+        [
+          "C5",
+          "No harm to availability, food safety or service",
+          "Addressed: availability floor at 88% baseline is a stop-the-line gate; food-safety rules stay in markdown logic"
+        ],
+        [
+          "C6",
+          "No double-counting of financial benefits",
+          "Met: one P&L line per lever, overlap $0.7M deducted, cash shown separately"
+        ]
+      ],
+      "chart": null,
+      "req_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "ev_ids": [
+        "MODEL-COST",
+        "MODEL-ROI"
+      ],
+      "feedback": [],
+      "generated_by": "rule"
+    },
+    {
+      "id": "s11",
+      "key": "roadmap",
+      "purpose": "Roadmap with benefits inside the required window",
+      "title": "Build data foundation first, then scale analytics across all stores.",
+      "left": [
+        "Launch waste pilot in 30 cleanest stores by month 4.",
+        "Roll out forecast and replenishment to all stores by month 18.",
+        "Scale operations to 150 stores and 4 DCs by month 36."
+      ],
+      "right": [
+        {
+          "text": "Months 0-6: Data foundation on top fresh SKUs, 30 cleanest stores; Waste and markdown pilot (first benefit month 4); Availability floor and KPI baseline",
+          "ev": [
+            "MODEL-COST",
+            "BM-11"
+          ]
+        },
+        {
+          "text": "Months 6-18: Forecast and replenishment roll-out to all stores; Supplier scorecards, top 50 suppliers; Pricing and promo analytics",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Months 18-36: Scale to all 150 stores and 4 DCs; Inventory and DC optimisation; Hand over to run organisation",
+          "ev": [
+            "MODEL-COST"
+          ]
+        }
+      ],
+      "table": null,
+      "chart": null,
+      "req_ids": [
+        "S6",
+        "C2"
+      ],
+      "ev_ids": [
+        "MODEL-COST",
+        "BM-11"
+      ],
+      "feedback": [],
+      "verifier_rejections": [
+        "'Do not scale inventory targets until for...' is unfaithful to the facts: Statement 3 contradicts Fact F2. Fact F2 states that in Months 6-18, 'Forecast and replenishment roll-out to all stores'"
+      ],
+      "left_facts": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "generated_by": "llm"
+    },
+    {
+      "id": "s12",
+      "key": "risks",
+      "purpose": "Risks, assumptions and data gaps",
+      "title": "Start with top fresh SKUs and cleanest 30 stores to limit model quality risks.",
+      "left": [
+        "Add a data-quality scorecard because poor master accuracy limits model quality [1].",
+        "Set an availability floor at 88% baseline as a stop-the-line gate to avoid over-aggressive cuts [2].",
+        "Note that shrink is assumed at 1% of revenue, though this was not given in the RFP [3]."
+      ],
+      "right": [
+        {
+          "text": "Risk: Poor master and stock-record accuracy limits model quality. Mitigation: Start with top fresh SKUs and cleanest 30 stores; add data-quality scorecard",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Risk: Over-aggressive stock cuts hurt availability. Mitigation: Availability floor at 88% baseline as a stop-the-line gate",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Assumption: Shrink assumed at 1% of revenue (not given in RFP)",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Assumption: Benefits ramp 15% / 55% / full run-rate over Years 1-3",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Data gap: No SKU-store level sales, stock and waste history provided",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Data gap: Lack of explicit documentation clarifying the methodology used to transition these values from 'mock' status to their current presentation as 'verified leader benchmarks'.",
+          "ev": [
+            "MODEL-COST"
+          ]
+        }
+      ],
+      "table": null,
+      "chart": null,
+      "req_ids": [
+        "S6",
+        "C4",
+        "C5"
+      ],
+      "ev_ids": [
+        "MODEL-COST"
+      ],
+      "feedback": [],
+      "verifier_rejections": [],
+      "left_facts": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "generated_by": "llm"
+    },
+    {
+      "id": "s13",
+      "key": "next",
+      "purpose": "Decisions needed and next 90 days",
+      "title": "Approve Phase 1 funding and set board targets for waste reduction.",
+      "left": [
+        "Name executive sponsor and agree realistic target set as board commitment.",
+        "Execute data access, KPI baselines, and benchmark verification in next 30 days."
+      ],
+      "right": [
+        {
+          "text": "Decision 1: approve Phase 1 funding ($3.6M Year 1) and name an executive sponsor",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Decision 2: agree the realistic target set (slide 8) as the board commitment",
+          "ev": [
+            "MODEL-KPI"
+          ]
+        },
+        {
+          "text": "Next 30 days: data access, KPI baselines, benchmark verification",
+          "ev": [
+            "MODEL-COST"
+          ]
+        },
+        {
+          "text": "Next 90 days: waste and markdown pilot live in 30 stores",
+          "ev": [
+            "BM-11"
+          ]
+        }
+      ],
+      "table": null,
+      "chart": null,
+      "req_ids": [
+        "S6"
+      ],
+      "ev_ids": [],
+      "feedback": [],
+      "verifier_rejections": [
+        "'Secure $3.6M Year 1 funding to launch wa...' is unfaithful to the facts: Statement 1 incorrectly links the $3.6M funding directly to launching the pilot in 30 stores; F1 states the funding is f",
+        "'Secure $3.6M Year 1 funding to launch pi...' is unfaithful to the facts: Statement 1 incorrectly links the $3.6M Year 1 funding to launching a pilot in 30 stores. Fact F1 states the funding is ",
+        "'Secure $3.6M Year 1 funding to launch pi...' is unfaithful to the facts: Statement 1 incorrectly links the $3.6M Year 1 funding (Decision 1, Fact F1) directly to launching a pilot in 30 stores."
+      ],
+      "left_facts": [
+        [
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "generated_by": "llm-filtered"
+    }
+  ],
+  "reviews": [
+    {
+      "round": 1,
+      "passed": false,
+      "avg_score": 4,
+      "min_score": 4,
+      "ceo_would_sign": true,
+      "deterministic_violations": [],
+      "llm_issues": [
+        {
+          "who": "partner",
+          "slide": "s3",
+          "severity": "major",
+          "target": "strategy",
+          "problem": "The VIEW states 'benchmarks are illustrative until verified' but the EVIDENCE section presents specific ranges (e.g., '85-92%') as facts alongside the text '(illustrative)', creating a contradiction where the slide implies these are hard targets while the evidence admits they are mock values.",
+          "fix": "Remove all '(illustrative)' tags from the EVIDENCE text to ensure consistency with the VIEW's disclaimer, or explicitly state in the VIEW that 'The following benchmark ranges are illustrative mock values pending verification' before listing them."
+        },
+        {
+          "who": "ceo",
+          "slide": "s3",
+          "severity": "major",
+          "target": "strategy",
+          "problem": "Slide presents '85-92%' and '96-98%' as verified leader benchmarks without explicitly flagging them as illustrative mock values in the main text, violating the red line against unqualified benchmark claims.",
+          "fix": "Add explicit text: 'These benchmarks are illustrative mock values pending verification' to the VIEW or directly under the metrics, ensuring the CEO knows these are not Horizon's own results or verified facts."
+        }
+      ],
+      "partner": {
+        "who": "partner",
+        "scores": {
+          "so_what": 4,
+          "evidence": 4,
+          "realism": 4,
+          "constraint_compliance": 4,
+          "actionability": 4
+        },
+        "would_sign": true,
+        "issues": [
+          {
+            "who": "partner",
+            "slide": "s3",
+            "severity": "major",
+            "target": "strategy",
+            "problem": "The VIEW states 'benchmarks are illustrative until verified' but the EVIDENCE section presents specific ranges (e.g., '85-92%') as facts alongside the text '(illustrative)', creating a contradiction where the slide implies these are hard targets while the evidence admits they are mock values.",
+            "fix": "Remove all '(illustrative)' tags from the EVIDENCE text to ensure consistency with the VIEW's disclaimer, or explicitly state in the VIEW that 'The following benchmark ranges are illustrative mock values pending verification' before listing them."
+          }
+        ]
+      },
+      "ceo": {
+        "who": "ceo",
+        "scores": {
+          "so_what": 4,
+          "evidence": 4,
+          "realism": 4,
+          "constraint_compliance": 4,
+          "actionability": 4
+        },
+        "would_sign": true,
+        "issues": [
+          {
+            "who": "ceo",
+            "slide": "s3",
+            "severity": "major",
+            "target": "strategy",
+            "problem": "Slide presents '85-92%' and '96-98%' as verified leader benchmarks without explicitly flagging them as illustrative mock values in the main text, violating the red line against unqualified benchmark claims.",
+            "fix": "Add explicit text: 'These benchmarks are illustrative mock values pending verification' to the VIEW or directly under the metrics, ensuring the CEO knows these are not Horizon's own results or verified facts."
+          }
+        ]
+      },
+      "escalated_to_human": [
+        "s3: The VIEW states 'benchmarks are illustrative until verified' but the EVIDENCE section presents specific ranges (e.g., '85-92%') as facts alongside the text '(illustrative)', creating a contradiction where the slide implies these are hard targets while the evidence admits they are mock values.",
+        "s3: Slide presents '85-92%' and '96-98%' as verified leader benchmarks without explicitly flagging them as illustrative mock values in the main text, violating the red line against unqualified benchmark claims."
+      ]
+    }
+  ],
+  "handoffs": [
+    {
+      "round": 0,
+      "from": "lead",
+      "to": "research+strategy",
+      "type": "brief",
+      "summary": "house rules (6), red lines, CEO profile and gate policy loaded via MCP"
+    },
+    {
+      "round": 0,
+      "from": "research",
+      "to": "strategy",
+      "type": "evidence_pack",
+      "summary": "20 requirements, 31 evidence items, 4 root-cause hypotheses, value model (invest 7.92M)"
+    },
+    {
+      "round": 0,
+      "from": "strategy",
+      "to": "lead",
+      "type": "storyline",
+      "summary": "13 slides drafted (9 clean LLM drafts)"
+    },
+    {
+      "round": 1,
+      "from": "lead",
+      "to": "strategy",
+      "type": "critique",
+      "summary": "round 1: passed=False, avg=4.00, det_blockers/majors=0, llm_blockers=0"
+    },
+    {
+      "round": 1,
+      "from": "lead",
+      "to": "research",
+      "type": "challenge",
+      "summary": "2 evidence challenge(s)"
+    },
+    {
+      "round": 1,
+      "from": "lead",
+      "to": "human",
+      "type": "escalation",
+      "summary": "2 issue(s) need verified data or a decision"
+    }
+  ],
+  "mcp_context": {
+    "house_rules": [
+      "Action titles: one full sentence that states the so-what, 14 words or fewer",
+      "Answer first: the executive summary states the recommendation and the ask",
+      "Every number carries a source tag; separate facts, assumptions and data gaps",
+      "Never call a target achievable without benchmark or client-data support",
+      "Max 4 bullets per column; one message per slide",
+      "State what we will NOT do (scope) and what could go wrong (risks)"
+    ],
+    "red_lines": [
+      "No unverified benchmark presented as fact",
+      "No benefit counted twice",
+      "No promise of zero waste or zero stockouts"
+    ],
+    "rubric": {
+      "dimensions": {
+        "so_what": "Does each slide make one clear point a CEO can act on?",
+        "evidence": "Is every claim traceable to evidence, and are weak/mock sources flagged?",
+        "realism": "Does the deck say honestly which targets are not achievable?",
+        "constraint_compliance": "Does the plan visibly respect every hard constraint?",
+        "actionability": "Are the next steps, owners and decisions concrete?"
+      },
+      "scale": "1 (poor) to 5 (partner would sign)"
+    },
+    "policy": {
+      "min_avg_score": 3.8,
+      "min_dim_score": 3,
+      "max_rounds": 3,
+      "blockers_allowed": 0,
+      "max_major_issues": 0
+    },
+    "past": [
+      {
+        "id": "PE-1",
+        "title": "Fresh forecasting for a 200-store grocer (fictional)",
+        "lesson": "Pilot on top fresh SKUs first; benefits visible in under 5 months; availability floor avoided stock-cut backlash"
+      },
+      {
+        "id": "PE-2",
+        "title": "Supplier collaboration for a regional chain (fictional)",
+        "lesson": "Segment suppliers by maturity; top-volume suppliers delivered most OTIF gain; portal adoption was the bottleneck"
+      },
+      {
+        "id": "PE-3",
+        "title": "Markdown optimisation for a convenience retailer (fictional)",
+        "lesson": "Quick win on near-expiry markdown, but benefits overlapped with waste savings; track once in the waste line"
+      }
+    ],
+    "client": {
+      "ceo_priorities": [
+        "Protect availability and customer service",
+        "Cash discipline: payback inside 24 months",
+        "Numbers the board will not be able to pick apart"
+      ],
+      "ceo_red_lines": [
+        "No big-bang IT programme",
+        "No ERP or POS replacement",
+        "No unqualified benchmark claims"
+      ],
+      "ceo_style": "Wants a one-page answer first, then detail; distrusts round numbers without a source",
+      "risk_appetite": "Low on availability and food safety, moderate on analytics pilots"
+    },
+    "stakeholders": [
+      {
+        "role": "CFO",
+        "cares_about": "No double counting; cash release shown separately from P&L benefit"
+      },
+      {
+        "role": "COO / Supply chain director",
+        "cares_about": "Store and DC workload, supplier readiness"
+      },
+      {
+        "role": "Head of Fresh",
+        "cares_about": "Waste vs availability trade-off, markdown rules"
+      },
+      {
+        "role": "CIO",
+        "cares_about": "No replacement of ERP/POS; integration approach and data governance"
+      }
+    ],
+    "partner": {
+      "pet_peeves": [
+        "Slides with three messages",
+        "Targets presented as plans",
+        "Hidden assumptions",
+        "Vague next steps"
+      ],
+      "asks": [
+        "What would make you wrong?",
+        "Where is the data gap?",
+        "Which target do we tell the CEO is not realistic?"
+      ]
+    }
+  },
+  "gate": {
+    "round": 1,
+    "passed": false,
+    "avg_score": 4,
+    "min_score": 4,
+    "ceo_would_sign": true,
+    "deterministic_violations": [],
+    "llm_issues": [
+      {
+        "who": "partner",
+        "slide": "s3",
+        "severity": "major",
+        "target": "strategy",
+        "problem": "The VIEW states 'benchmarks are illustrative until verified' but the EVIDENCE section presents specific ranges (e.g., '85-92%') as facts alongside the text '(illustrative)', creating a contradiction where the slide implies these are hard targets while the evidence admits they are mock values.",
+        "fix": "Remove all '(illustrative)' tags from the EVIDENCE text to ensure consistency with the VIEW's disclaimer, or explicitly state in the VIEW that 'The following benchmark ranges are illustrative mock values pending verification' before listing them."
+      },
+      {
+        "who": "ceo",
+        "slide": "s3",
+        "severity": "major",
+        "target": "strategy",
+        "problem": "Slide presents '85-92%' and '96-98%' as verified leader benchmarks without explicitly flagging them as illustrative mock values in the main text, violating the red line against unqualified benchmark claims.",
+        "fix": "Add explicit text: 'These benchmarks are illustrative mock values pending verification' to the VIEW or directly under the metrics, ensuring the CEO knows these are not Horizon's own results or verified facts."
+      }
+    ],
+    "partner": {
+      "who": "partner",
+      "scores": {
+        "so_what": 4,
+        "evidence": 4,
+        "realism": 4,
+        "constraint_compliance": 4,
+        "actionability": 4
+      },
+      "would_sign": true,
+      "issues": [
+        {
+          "who": "partner",
+          "slide": "s3",
+          "severity": "major",
+          "target": "strategy",
+          "problem": "The VIEW states 'benchmarks are illustrative until verified' but the EVIDENCE section presents specific ranges (e.g., '85-92%') as facts alongside the text '(illustrative)', creating a contradiction where the slide implies these are hard targets while the evidence admits they are mock values.",
+          "fix": "Remove all '(illustrative)' tags from the EVIDENCE text to ensure consistency with the VIEW's disclaimer, or explicitly state in the VIEW that 'The following benchmark ranges are illustrative mock values pending verification' before listing them."
+        }
+      ]
+    },
+    "ceo": {
+      "who": "ceo",
+      "scores": {
+        "so_what": 4,
+        "evidence": 4,
+        "realism": 4,
+        "constraint_compliance": 4,
+        "actionability": 4
+      },
+      "would_sign": true,
+      "issues": [
+        {
+          "who": "ceo",
+          "slide": "s3",
+          "severity": "major",
+          "target": "strategy",
+          "problem": "Slide presents '85-92%' and '96-98%' as verified leader benchmarks without explicitly flagging them as illustrative mock values in the main text, violating the red line against unqualified benchmark claims.",
+          "fix": "Add explicit text: 'These benchmarks are illustrative mock values pending verification' to the VIEW or directly under the metrics, ensuring the CEO knows these are not Horizon's own results or verified facts."
+        }
+      ]
+    },
+    "escalated_to_human": [
+      "s3: The VIEW states 'benchmarks are illustrative until verified' but the EVIDENCE section presents specific ranges (e.g., '85-92%') as facts alongside the text '(illustrative)', creating a contradiction where the slide implies these are hard targets while the evidence admits they are mock values.",
+      "s3: Slide presents '85-92%' and '96-98%' as verified leader benchmarks without explicitly flagging them as illustrative mock values in the main text, violating the red line against unqualified benchmark claims."
+    ]
+  }
+}

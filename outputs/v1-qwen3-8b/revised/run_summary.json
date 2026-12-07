@@ -1,0 +1,60 @@
+{
+  "rfp": "inputs/rfp_revised.json",
+  "models": {
+    "research": "qwen3:8b",
+    "strategy": "qwen3:8b",
+    "lead": "qwen3:8b"
+  },
+  "provider": "ollama",
+  "gate_passed": false,
+  "rounds": 1,
+  "avg_score": 4,
+  "open_violations": [],
+  "open_llm_issues": [
+    {
+      "who": "partner",
+      "slide": "s3",
+      "severity": "major",
+      "target": "strategy",
+      "problem": "Forecast accuracy: 65% vs 85-92% for leaders, 20 pts behind the bottom of the leader range",
+      "fix": "Clarify that the 85-92% benchmark is illustrative and not verified, and state that the gap is not a fact but a hypothesis."
+    },
+    {
+      "who": "ceo",
+      "slide": "s3",
+      "severity": "major",
+      "target": "strategy",
+      "problem": "Forecast accuracy: 65% vs 85-92% for leaders, 20 pts behind the bottom of the leader range",
+      "fix": "Clarify that the 85-92% benchmark is illustrative and pending verification, and avoid presenting it as a verified fact."
+    }
+  ],
+  "escalated_to_human": [
+    "s3: Forecast accuracy: 65% vs 85-92% for leaders, 20 pts behind the bottom of the leader range",
+    "s3: Forecast accuracy: 65% vs 85-92% for leaders, 20 pts behind the bottom of the leader range"
+  ],
+  "slides": 13,
+  "invest_total_usd_m": 4.62,
+  "invest_cap_usd_m": 5.0,
+  "run_rate_net_gp_usd_m": 8.44,
+  "roi_x": 2.1,
+  "payback_month": 15,
+  "first_benefit_month": 4,
+  "descoped": [
+    "I4",
+    "I3",
+    "I5",
+    "I6"
+  ],
+  "kpi_verdicts": {
+    "revenue": "unrealistic",
+    "gross_margin": "unrealistic",
+    "wastage": "unrealistic",
+    "lost_sales": "unrealistic",
+    "inventory": "unrealistic",
+    "forecast_accuracy": "stretch",
+    "osa": "stretch",
+    "otif": "unrealistic"
+  },
+  "mcp_calls": 9,
+  "seconds": 76
+}

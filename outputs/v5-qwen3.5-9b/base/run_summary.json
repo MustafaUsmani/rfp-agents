@@ -1,0 +1,60 @@
+{
+  "rfp": "inputs/rfp.json",
+  "models": {
+    "research": "qwen3.5:9b",
+    "strategy": "qwen3.5:9b",
+    "lead": "qwen3.5:9b"
+  },
+  "provider": "ollama",
+  "gate_passed": false,
+  "rounds": 1,
+  "avg_score": 4.5,
+  "open_violations": [],
+  "open_llm_issues": [
+    {
+      "who": "ceo",
+      "slide": "s3",
+      "severity": "major",
+      "target": "strategy",
+      "problem": "Slide claims '5 of 8 targets are not realistic' but the table lists ALL 8 as either UNREALISTIC or STRETCH; this contradicts the summary and violates the 'no unqualified benchmark claims' red line by presenting stretch benchmarks as definitive reality without clear distinction.",
+      "fix": "Rewrite the slide header to: 'All 8 RFP targets are unrealistic or stretch; only realistic baselines should be committed.' Update the verdict column logic to explicitly label the 'Realistic' column as the Board Commitment and remove the misleading count of '5 not realistic'."
+    }
+  ],
+  "escalated_to_human": [
+    "s3: Slide claims '5 of 8 targets are not realistic' but the table lists ALL 8 as either UNREALISTIC or STRETCH; this contradicts the summary and violates the 'no unqualified benchmark claims' red line by presenting stretch benchmarks as definitive reality without clear distinction."
+  ],
+  "slides": 11,
+  "storyline_source": "llm-revised",
+  "storyline": [
+    "s1 [none] Approve $7.9M investment to protect availability (88%+), deliver realistic revenue/margin, and pay back in month 17.",
+    "s2 [none] Diagnose root causes: flawed models and data gaps are eroding margin and availability.",
+    "s3 [kpi_table] Prove realistic targets: Revenue/margin driven by specific levers; reject unrealistic board targets.",
+    "s4 [kpi_gap] Show stretch targets for service: Forecast accuracy and availability reach industry best-in-class.",
+    "s5 [lever_value] Detail the 8 levers delivering $12.8M cumulative gain with no double-counting.",
+    "s6 [none] Validate cash discipline: Working capital release is one-off; P&L benefits ramp over 3 years.",
+    "s7 [constraint_table] Demonstrate speed: First benefit in month 4, all hard constraints met within the roadmap.",
+    "s8 [roadmap_table] Outline execution: 3 phases from data foundation to full scale across 150 stores.",
+    "s9 [none] Mitigate risks: Data quality gates and availability floors prevent harm to service.",
+    "s10 [cumulative_position] Visualize ROI: Cumulative benefit exceeds investment by Year 2, ensuring payback.",
+    "s11 [benefit_vs_investment] Request approval for Year 1 funding and executive sponsorship to start pilots."
+  ],
+  "invest_total_usd_m": 7.92,
+  "invest_cap_usd_m": 8.0,
+  "run_rate_net_gp_usd_m": 12.21,
+  "roi_x": 1.62,
+  "payback_month": 17,
+  "first_benefit_month": 4,
+  "descoped": [],
+  "kpi_verdicts": {
+    "revenue": "unrealistic",
+    "gross_margin": "unrealistic",
+    "wastage": "unrealistic",
+    "lost_sales": "unrealistic",
+    "inventory": "unrealistic",
+    "forecast_accuracy": "stretch",
+    "osa": "stretch",
+    "otif": "stretch"
+  },
+  "mcp_calls": 9,
+  "seconds": 357
+}

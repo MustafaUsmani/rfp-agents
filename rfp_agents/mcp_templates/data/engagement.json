@@ -1,0 +1,53 @@
+{
+  "_note": "MOCK engagement-knowledge data. Real source: firm knowledge base / CRM / past proposal library.",
+  "suggested_source": "Firm knowledge base (SharePoint/Notion), CRM opportunity records (Salesforce/HubSpot), proposal library",
+  "playbook": {
+    "house_rules": [
+      "Action titles: one full sentence that states the so-what, 14 words or fewer",
+      "Answer first: the executive summary states the recommendation and the ask",
+      "Every number carries a source tag; separate facts, assumptions and data gaps",
+      "Never call a target achievable without benchmark or client-data support",
+      "Max 4 bullets per column; one message per slide",
+      "State what we will NOT do (scope) and what could go wrong (risks)"
+    ],
+    "red_lines": [
+      "No unverified benchmark presented as fact",
+      "No benefit counted twice",
+      "No promise of zero waste or zero stockouts"
+    ]
+  },
+  "qa_rubric": {
+    "dimensions": {
+      "so_what": "Does each slide make one clear point a CEO can act on?",
+      "evidence": "Is every claim traceable to evidence, and are weak/mock sources flagged?",
+      "realism": "Does the deck say honestly which targets are not achievable?",
+      "constraint_compliance": "Does the plan visibly respect every hard constraint?",
+      "actionability": "Are the next steps, owners and decisions concrete?"
+    },
+    "scale": "1 (poor) to 5 (partner would sign)"
+  },
+  "gate_policy": {
+    "min_avg_score": 3.8,
+    "min_dim_score": 3,
+    "max_rounds": 3,
+    "blockers_allowed": 0,
+    "max_major_issues": 0
+  },
+  "past_engagements": [
+    {
+      "id": "PE-1",
+      "title": "Fresh forecasting for a 200-store grocer (fictional)",
+      "lesson": "Pilot on top fresh SKUs first; benefits visible in under 5 months; availability floor avoided stock-cut backlash"
+    },
+    {
+      "id": "PE-2",
+      "title": "Supplier collaboration for a regional chain (fictional)",
+      "lesson": "Segment suppliers by maturity; top-volume suppliers delivered most OTIF gain; portal adoption was the bottleneck"
+    },
+    {
+      "id": "PE-3",
+      "title": "Markdown optimisation for a convenience retailer (fictional)",
+      "lesson": "Quick win on near-expiry markdown, but benefits overlapped with waste savings; track once in the waste line"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "rfp": "inputs/rfp_revised.json",
+  "models": {
+    "research": "qwen3.5:9b",
+    "strategy": "qwen3.5:9b",
+    "lead": "qwen3.5:9b"
+  },
+  "provider": "ollama",
+  "gate_passed": false,
+  "rounds": 3,
+  "avg_score": 4.5,
+  "open_violations": [],
+  "open_llm_issues": [
+    {
+      "who": "ceo",
+      "slide": "s3",
+      "severity": "major",
+      "target": "strategy",
+      "problem": "VIEW claims 'today is $15.0M' for wastage but EVIDENCE defines today as '$15.0M' while target is '$7.5M'; however, VIEW states realistic reduction lands near '$10.9M' which contradicts the EVIDENCE range of '$9.6M-$12.3M' and implies a different baseline logic than the 'today $15.0M, target $7.5M' s",
+      "fix": "Align VIEW text to match EVIDENCE exactly: State 'Today wastage $15.0M vs Target $7.5M (Realistic outcome ~$10.9M)'. Ensure the 'today' number is consistent across both sections to avoid board confusion on baseline."
+    }
+  ],
+  "escalated_to_human": [],
+  "slides": 12,
+  "storyline_source": "llm-revised",
+  "storyline": [
+    "s1 [none] Approve $4.6M investment within the $5M cap to deliver $9.7M gain, meeting all hard constraints without ERP replacement.",
+    "s2 [kpi_gap] Prove realistic targets are achievable while exposing the unrealistic nature of current RFP KPIs.",
+    "s3 [none] Demonstrate how the plan recovers lost sales and reduces waste to protect availability and profit.",
+    "s4 [lever_value] Show the funded levers driving gross profit uplift and their specific contribution to revenue.",
+    "s5 [cumulative_position] Validate the business case with cumulative benefits exceeding investment by month 15.",
+    "s6 [constraint_table] Confirm all hard constraints are met, including data gaps and safety floors.",
+    "s7 [cost_table] Detail the investment breakdown, distinguishing funded items from those excluded by scope.",
+    "s8 [roadmap_table] Outline the 36-month roadmap from data foundation to full scale across 150 stores.",
+    "s9 [none] Mitigate execution risks through data quality gates and supplier segmentation.",
+    "s10 [benchmark_table] Benchmark current performance against industry leaders to set realistic expectations.",
+    "s11 [none] Address remaining KPIs (Revenue, Margin, Inventory) and the specific constraint on inventory reduction.",
+    "s12 [none] Request immediate approval of Year 1 funding and designation of an executive sponsor."
+  ],
+  "invest_total_usd_m": 4.62,
+  "invest_cap_usd_m": 5.0,
+  "run_rate_net_gp_usd_m": 8.44,
+  "roi_x": 2.1,
+  "payback_month": 15,
+  "first_benefit_month": 4,
+  "descoped": [
+    "I4",
+    "I3",
+    "I5",
+    "I6"
+  ],
+  "kpi_verdicts": {
+    "revenue": "unrealistic",
+    "gross_margin": "unrealistic",
+    "wastage": "unrealistic",
+    "lost_sales": "unrealistic",
+    "inventory": "unrealistic",
+    "forecast_accuracy": "stretch",
+    "osa": "stretch",
+    "otif": "unrealistic"
+  },
+  "mcp_calls": 9,
+  "seconds": 588
+}

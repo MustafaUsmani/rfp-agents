@@ -1,0 +1,99 @@
+{
+  "rfp": "inputs/rfp.json",
+  "models": {
+    "research": "openai/gpt-oss-120b",
+    "strategy": "openai/gpt-oss-120b",
+    "lead": "openai/gpt-oss-120b"
+  },
+  "provider": "groq",
+  "gate_passed": false,
+  "rounds": 3,
+  "avg_score": 4,
+  "open_violations": [],
+  "open_llm_issues": [
+    {
+      "who": "partner",
+      "slide": "s4",
+      "severity": "minor",
+      "target": "strategy",
+      "problem": "Cut product waste to $7.5M target",
+      "fix": "Reduce to a single headline: \"Cut product waste to a realistic $10.9M (range $9.6\u2011$12.3M)\" and move other levers to separate slides."
+    },
+    {
+      "who": "partner",
+      "slide": "s5",
+      "severity": "minor",
+      "target": "strategy",
+      "problem": "Improve forecast to realistic 80% (range 75\u201185%)",
+      "fix": "Consolidate forecast and shelf\u2011availability improvements into one clear action statement; keep only one message per slide."
+    },
+    {
+      "who": "partner",
+      "slide": "s6",
+      "severity": "minor",
+      "target": "research",
+      "problem": "Data gap: No SKU\u2011store level sales, stock and waste history provided",
+      "fix": "Add a footnote flagging this as a data gap and propose a quick\u2011win data\u2011collection effort before final sizing."
+    },
+    {
+      "who": "ceo",
+      "slide": "s1",
+      "severity": "major",
+      "target": "strategy",
+      "problem": "ROI 1.6x conflicts with evidence showing $20.8M benefit vs $7.9M investment (\u22482.6x)",
+      "fix": "Recalculate ROI to match evidence or adjust benefit figure so ROI equals 1.6x; ensure the same metric (net gain vs gross) is used consistently across VIEW and EVIDENCE."
+    },
+    {
+      "who": "ceo",
+      "slide": "s2",
+      "severity": "major",
+      "target": "strategy",
+      "problem": "Year\u20113 gross\u2011profit uplift $12.2M but cumulative net gain $12.8M mixes gross and net metrics",
+      "fix": "Separate gross\u2011profit uplift from net cash gain; present both with clear labels and ensure each number stays within its original definition."
+    },
+    {
+      "who": "ceo",
+      "slide": "s10",
+      "severity": "minor",
+      "target": "research",
+      "problem": "Claim \u201ccash release is reported separately\u201d but earlier slides embed cash impact in ROI calculations",
+      "fix": "Add a footnote or slide that explicitly shows cash\u2011release amount distinct from P&L profit uplift to avoid double\u2011counting concerns."
+    }
+  ],
+  "escalated_to_human": [],
+  "slides": 12,
+  "storyline_source": "llm-revised",
+  "storyline": [
+    "s1 [none] Approve $7.9M investment delivering >1.5x ROI and payback by month\u202f17",
+    "s2 [benefit_vs_investment] Show headline ROI and payback timeline versus investment",
+    "s3 [kpi_table] Present revenue and gross\u2011margin baseline, realistic and target values",
+    "s4 [none] Show operational KPI baseline, realistic and target for waste, stockouts, inventory and supplier OTIF",
+    "s5 [kpi_gap] Highlight forecast\u2011accuracy and on\u2011shelf\u2011availability gaps and realistic improvement potential",
+    "s6 [none] Diagnose root causes of waste, stockouts and inventory using data gaps and hypotheses",
+    "s7 [lever_value] Quantify Year\u20113 gross\u2011profit contribution of each funded lever",
+    "s8 [cumulative_position] Demonstrate cash\u2011discipline: annual benefit versus investment each year",
+    "s9 [none] Show cumulative net gain and confirm payback before 24\u202fmonths",
+    "s10 [constraint_table] Confirm all hard constraints are satisfied",
+    "s11 [cost_table] Detail investment items, amounts and funding status within $8M cap",
+    "s12 [none] Request approval of Year\u20111 funding and executive sponsor"
+  ],
+  "invest_total_usd_m": 7.92,
+  "invest_cap_usd_m": 8.0,
+  "run_rate_net_gp_usd_m": 12.21,
+  "roi_x": 1.62,
+  "payback_month": 17,
+  "first_benefit_month": 4,
+  "descoped": [],
+  "kpi_verdicts": {
+    "revenue": "unrealistic",
+    "gross_margin": "unrealistic",
+    "wastage": "unrealistic",
+    "lost_sales": "unrealistic",
+    "inventory": "unrealistic",
+    "forecast_accuracy": "stretch",
+    "osa": "stretch",
+    "otif": "stretch"
+  },
+  "mcp_calls": 9,
+  "seconds": 537
+}

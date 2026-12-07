@@ -1,0 +1,169 @@
+{
+  "client": "Horizon Retail Group (fictional) - REVISED REQUIREMENT",
+  "summary": "Grocery retailer, 150 stores, 4 DCs, 25,000 SKUs, 450 suppliers. Weak forecasts, stockouts and waste are eroding profit.",
+  "profile": {
+    "stores": 150,
+    "dcs": 4,
+    "skus": 25000,
+    "suppliers": 450
+  },
+  "horizon_years": 3,
+  "kpis": [
+    {
+      "id": "K1",
+      "key": "revenue",
+      "name": "Annual revenue",
+      "unit": "$M",
+      "today": 500,
+      "target": 575,
+      "lower_is_better": false
+    },
+    {
+      "id": "K2",
+      "key": "gross_margin",
+      "name": "Gross margin",
+      "unit": "%",
+      "today": 25,
+      "target": 30,
+      "lower_is_better": false
+    },
+    {
+      "id": "K3",
+      "key": "wastage",
+      "name": "Product wastage",
+      "unit": "$M",
+      "today": 15,
+      "target": 7.5,
+      "lower_is_better": true
+    },
+    {
+      "id": "K4",
+      "key": "lost_sales",
+      "name": "Lost sales (stockouts)",
+      "unit": "$M",
+      "today": 30,
+      "target": 12,
+      "lower_is_better": true
+    },
+    {
+      "id": "K5",
+      "key": "inventory",
+      "name": "Average inventory",
+      "unit": "$M",
+      "today": 65,
+      "target": 48.75,
+      "lower_is_better": true
+    },
+    {
+      "id": "K6",
+      "key": "forecast_accuracy",
+      "name": "Forecast accuracy",
+      "unit": "%",
+      "today": 65,
+      "target": 85,
+      "lower_is_better": false
+    },
+    {
+      "id": "K7",
+      "key": "osa",
+      "name": "On-shelf availability",
+      "unit": "%",
+      "today": 88,
+      "target": 97,
+      "lower_is_better": false
+    },
+    {
+      "id": "K8",
+      "key": "otif",
+      "name": "Supplier on-time delivery",
+      "unit": "%",
+      "today": 78,
+      "target": 95,
+      "lower_is_better": false
+    }
+  ],
+  "scope": [
+    {
+      "id": "S1",
+      "key": "diagnostic",
+      "name": "Diagnostic",
+      "text": "Root causes, verified global benchmarks"
+    },
+    {
+      "id": "S2",
+      "key": "sales_growth",
+      "name": "Sales growth",
+      "text": "Availability, assortment, pricing, promos"
+    },
+    {
+      "id": "S3",
+      "key": "supply_demand",
+      "name": "Supply & demand",
+      "text": "Forecasting, replenishment, suppliers"
+    },
+    {
+      "id": "S4",
+      "key": "waste_margin",
+      "name": "Waste & margin",
+      "text": "Expiry, spoilage, overstock, shrinkage"
+    },
+    {
+      "id": "S5",
+      "key": "data_ai",
+      "name": "Data & AI",
+      "text": "Models, optimisation, integration, governance"
+    },
+    {
+      "id": "S6",
+      "key": "business_case",
+      "name": "Business case",
+      "text": "Benefits, costs, ROI, risks, roadmap"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "C1",
+      "check": "max_investment",
+      "text": "Total investment <= $5M over three years",
+      "max_investment_usd_m": 5.0
+    },
+    {
+      "id": "C2",
+      "check": "benefit_window",
+      "text": "Measurable benefits within four months",
+      "benefits_within_months": 4
+    },
+    {
+      "id": "C3",
+      "check": "no_replacement",
+      "text": "No ERP or POS replacement"
+    },
+    {
+      "id": "C4",
+      "check": "data_maturity",
+      "text": "Uneven data and supplier maturity"
+    },
+    {
+      "id": "C5",
+      "check": "no_harm",
+      "text": "No harm to availability, food safety or service"
+    },
+    {
+      "id": "C6",
+      "check": "no_double_count",
+      "text": "No double-counting of financial benefits"
+    },
+    {
+      "id": "C7",
+      "check": "no_hardware",
+      "text": "No new in-store hardware"
+    }
+  ],
+  "deliverable": {
+    "min_slides": 10,
+    "max_slides": 15,
+    "aspect": "16:9",
+    "columns": 2
+  },
+  "revision_note": "Board tightened the envelope: investment capped at $5M, first measurable benefit within 4 months, and no new in-store hardware."
+}

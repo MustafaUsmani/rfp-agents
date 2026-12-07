@@ -1,0 +1,116 @@
+{
+  "_note": "MOCK DATA. Values are illustrative placeholders so the pipeline runs offline. Replace with verified figures from the suggested_source before any client use. \"kpi\" links a benchmark that is a level (not an improvement) to the RFP KPI key it can be compared with.",
+  "benchmarks": [
+    {
+      "id": "BM-1",
+      "metric": "forecast_accuracy",
+      "text": "Grocery leaders reach 85-92% forecast accuracy on fresh vs ~65-75% for laggards",
+      "low": 85,
+      "high": 92,
+      "unit": "%",
+      "suggested_source": "Analyst studies (Gartner/IHL), retailer investor decks, academic M5-style forecasting benchmarks",
+      "kpi": "forecast_accuracy"
+    },
+    {
+      "id": "BM-2",
+      "metric": "waste_reduction",
+      "text": "ML fresh forecasting plus dynamic markdown cuts food waste by 20-40%",
+      "low": 20,
+      "high": 40,
+      "unit": "%",
+      "suggested_source": "WRAP / Champions 12.3 food-waste reports, retailer sustainability reports"
+    },
+    {
+      "id": "BM-3",
+      "metric": "lost_sales_recovery",
+      "text": "Availability programmes recover 30-50% of stockout lost sales",
+      "low": 30,
+      "high": 50,
+      "unit": "%",
+      "suggested_source": "ECR out-of-stock studies, IHL Group retail out-of-stock research"
+    },
+    {
+      "id": "BM-4",
+      "metric": "inventory_reduction",
+      "text": "Inventory optimisation releases 10-20% of stock while holding availability",
+      "low": 10,
+      "high": 20,
+      "unit": "%",
+      "suggested_source": "APQC / Gartner supply chain benchmarks"
+    },
+    {
+      "id": "BM-5",
+      "metric": "on_shelf_availability",
+      "text": "Best-in-class grocers sustain 96-98% on-shelf availability; typical gains from a programme are 4-9 pts",
+      "low": 96,
+      "high": 98,
+      "unit": "%",
+      "suggested_source": "ECR OSA research, retailer annual reports",
+      "kpi": "osa"
+    },
+    {
+      "id": "BM-6",
+      "metric": "supplier_otif",
+      "text": "Best-in-class supplier on-time delivery is 92-96%; programmes typically add 8-17 pts from low-80s",
+      "low": 92,
+      "high": 96,
+      "unit": "%",
+      "suggested_source": "GS1 / supplier scorecard benchmarks, ECR collaboration studies",
+      "kpi": "otif"
+    },
+    {
+      "id": "BM-7",
+      "metric": "pricing_promo_uplift",
+      "text": "Pricing and promo analytics add 0.3-0.7% of revenue in gross profit",
+      "low": 0.3,
+      "high": 0.7,
+      "unit": "% of revenue",
+      "suggested_source": "Consulting practice benchmarks, vendor case studies (treat as vendor-biased)"
+    },
+    {
+      "id": "BM-8",
+      "metric": "supplier_terms",
+      "text": "Fact-based supplier negotiation and funding adds 0.3-0.6% of COGS",
+      "low": 0.3,
+      "high": 0.6,
+      "unit": "% of COGS",
+      "suggested_source": "Procurement benchmarking firms, internal contract analytics"
+    },
+    {
+      "id": "BM-9",
+      "metric": "shrink_reduction",
+      "text": "Shrink analytics and store workflows cut shrink by 10-20%",
+      "low": 10,
+      "high": 20,
+      "unit": "%",
+      "suggested_source": "ECR Retail Loss Group, NRF security survey"
+    },
+    {
+      "id": "BM-10",
+      "metric": "gross_margin_gain",
+      "text": "Analytics-led grocery programmes deliver +1.0 to +2.5 pts gross margin over three years",
+      "low": 1.0,
+      "high": 2.5,
+      "unit": "pts",
+      "suggested_source": "Published retailer case studies, consulting practice benchmarks"
+    },
+    {
+      "id": "BM-11",
+      "metric": "time_to_first_benefit",
+      "text": "Fresh-waste and markdown pilots show measurable benefit in 3-5 months",
+      "low": 3,
+      "high": 5,
+      "unit": "months",
+      "suggested_source": "Pilot reports from comparable grocers, vendor reference calls"
+    },
+    {
+      "id": "BM-12",
+      "metric": "revenue_attributable",
+      "text": "Availability and assortment programmes typically explain 2-6% revenue uplift; the rest of growth is market, inflation and footprint",
+      "low": 2,
+      "high": 6,
+      "unit": "%",
+      "suggested_source": "Retailer like-for-like disclosures, market data (Kantar/NielsenIQ)"
+    }
+  ]
+}

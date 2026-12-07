@@ -1,0 +1,563 @@
+[
+  {
+    "requirement": "K1",
+    "type": "kpi",
+    "text": "Annual revenue: 500$M to 575$M",
+    "slides": [
+      "s4",
+      "s8"
+    ],
+    "evidence": [
+      "MODEL-L2",
+      "BM-3",
+      "MODEL-L7",
+      "BM-12",
+      "MODEL-L5",
+      "MODEL-KPI",
+      "RFP-K1",
+      "RFP-K2",
+      "RFP-K3",
+      "RFP-K4",
+      "RFP-K5",
+      "RFP-K6",
+      "RFP-K7",
+      "RFP-K8"
+    ],
+    "unverified": [
+      "MODEL-L2",
+      "BM-3",
+      "MODEL-L7",
+      "BM-12",
+      "MODEL-L5",
+      "MODEL-KPI"
+    ]
+  },
+  {
+    "requirement": "K2",
+    "type": "kpi",
+    "text": "Gross margin: 25% to 30%",
+    "slides": [
+      "s6",
+      "s8"
+    ],
+    "evidence": [
+      "MODEL-L1",
+      "BM-2",
+      "BM-11",
+      "MODEL-L8",
+      "BM-9",
+      "RFP-K3",
+      "MODEL-ROI",
+      "MODEL-KPI",
+      "RFP-K1",
+      "RFP-K2",
+      "RFP-K4",
+      "RFP-K5",
+      "RFP-K6",
+      "RFP-K7",
+      "RFP-K8"
+    ],
+    "unverified": [
+      "MODEL-L1",
+      "BM-2",
+      "BM-11",
+      "MODEL-L8",
+      "BM-9",
+      "MODEL-ROI",
+      "MODEL-KPI"
+    ]
+  },
+  {
+    "requirement": "K3",
+    "type": "kpi",
+    "text": "Product wastage: 15$M to 7.5$M",
+    "slides": [
+      "s6",
+      "s8"
+    ],
+    "evidence": [
+      "MODEL-L1",
+      "BM-2",
+      "BM-11",
+      "MODEL-L8",
+      "BM-9",
+      "RFP-K3",
+      "MODEL-ROI",
+      "MODEL-KPI",
+      "RFP-K1",
+      "RFP-K2",
+      "RFP-K4",
+      "RFP-K5",
+      "RFP-K6",
+      "RFP-K7",
+      "RFP-K8"
+    ],
+    "unverified": [
+      "MODEL-L1",
+      "BM-2",
+      "BM-11",
+      "MODEL-L8",
+      "BM-9",
+      "MODEL-ROI",
+      "MODEL-KPI"
+    ]
+  },
+  {
+    "requirement": "K4",
+    "type": "kpi",
+    "text": "Lost sales (stockouts): 30$M to 12$M",
+    "slides": [
+      "s4",
+      "s8"
+    ],
+    "evidence": [
+      "MODEL-L2",
+      "BM-3",
+      "MODEL-L7",
+      "BM-12",
+      "MODEL-L5",
+      "MODEL-KPI",
+      "RFP-K1",
+      "RFP-K2",
+      "RFP-K3",
+      "RFP-K4",
+      "RFP-K5",
+      "RFP-K6",
+      "RFP-K7",
+      "RFP-K8"
+    ],
+    "unverified": [
+      "MODEL-L2",
+      "BM-3",
+      "MODEL-L7",
+      "BM-12",
+      "MODEL-L5",
+      "MODEL-KPI"
+    ]
+  },
+  {
+    "requirement": "K5",
+    "type": "kpi",
+    "text": "Average inventory: 65$M to 48.75$M",
+    "slides": [
+      "s5",
+      "s8"
+    ],
+    "evidence": [
+      "RFP-K6",
+      "BM-1",
+      "MODEL-L3",
+      "MODEL-L6",
+      "RFP-K8",
+      "BM-6",
+      "MODEL-L4",
+      "MODEL-KPI",
+      "RFP-K1",
+      "RFP-K2",
+      "RFP-K3",
+      "RFP-K4",
+      "RFP-K5",
+      "RFP-K7"
+    ],
+    "unverified": [
+      "BM-1",
+      "MODEL-L3",
+      "MODEL-L6",
+      "BM-6",
+      "MODEL-L4",
+      "MODEL-KPI"
+    ]
+  },
+  {
+    "requirement": "K6",
+    "type": "kpi",
+    "text": "Forecast accuracy: 65% to 85%",
+    "slides": [
+      "s3",
+      "s5",
+      "s7",
+      "s8"
+    ],
+    "evidence": [
+      "BM-1",
+      "BM-2",
+      "BM-3",
+      "BM-4",
+      "RFP-K6",
+      "MODEL-L3",
+      "MODEL-L6",
+      "RFP-K8",
+      "BM-6",
+      "MODEL-L4",
+      "MODEL-COST",
+      "MODEL-KPI",
+      "RFP-K1",
+      "RFP-K2",
+      "RFP-K3",
+      "RFP-K4",
+      "RFP-K5",
+      "RFP-K7"
+    ],
+    "unverified": [
+      "BM-1",
+      "BM-2",
+      "BM-3",
+      "BM-4",
+      "MODEL-L3",
+      "MODEL-L6",
+      "BM-6",
+      "MODEL-L4",
+      "MODEL-COST",
+      "MODEL-KPI"
+    ]
+  },
+  {
+    "requirement": "K7",
+    "type": "kpi",
+    "text": "On-shelf availability: 88% to 97%",
+    "slides": [
+      "s3",
+      "s4",
+      "s8"
+    ],
+    "evidence": [
+      "BM-1",
+      "BM-2",
+      "BM-3",
+      "BM-4",
+      "MODEL-L2",
+      "MODEL-L7",
+      "BM-12",
+      "MODEL-L5",
+      "MODEL-KPI",
+      "RFP-K1",
+      "RFP-K2",
+      "RFP-K3",
+      "RFP-K4",
+      "RFP-K5",
+      "RFP-K6",
+      "RFP-K7",
+      "RFP-K8"
+    ],
+    "unverified": [
+      "BM-1",
+      "BM-2",
+      "BM-3",
+      "BM-4",
+      "MODEL-L2",
+      "MODEL-L7",
+      "BM-12",
+      "MODEL-L5",
+      "MODEL-KPI"
+    ]
+  },
+  {
+    "requirement": "K8",
+    "type": "kpi",
+    "text": "Supplier on-time delivery: 78% to 95%",
+    "slides": [
+      "s3",
+      "s5",
+      "s8"
+    ],
+    "evidence": [
+      "BM-1",
+      "BM-2",
+      "BM-3",
+      "BM-4",
+      "RFP-K6",
+      "MODEL-L3",
+      "MODEL-L6",
+      "RFP-K8",
+      "BM-6",
+      "MODEL-L4",
+      "MODEL-KPI",
+      "RFP-K1",
+      "RFP-K2",
+      "RFP-K3",
+      "RFP-K4",
+      "RFP-K5",
+      "RFP-K7"
+    ],
+    "unverified": [
+      "BM-1",
+      "BM-2",
+      "BM-3",
+      "BM-4",
+      "MODEL-L3",
+      "MODEL-L6",
+      "BM-6",
+      "MODEL-L4",
+      "MODEL-KPI"
+    ]
+  },
+  {
+    "requirement": "S1",
+    "type": "scope",
+    "text": "Diagnostic: Root causes, verified global benchmarks",
+    "slides": [
+      "s1",
+      "s2",
+      "s3"
+    ],
+    "evidence": [
+      "RFP-K3",
+      "RFP-K4",
+      "RFP-K6",
+      "RFP-K7",
+      "RFP-K8",
+      "BM-1",
+      "RFP-K5",
+      "BM-4",
+      "BM-6",
+      "BM-2",
+      "BM-3"
+    ],
+    "unverified": [
+      "BM-1",
+      "BM-4",
+      "BM-6",
+      "BM-2",
+      "BM-3"
+    ]
+  },
+  {
+    "requirement": "S2",
+    "type": "scope",
+    "text": "Sales growth: Availability, assortment, pricing, promos",
+    "slides": [
+      "s1",
+      "s4"
+    ],
+    "evidence": [
+      "MODEL-L2",
+      "BM-3",
+      "MODEL-L7",
+      "BM-12",
+      "MODEL-L5",
+      "MODEL-KPI"
+    ],
+    "unverified": [
+      "MODEL-L2",
+      "BM-3",
+      "MODEL-L7",
+      "BM-12",
+      "MODEL-L5",
+      "MODEL-KPI"
+    ]
+  },
+  {
+    "requirement": "S3",
+    "type": "scope",
+    "text": "Supply & demand: Forecasting, replenishment, suppliers",
+    "slides": [
+      "s1",
+      "s5"
+    ],
+    "evidence": [
+      "RFP-K6",
+      "BM-1",
+      "MODEL-L3",
+      "MODEL-L6",
+      "RFP-K8",
+      "BM-6",
+      "MODEL-L4"
+    ],
+    "unverified": [
+      "BM-1",
+      "MODEL-L3",
+      "MODEL-L6",
+      "BM-6",
+      "MODEL-L4"
+    ]
+  },
+  {
+    "requirement": "S4",
+    "type": "scope",
+    "text": "Waste & margin: Expiry, spoilage, overstock, shrinkage",
+    "slides": [
+      "s1",
+      "s6"
+    ],
+    "evidence": [
+      "MODEL-L1",
+      "BM-2",
+      "BM-11",
+      "MODEL-L8",
+      "BM-9",
+      "RFP-K3",
+      "MODEL-ROI"
+    ],
+    "unverified": [
+      "MODEL-L1",
+      "BM-2",
+      "BM-11",
+      "MODEL-L8",
+      "BM-9",
+      "MODEL-ROI"
+    ]
+  },
+  {
+    "requirement": "S5",
+    "type": "scope",
+    "text": "Data & AI: Models, optimisation, integration, governance",
+    "slides": [
+      "s1",
+      "s7"
+    ],
+    "evidence": [
+      "MODEL-COST"
+    ],
+    "unverified": [
+      "MODEL-COST"
+    ]
+  },
+  {
+    "requirement": "S6",
+    "type": "scope",
+    "text": "Business case: Benefits, costs, ROI, risks, roadmap",
+    "slides": [
+      "s1",
+      "s9",
+      "s11",
+      "s12",
+      "s13"
+    ],
+    "evidence": [
+      "MODEL-COST",
+      "MODEL-ROI",
+      "MODEL-L3",
+      "BM-11"
+    ],
+    "unverified": [
+      "MODEL-COST",
+      "MODEL-ROI",
+      "MODEL-L3",
+      "BM-11"
+    ]
+  },
+  {
+    "requirement": "C1",
+    "type": "constraint",
+    "text": "Total investment <= $5M over three years",
+    "slides": [
+      "s1",
+      "s9",
+      "s10"
+    ],
+    "evidence": [
+      "MODEL-COST",
+      "MODEL-ROI",
+      "MODEL-L3"
+    ],
+    "unverified": [
+      "MODEL-COST",
+      "MODEL-ROI",
+      "MODEL-L3"
+    ]
+  },
+  {
+    "requirement": "C2",
+    "type": "constraint",
+    "text": "Measurable benefits within four months",
+    "slides": [
+      "s10",
+      "s11"
+    ],
+    "evidence": [
+      "MODEL-COST",
+      "MODEL-ROI",
+      "BM-11"
+    ],
+    "unverified": [
+      "MODEL-COST",
+      "MODEL-ROI",
+      "BM-11"
+    ]
+  },
+  {
+    "requirement": "C3",
+    "type": "constraint",
+    "text": "No ERP or POS replacement",
+    "slides": [
+      "s10"
+    ],
+    "evidence": [
+      "MODEL-COST",
+      "MODEL-ROI"
+    ],
+    "unverified": [
+      "MODEL-COST",
+      "MODEL-ROI"
+    ]
+  },
+  {
+    "requirement": "C4",
+    "type": "constraint",
+    "text": "Uneven data and supplier maturity",
+    "slides": [
+      "s10",
+      "s12"
+    ],
+    "evidence": [
+      "MODEL-COST",
+      "MODEL-ROI"
+    ],
+    "unverified": [
+      "MODEL-COST",
+      "MODEL-ROI"
+    ]
+  },
+  {
+    "requirement": "C5",
+    "type": "constraint",
+    "text": "No harm to availability, food safety or service",
+    "slides": [
+      "s10",
+      "s12"
+    ],
+    "evidence": [
+      "MODEL-COST",
+      "MODEL-ROI"
+    ],
+    "unverified": [
+      "MODEL-COST",
+      "MODEL-ROI"
+    ]
+  },
+  {
+    "requirement": "C6",
+    "type": "constraint",
+    "text": "No double-counting of financial benefits",
+    "slides": [
+      "s9",
+      "s10"
+    ],
+    "evidence": [
+      "MODEL-COST",
+      "MODEL-ROI",
+      "MODEL-L3"
+    ],
+    "unverified": [
+      "MODEL-COST",
+      "MODEL-ROI",
+      "MODEL-L3"
+    ]
+  },
+  {
+    "requirement": "C7",
+    "type": "constraint",
+    "text": "No new in-store hardware",
+    "slides": [
+      "s10"
+    ],
+    "evidence": [
+      "MODEL-COST",
+      "MODEL-ROI"
+    ],
+    "unverified": [
+      "MODEL-COST",
+      "MODEL-ROI"
+    ]
+  }
+]
